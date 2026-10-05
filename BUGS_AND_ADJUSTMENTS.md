@@ -68,19 +68,19 @@ and embedded art, some MP3, an album with no cover).
 - [x] A15. **Checked (2026-10-05, Mint + Brave): mostly OK, but the tens-of-seconds drum jumps without rolling at each minute boundary. That's C5.** The tape counter matches the time; digits **roll smoothly**
   as seconds tick over (not jerky, no backwards spins); a seek or new
   track jumps straight to the new time.
-- [ ] A16. ELAPSED / REMAIN switch works and is remembered.
-- [ ] A17. Gauge icon swaps LED meters ↔ VU dials in the deck; needles
+- [x] A16. **OK (2026-10-05, Mint + Brave).** ELAPSED / REMAIN switch works and is remembered.
+- [x] A17. **OK (2026-10-05, Mint + Brave).** Gauge icon swaps LED meters ↔ VU dials in the deck; needles
   move smoothly; PEAK lights come on at loud peaks and clear on click.
-- [ ] A18. Options → "Retro look: open VU meters in a separate window"
+- [x] A18. **OK (2026-10-05, Mint + Brave).** Options → "Retro look: open VU meters in a separate window"
   makes the gauge icon use the window instead (and switching it while
   the meters are showing moves them across).
 
 **Retro look — colours and memory**
-- [ ] A19. Dark and Light mode both look right on a real display (light
+- [x] A19. **OK (2026-10-05, Mint + Brave).** Dark and Light mode both look right on a real display (light
   mode has a dark display window by design — see B11).
 - [x] A20. Classic colours: brushed-aluminium deck, black keys, amber
   lamps — looks good rather than flat or noisy on a real screen.
-  **Checked — not liked; see C1.**
+  **Checked — not liked; see C1.** Later the same day: "seems OK" on a second look. C1 (Classic changes only the meter colours) still stands as the requested change.
 - [ ] A21. Close and relaunch: look, deck meter type (LED/VU) and
   counter mode are all remembered.
 
@@ -102,8 +102,8 @@ in real use yet, apart from B1, which is reproducible.
 | B7 | Retro + Classic, Firefox | The brushed-aluminium deck darkens the position bar's track only in Chromium browsers; Firefox shows its own default track colour there. | Goes away with C1 |
 | B8 | Tape counter | Caps at 99:59 — a track over 100 minutes (long mixes, audiobooks) sits at 99:59 for the rest of it. Possible adjustment: switch to h:mm:ss with a fifth drum when needed. | Adjust? |
 | B9 | Retro PLAY key | Pressing PLAY while playing does nothing (deliberate, deck-style) — could feel unresponsive. Possible adjustment: a brief press-and-return animation. | Adjust? |
-| B10 | Inline VU, 800px | The inline dials are ~238px wide at the default size, so the scale numbers are small (~10px). Check legibility at A17. | Unconfirmed |
-| B11 | Retro, Light mode | The display window is deliberately dark in Light mode (a pale one washed out in the mockups). Confirm it reads as intended rather than out of place. | Adjust? |
+| B10 | Inline VU, 800px | The inline dials are ~238px wide at the default size, so the scale numbers are small (~10px). Check legibility at A17. **Legible in practice (A17).** | Works (Mint + Brave) |
+| B11 | Retro, Light mode | The display window is deliberately dark in Light mode (a pale one washed out in the mockups). Confirm it reads as intended rather than out of place. **Looks right in practice (A19).** | Works (Mint + Brave) |
 
 ---
 
