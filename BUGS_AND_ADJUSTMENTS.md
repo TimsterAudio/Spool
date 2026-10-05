@@ -33,15 +33,15 @@ and embedded art, some MP3, an album with no cover).
   (Headless margin is only 7px: 687 of 694px. See B2.)
 
 **Standard look**
-- [ ] A3. Looks and behaves as it did before v1.5, apart from the new
+- [x] A3. **OK (2026-10-05, Mint + Brave).** Looks and behaves as it did before v1.5, apart from the new
   cassette icon and slightly tighter icon spacing.
 - [ ] A4. FLAC files now show their tag titles/artist/album, and
   embedded art when the folder has no cover image (v1.4.1 fix).
-- [ ] A5. VU window (gauge icon) still opens, scales, closes, and
+- [x] A5. **OK (2026-10-05, Mint + Brave).** VU window (gauge icon) still opens, scales, closes, and
   hides/restores the LED meters as in v1.4.
 
 **Retro look — layout**
-- [ ] A6. Cassette icon switches to Retro mid-track with no
+- [x] A6. **OK (2026-10-05, Mint + Brave).** Cassette icon switches to Retro mid-track with no
   interruption to playback, and back again.
 - [ ] A7. At the launcher's default size, Retro **fits the window
   with no page scrollbar** — with LED meters and with VU dials. (The
