@@ -447,8 +447,8 @@ purple, teal, or neutral. See section 15 for the full detail on what
 it changes and how it interacts with Dark/Light mode.
 
 LEVEL METERS
-Two settings for the level meters (section 16 explains the meters
-themselves):
+Settings for the level meters (section 16 explains the meters
+themselves, section 17 the VU meters):
 
   Classic colours — off by default. When ticked, the meters light
   green below -3dB whatever colour theme you've picked, the way
@@ -460,9 +460,19 @@ themselves):
   Peak indicator hold — how long the small peak lights above and
   below the meters stay on after a peak reaches them: 0.5, 1, 2 (the
   default), 3, 5 or 10 seconds, or "Until cleared," which keeps them
-  lit until you click them.
+  lit until you click them. The VU meters' PEAK lights (section 17)
+  use the same hold time.
 
-Both are remembered between sessions.
+  Hide LED meters while the VU window is open — on by default. While
+  the VU meters are open, the LED meters disappear from the main
+  window and that space closes up; they come back as soon as the VU
+  window closes. Untick it if you'd like to see both at once.
+
+  0 VU reference — which digital level reads 0 on the VU needles:
+  -20, -18 (the default), -14, -12, -10 or -8 dBFS. See section 17
+  for which to pick.
+
+All of these are remembered between sessions.
 
 INCLUDE SUB-FOLDERS
 On by default — see section 3 for what it does. Living in Options just
@@ -627,6 +637,94 @@ you clear the playlist.
 The warning thresholds themselves (where amber starts, where red
 starts) are fixed for now; making those adjustable is a possible
 future option, not something available yet.
+
+
+====================================
+17. VU METERS
+====================================
+Spool can also show a pair of classic needle VU meters, like the ones
+on old tape decks and mixing desks. They open in their own small
+window, so they can be as big or small as you like without crowding
+the player.
+
+OPENING AND CLOSING
+Click the gauge icon near the top-right of the player (between the
+trash-can and the sun/moon icons). The VU window opens; the icon stays
+highlighted while it's open. Click the icon again, or just close the
+window, to put them away.
+
+In Chrome and Edge the VU window stays on top of your other windows,
+like a meter bridge sitting above everything else. In other browsers
+it's an ordinary separate window, which can end up behind others when
+you click elsewhere.
+
+You'll need to click the icon each time you start Spool — browsers
+only let a page open a new window when you click something, so Spool
+can't reopen it for you automatically.
+
+RESIZING
+Drag the VU window to any size; the meters scale to fit. When the
+window is wide, you get two separate meters, left and right. Make it
+more compact and they combine into a single meter with two needles —
+the small key on the bottom of the meter shows which needle colour is
+which channel.
+
+WHAT THE NEEDLES SHOW
+The LED meters (section 16) show peaks — the single loudest instants.
+VU meters show something different: the average loudness, which is
+much closer to how loud music actually sounds. The needle deliberately
+takes about a third of a second to reach a level, and settles with a
+tiny overshoot, exactly like a real meter's needle — so it follows the
+body of the music rather than flicking at every drum hit.
+
+Because they measure different things, the two kinds of meter can
+disagree a lot, and that's normal. Two tracks can both just touch 0 on
+the LED meters, yet sit ten notches apart on the VU meters — that gap
+is the difference between a dynamic recording and a heavily
+compressed, loud one.
+
+WHERE 0 VU IS (AND WHY YOU MIGHT CHANGE IT)
+A digital file doesn't have a natural "0 VU," so Spool lets you choose
+which level counts as 0, in the Options panel (section 14):
+
+  -18 (the default) — the usual studio and broadcast reference. Older
+  recordings, and quieter, more dynamic music, sit happily around 0.
+
+  -14, -12 — for moderately loud material.
+
+  -10, -8 — for loud modern releases. Many recent albums are mastered
+  so loud that at -18 the needles would spend the whole time in the
+  red; these settings bring them back onto a readable part of the
+  dial.
+
+If the needles live in the red, that's the meter telling the truth
+about how the music was mastered, not a fault — try a higher setting.
+Switching between settings on the same track is an interesting way to
+see just how loud something was made.
+
+PEAK LIGHTS
+Each meter has a small PEAK light (or two, on the combined meter, one
+per channel). It comes on whenever the signal gets within 1dB of the
+loudest a digital file can be, and stays on for the same hold time as
+the LED meters' peak lights. Click it to switch it off. The needles
+alone can't show this — they're too slow by design to catch a brief
+peak.
+
+COLOURS
+With Classic colours off (section 14), the VU meters match your colour
+theme and Dark/Light mode, and change instantly when you switch. With
+Classic colours on, they use a vintage cream face whatever theme
+you've picked. The red zone stays red either way.
+
+LED METERS WHILE THE VU WINDOW IS OPEN
+Unless you've changed it in Options, the LED meters in the main window
+disappear while the VU window is open — the space closes up, so the
+rest of the player moves up a little — and come back as soon as the
+VU window closes.
+
+KEYBOARD SHORTCUTS
+Space (play/pause) and Shift+left/right arrows (previous/next track)
+work while the VU window is the one in front, too.
 
 
 ====================================

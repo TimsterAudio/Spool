@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.3
+Timster's Audio Works · v1.4
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -75,6 +75,19 @@ run may show a one-time OS security prompt — see `README.txt`.
   repeat. Latch on for a configurable hold (0.5–10s, or until
   cleared), survive pause, and clear with a click. 0dBFS lights at
   true 16-bit full scale (32767/32768).
+- **VU meters** (new in v1.4) — optional classic needle VU meters in
+  their own window, opened from the gauge icon in the header: an
+  always-on-top Picture-in-Picture window in Chrome/Edge, an ordinary
+  pop-up elsewhere. Show average level (not peaks) with true VU
+  ballistics — about 0.3s to reach a level, ~1% overshoot, fall 10%
+  slower than rise. The dials scale with the window: two separate
+  dials when it's wide, one dual-needle dial when it's compact. A
+  PEAK light per channel at −1 dBFS shares the LED meters' hold
+  setting. Faces follow the colour theme and Dark/Light, or a fixed
+  vintage cream face with Classic colours on. Space/Shift+arrow
+  shortcuts work from the VU window too. By default the LED meters
+  are hidden (and that area collapses) while the VU window is open,
+  coming back when it closes.
 
 ## Track info & cover art
 
@@ -111,7 +124,8 @@ run may show a one-time OS security prompt — see `README.txt`.
 ## Header & transport
 
 - Toolbar (left to right): Choose folder, Random play, Clear playlist,
-  Dark/Light, **Options** (new gear icon — see below), Help.
+  **VU meters** (gauge icon, new in v1.4), Dark/Light, **Options**
+  (gear icon — see below), Help.
 - Icons sit at 30px — bigger than the very first build (26px), a bit
   smaller than an intermediate pass (34px) now that the row holds
   fewer of them (colour theme, sub-folders, and the activity log all
@@ -146,8 +160,13 @@ grouped in one place instead:
   hand-picked. Remembered between sessions.
 - **Level meters** (new in v1.3) — **Classic colours** (off by
   default: green below -3dB for every colour theme, like hardware
-  meters) and **Peak indicator hold** (0.5s, 1s, 2s default, 3s, 5s,
-  10s, or Until cleared). Both remembered between sessions.
+  meters; also switches the VU meters to the vintage cream face) and
+  **Peak indicator hold** (0.5s, 1s, 2s default, 3s, 5s, 10s, or
+  Until cleared). v1.4 added the VU window's two settings: **Hide LED
+  meters while the VU window is open** (on by default) and **0 VU
+  reference** (−20, −18 default, −14, −12, −10, −8 dBFS — older,
+  dynamic recordings read well at −18; loud modern masters need −10
+  or −8). All remembered between sessions.
 - **Include sub-folders** — on by default; same instant-re-filter
   behaviour as always, now a checkbox here instead of its own header
   icon.
@@ -240,7 +259,7 @@ understanding rather than being surprised by:
   close was tried, in v0.95, and removed in v0.96 for not being
   reliable enough — see `CHANGELOG.md` for the full story.)
 - **The header wraps onto a second line at very narrow window widths**
-  if there's not enough room for the title and all six toolbar icons
+  if there's not enough room for the title and all seven toolbar icons
   on one line — expected behaviour, not a layout bug, and resolves
   itself as the window widens.
 - **Mobile (iOS/Android) is genuinely untested.** The folder-picker API

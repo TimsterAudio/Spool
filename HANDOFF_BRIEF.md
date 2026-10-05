@@ -1,5 +1,5 @@
 # Spool — Handoff Brief
-Timster's Audio Works · v1.3 · prepared for project handoff
+Timster's Audio Works · v1.4 · prepared for project handoff
 
 This document is for whoever picks this project up next — including a
 future Claude Code session with none of this project's conversation
@@ -20,7 +20,7 @@ purpose.
 
 ## Where this project actually stands
 
-**v1.3, feature-complete for its current scope.** Not "done
+**v1.4, feature-complete for its current scope.** Not "done
 forever" — there's a real, deliberately deferred list below — but
 everything currently in the app has been through multiple rounds of
 real tester feedback since the v0.95 Release Candidate, with reported
@@ -47,9 +47,18 @@ loop — each step was looked at between rounds — which is how a
 periodic meter stall (garbage collection from per-frame allocations)
 was caught and fixed before release. See the CHANGELOG's v1.3 entry.
 
+v1.4 adds optional needle VU meters in a window of their own
+(Picture-in-Picture in Chrome/Edge, a pop-up elsewhere), with an
+Options setting — on by default — that hides the LED meters while it's
+open, plus a selectable 0 VU reference. Two process changes came with
+it: Spool is now in a **git repository**, and Spool can now be
+**run inside the build environment** (headless Chromium) for
+automated checks — see "Testing status." A theme-coloured window title
+bar was tried during this pass and dropped (see the CHANGELOG).
+
 ## Architecture
 
-One file: `spool.html`. ~3,700 lines — no separate CSS or JS files, no
+One file: `spool.html`. ~4,300 lines — no separate CSS or JS files, no
 bundler, no `node_modules`, no package.json. Open it in a browser and
 it runs. That's a deliberate constraint, not a limitation to fix —
 see `WHAT_SPOOL_IS.md` for why "no build step" is load-bearing to what
@@ -82,7 +91,11 @@ Inside the one file:
   then the peak LED block — read the comment above
   `triggerPeakLeds` before adding anything to the meter's animation
   loop: per-frame allocation there caused a visible stall once
-  already) → transport controls
+  already) → VU meter window (`vu` state object; read the long
+  comment at the top of that section first — it covers the
+  measurement convention, needle physics, why it runs on the VU
+  window's own frames, and how closing is detected) → transport
+  controls
   (`togglePlayPause()`/`showPlayState()`/`showPauseState()`, the
   shared functions both the on-screen buttons and everything below
   call into) → Media Session (OS-level "now playing" info and
@@ -144,7 +157,7 @@ audio files and cover art the user's own folder provides.
 - `icon-180.png` / `icon-192.png` / `icon-512.png`, `manifest.json` —
   PWA-style icon set and manifest, referenced by the launcher/app-mode
   experience.
-- `User Guide.txt` — the full, novice-facing manual. 16 numbered
+- `User Guide.txt` — the full, novice-facing manual. 17 numbered
   sections. If you add a feature, this is the document most likely to
   need a new section — check `grep -n "section [0-9]" "User Guide.txt"`
   for cross-references before renumbering anything.
@@ -156,7 +169,7 @@ audio files and cover art the user's own folder provides.
 - `FEATURE_SUMMARY.md` — complete current feature list, organized by
   area, plus what's explicitly not included and why. The fastest
   document to scan for "does Spool already do X."
-- `CHANGELOG.md` — full version history from v0.1 to v1.3. Large, and
+- `CHANGELOG.md` — full version history from v0.1 to v1.4. Large, and
   worth searching rather than reading linearly — most design decisions
   in the codebase are explained in more depth in their original
   changelog entry than anywhere else, including features that were
@@ -196,6 +209,23 @@ went to the project owner's real browser after every round instead of
 only at release, and real observations ("a slight pause every 10–20
 seconds") came straight back. That's how the one real v1.3 bug was
 found — nothing at the code level pointed to it.
+
+**v1.4 changed this materially.** A headless Chromium turned out to
+be available in the build environment, and Spool was run in it for
+real: generated test tones loaded through the actual folder input,
+playback started, the VU window opened (both Picture-in-Picture and
+the pop-up fallback), and readings taken straight off the rendered
+dials. That verified things code review never could — calibration
+(a −18 dBFS tone reads exactly 0 VU), needle ballistics, the LED
+meters hiding and returning in every order — and caught two real
+bugs before release. Screenshots of the rendered output were checked
+too. Still out of reach: real audio output, real displays, and how a
+specific OS/browser handles windows (the title-bar experiment in v1.4
+is the example — fine in principle, invisible on Mint + Brave). So
+the rule below still holds, just with a much smaller unverified area:
+real-world testing remains the final word, and v1.4's one real
+finding (the reference range being too low for modern masters) came
+from it.
 
 The encouraging side of this: real testers, on real browsers, have
 been using it since the v0.95 Release Candidate, and the bug reports
@@ -346,20 +376,16 @@ they were raised:
 
 ## Recommended next steps
 
-1. **Move this into a real git repository** before any further
-   development, even solo. This project's actual history — a feature
-   built and reverted, a UX decision made and then explicitly walked
-   back after more feedback, several fixes made and deliberately held
-   before release — is exactly the pattern version control exists for.
-   None of that history currently exists anywhere except this
-   conversation and the prose in `CHANGELOG.md`. The hardware media
-   key saga (v1.0.4 through v1.2, "Testing status" above) is the
-   clearest possible case for this: nine patch releases, each isolating
-   one specific, real cause layered under the last. A proper commit
-   history — one commit per attempt, a clean `git diff` between any two
-   of them, `git bisect` if a regression ever shows up in that
-   territory again — would have made that whole investigation easier
-   to follow at every step, not just afterward.
+1. **Use the git repository** (in place as of v1.4) — one commit per
+   change from here on, ideally one per attempt when chasing a bug.
+   Everything before v1.4 exists only as the prose in `CHANGELOG.md`;
+   the hardware media key saga (v1.0.4 through v1.2, "Testing status"
+   above — nine patch releases, each isolating one real cause layered
+   under the last) is the clearest case for why that matters: a clean
+   `git diff` between attempts, and `git bisect` if a regression ever
+   shows up in that territory again, would have made it far easier to
+   follow. Worth tagging each release (`v1.4`, …) so versions in these
+   documents map to commits.
 2. **Consider Claude Code (or equivalent) for continued development**,
    working directly against that repo. This project outgrew a chat
    interface's natural shape a while before this handoff — a single
@@ -369,9 +395,10 @@ they were raised:
    work. Point a fresh session at this repo with this brief as
    starting context, rather than trying to replay this project's full
    conversation history into a new one.
-3. **Get real browser testing into the loop early** for whatever comes
-   next, given "Testing status" above — this project has never had
-   the ability to do that itself.
+3. **Keep real browser testing in the loop** for whatever comes next.
+   Headless runs (see "Testing status") now cover a lot, cheaply —
+   worth doing for any change — but real listening on real hardware
+   is still what finds the problems that matter most.
 4. **Read `WHAT_SPOOL_IS.md` before scoping new work.** Several
    reasonable-sounding features (a file browser, cloud sync, telemetry
    of any kind, auto-updates) are deliberately, permanently out of

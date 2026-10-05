@@ -1,6 +1,135 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.4 — VU Meters (in their own window)
+Optional classic needle VU meters, opened from a new header icon into
+a window of their own. Also the first release tested by actually
+running Spool inside the build environment (headless Chromium, real
+audio files), on top of the project owner's own real-browser testing.
+
+### The VU window
+- **New gauge icon in the header** (between Clear playlist and
+  Dark/Light) opens and closes it; highlighted while open. The header
+  now holds seven icons.
+- **Its own window, not part of the main layout.** Two readable dials
+  don't fit the main layout at the launchers' default 800×800 size
+  (they'd come out around 150px each, scale numbers ~6px), so they
+  live in a separate window instead: a **Document Picture-in-Picture**
+  window where the browser offers it (Chrome/Edge — always on top,
+  like a meter bridge), an **ordinary pop-up** otherwise. Both paths
+  tested.
+- **Scales with the window.** The dials are SVG, so any size renders
+  cleanly. A wide window shows **two separate dials**; once each would
+  drop below 200px, it switches to **one dual-needle dial** (L and R
+  needles, colour-keyed on the face's lower plate).
+- **Runs on the VU window's own animation frames**, so the needles
+  keep moving with the main window minimised. Reads the same analysers
+  as the LED meters, every sample once.
+- **Space and Shift+arrow shortcuts work from the VU window** — the
+  main keyboard handler is now a named function both windows share.
+- Closing is detected from the window's own `pagehide`, with a
+  once-a-second check as a safety net, so the LED meters can't be left
+  hidden behind a window that's already gone. A pop-up is also closed
+  if the main window closes (Picture-in-Picture does this itself).
+
+### Measurement and ballistics
+- **Average, not peak.** Full-wave rectified average over each
+  frame's new samples, scaled by π/2 so a steady sine reads its peak
+  level — the usual convention, so "0 VU = −18 dBFS" means a sine
+  peaking at −18 dBFS reads 0.
+- **Needle modelled as a damped spring.** Verified in the build
+  environment against a −18 dBFS test tone: 99% of travel in about
+  0.3s with about 1% overshoot (the VU standard), settling exactly at
+  0 VU. The fall is deliberately 10% slower than the rise — chosen by
+  ear during the mockups, a small, intended departure from the
+  symmetric standard.
+- **Linear-in-voltage dial**, as real VU meters are: 0 VU at ~71% of
+  the arc, +3 at the end stop, red zone 0 to +3.
+
+### PEAK lights
+- One per channel on each face, lit at **−1 dBFS** from the raw
+  per-frame peak — the clip warning, since a VU needle is too slow by
+  design to show one. Same hold-time setting as the LED meters' peak
+  lights; click to clear (clearing either set clears both). Timing
+  uses the VU window's own frame clock, since a separate window has
+  its own time origin.
+
+### Faces and colours
+- **Classic colours off:** the face follows the colour theme and
+  Dark/Light mode — derived live from the theme's own custom
+  properties, so every combination gets a matching face with no second
+  colour table to maintain. Updates instantly on any theme, mode or
+  OS-appearance change.
+- **Classic colours on:** a fixed vintage cream face for every theme
+  — the VU equivalent of the LED ladder's fixed green. On the
+  dual-needle face, R is navy rather than red so it doesn't disappear
+  into the red zone.
+- **Depth**: a lit bezel, a recessed backlit face with edge falloff,
+  a soft needle shadow, glass reflection, a domed PEAK lens — all
+  static shading except the needle shadow, which is two extra lines
+  moving with the needle. No blur filters.
+
+### Options → Level meters
+- **"Hide LED meters while the VU window is open"** — on by default.
+  The LED meter area collapses (the scrubber moves up) and the LED
+  meters stop doing any work at all; they come back, cleared, the
+  moment the VU window closes, however it closes. Changing the setting
+  while the window is open applies immediately.
+- **0 VU reference:** −20, −18 (default), −14, −12, −10, −8 dBFS.
+  Originally just −20/−18/−14; extended after the first real-music
+  test reported the needles running in the red even at −14 on a track
+  that only just reached 0 on the LED meters. Investigated as a
+  possible calibration bug and confirmed not to be one: the meter was
+  right, and the range was too low. LED meters show peaks; VU shows
+  average level, and modern masters average only 8–10 dB below full
+  scale versus 18–20 for older, dynamic recordings. Simulated in the
+  build environment: a −9 dBFS-average "modern master" pins the needle
+  at −18 and −14 and reads about +3 at −10, +1 at −8; a −20
+  dBFS-average dynamic recording reads 0 at −18. Help and Options
+  text now explain this so the meter doesn't look broken.
+- Both remembered between sessions (`spool-vu-hide-leds`,
+  `spool-vu-ref`).
+
+### Performance
+- Same rule as the LED meters after the v1.3 stall: **nothing
+  allocated per frame.** Needle angles go through pre-made
+  `SVGTransform` objects (`setRotate`) rather than transform strings;
+  the dials are only rebuilt on layout or theme change.
+
+### Tried and dropped: theme-coloured title bar
+- Spool's `theme-color` (still a fixed `#15171a` that matches no
+  theme) was made to follow the colour theme and mode. On the project
+  owner's Linux Mint + Brave setup the title bar stayed grey — the
+  window manager draws it there, not the browser — and adjusting Brave
+  settings to test further wasn't worth it for a cosmetic gain.
+  Reverted completely; not in this release. Would likely work on
+  Windows, or with Brave drawing its own window frame, if anyone
+  revisits it.
+
+### Testing
+- **New: Spool can now be run inside the build environment** — a
+  headless Chromium was available, driven by Playwright with generated
+  test tones loaded through the real folder input. Verified:
+  calibration (−18 dBFS tone → 0 VU), ballistics, PEAK lights,
+  pause → needles to rest, keyboard shortcuts from the VU window,
+  both window types opening/closing/reopening, LED meter
+  hide/collapse/restore in every order, theme and Classic face
+  changes. Not verifiable there: anything about real audio output,
+  real displays, or a specific OS/browser's window behaviour. Two
+  small bugs caught this way before release: the VU window's title
+  being wiped during setup, and the Picture-in-Picture check not
+  coping with the API being present but unusable.
+- **Real-world:** tested by the project owner with real music on
+  Linux Mint + Brave — the source of the reference-range change above.
+
+### Project
+- Spool now lives in a git repository.
+
+### Documentation
+- In-app Help, `User Guide.txt` (new section 17; section 14
+  updated), `FEATURE_SUMMARY.md`, `WHAT_SPOOL_IS.md` and
+  `HANDOFF_BRIEF.md` updated to match.
+
 ## v1.3 — Level Meters Rebuilt: Segmented dB Scale, Peak LEDs, Classic Colours
 The first feature work since the v1.2 resting point, and the first
 pass on this project with a real browser in the loop as it was built:
