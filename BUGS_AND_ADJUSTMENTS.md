@@ -65,7 +65,7 @@ and embedded art, some MP3, an album with no cover).
   in Retro, and the PLAY/PAUSE keys follow along.
 
 **Retro look — counter and meters**
-- [ ] A15. The tape counter matches the time; digits **roll smoothly**
+- [x] A15. **Checked (2026-10-05, Mint + Brave): mostly OK, but the tens-of-seconds drum jumps without rolling at each minute boundary. That's C5.** The tape counter matches the time; digits **roll smoothly**
   as seconds tick over (not jerky, no backwards spins); a seek or new
   track jumps straight to the new time.
 - [ ] A16. ELAPSED / REMAIN switch works and is remembered.
@@ -119,4 +119,5 @@ is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
 | C2 | 2026-10-05 | Linux Mint · Brave · real, very hot masters | Even at the highest 0 VU reference (−8 dBFS) the needles run in the red on very loud masters. | Add a **−6 dBFS** reference option alongside −20 … −8 (Options → 0 VU reference), with the Help/Options note and User Guide s.14/17 updated. At −6, a full-scale sine reads +6 VU, beyond the +3 end stop, so peaks will still pin the needle; that's how a real VU meter behaves on a signal that hot. | Open |
 | C3 | 2026-10-05 | Linux Mint · Brave · Retro | START, PREV and NEXT don't move when clicked. Only PLAY and PAUSE ever look pressed, because they latch. | START / PREV / NEXT should **press in while clicked and spring back on release**, like momentary keys on a deck. Today there's no `:active` styling anywhere in the app. Seen again in A13. Fix: give the Retro keys a pressed state on `:active` (same press-in as the latched keys, without the lamp), so PLAY and PAUSE also visibly go down at the moment of the click. Confirmed: Retro keys. (Standard's transport has its own entry, C4.) | Open |
 | C4 | 2026-10-05 | Linux Mint · Brave · Standard | Standard's transport icons (back to start, previous, play/pause, next) give no feedback when clicked. They only change colour on hover. | **Subtle press feedback** while clicked: e.g. the icon shrinks slightly (~92%) and takes the accent colour, springing back on release, with a very short transition. Deliberately understated, to keep Standard's plain look. This is an intended change to Standard, but it only shows during a click, so the Standard regression check (static screenshots) isn't affected. Disabled buttons should show no feedback. | Open |
-| C5 | | | | | |
+| C5 | 2026-10-05 | Linux Mint · Brave · Retro | Tape counter: going from x:59 to the next minute, the tens-of-seconds drum **jumps from 5 to 0 without rolling**. The same happens counting down in REMAIN mode, where it jumps from 0 to 5. Every other digit rolls. | All four drums roll at every change, including the tens-of-seconds drum's 5→0 (and 0→5 counting down). Cause: this was a known design shortcut, not an oversight. That drum uses the same 0–9 strip as the others, so 5→0 isn't a single step and it snaps. Fix: give the tens-of-seconds drum its own strip, 0–5 plus a trailing 0, so 5→0 rolls forward one cell and 0→5 rolls back, the same trick the other drums use for 9→0. | Confirmed |
+| C6 | | | | | |
