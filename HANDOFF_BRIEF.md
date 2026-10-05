@@ -206,6 +206,11 @@ audio files and cover art the user's own folder provides.
   building folder-persistence again, since the reasoning for pulling
   it back out is specific and still applies).
 - `HANDOFF_BRIEF.md` — this file.
+- `tools/` — development-only test tools (not needed to run Spool):
+  a test-audio generator, `run-checks.js` (tags, the Standard
+  regression check, Retro behaviour, VU calibration, screenshots, all
+  in headless Chromium) and `frame-timing.js`. See `tools/README.md`.
+  Run them before committing any change to `spool.html`.
 
 ## Testing status — read this before trusting anything blindly
 
