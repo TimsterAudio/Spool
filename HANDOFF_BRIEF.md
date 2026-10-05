@@ -1,5 +1,5 @@
 # Spool — Handoff Brief
-Timster's Audio Works · v1.4 · prepared for project handoff
+Timster's Audio Works · v1.5 · prepared for project handoff
 
 This document is for whoever picks this project up next — including a
 future Claude Code session with none of this project's conversation
@@ -20,7 +20,7 @@ purpose.
 
 ## Where this project actually stands
 
-**v1.4, feature-complete for its current scope.** Not "done
+**v1.5, feature-complete for its current scope.** Not "done
 forever" — there's a real, deliberately deferred list below — but
 everything currently in the app has been through multiple rounds of
 real tester feedback since the v0.95 Release Candidate, with reported
@@ -56,9 +56,23 @@ it: Spool is now in a **git repository**, and Spool can now be
 automated checks — see "Testing status." A theme-coloured window title
 bar was tried during this pass and dropped (see the CHANGELOG).
 
+v1.4.1 fixed FLAC tags and embedded art never being read (an extension
+gate that left FLAC out — the parser itself was fine; found only by
+running real files through the real app).
+
+v1.5 adds an optional **Retro look** — a cassette-deck layout with a
+tape counter, latching piano-key transport and VU dials inline in the
+deck — switched from a new cassette icon in the header. **Standard
+remains the default and is deliberately unchanged** (the one visible
+difference is the extra header icon, with icon spacing tightened from
+6px to 4px so the header still fits on one line at 800px). That's a
+standing decision from the project owner, not an accident: Standard
+is where Spool started and should stay consistent; Retro is opt-in.
+The VU window stays available in both looks.
+
 ## Architecture
 
-One file: `spool.html`. ~4,300 lines — no separate CSS or JS files, no
+One file: `spool.html`. ~4,900 lines — no separate CSS or JS files, no
 bundler, no `node_modules`, no package.json. Open it in a browser and
 it runs. That's a deliberate constraint, not a limitation to fix —
 see `WHAT_SPOOL_IS.md` for why "no build step" is load-bearing to what
@@ -79,7 +93,17 @@ Inside the one file:
   below for why that shaped a lot of decisions like this one).
 - **HTML markup**, single-column source order that reflows into two
   different layouts (stacked vs. side-by-side) purely via CSS Grid at
-  a 760px breakpoint — no JS-driven layout switching.
+  a 760px breakpoint — no JS-driven layout switching *within the
+  Standard look*. The Retro look (v1.5) is the one exception, and a
+  contained one: `applyLook()` moves ten existing elements into the
+  `#retroTop` / `#retroDeck` containers and back (placeholder comments
+  mark each element's Standard home), so there's still one of every
+  element and no listener or reference changes. All Retro styling
+  lives in its own block at the end of the stylesheet under
+  `:root[data-look="retro"]`; nothing above it was edited for Retro.
+  If you change Standard's markup around the cover, playlist,
+  now-playing, meters, scrubber, time row, transport or meta strip,
+  check `RETRO_MOVES` still describes it.
 - **`<script>` block**, one IIFE, everything scoped inside it. Roughly
   in this order: DOM element references → playback engine (Web Audio
   API, gapless scheduling) → gapless metadata parsing (LAME/iTunSMPB
@@ -94,8 +118,12 @@ Inside the one file:
   already) → VU meter window (`vu` state object; read the long
   comment at the top of that section first — it covers the
   measurement convention, needle physics, why it runs on the VU
-  window's own frames, and how closing is detected) → transport
-  controls
+  window's own frames, and how closing is detected; v1.5 added a
+  second host, `vu.mode === 'inline'`, drawing a flatter dial face
+  into the Retro deck on the main window's frames) → Retro look
+  (`applyLook`, `RETRO_MOVES`, the tape counter's drums — same
+  no-per-frame-allocation rule as the meters — and `setDeckState`
+  for the latching keys) → transport controls
   (`togglePlayPause()`/`showPlayState()`/`showPauseState()`, the
   shared functions both the on-screen buttons and everything below
   call into) → Media Session (OS-level "now playing" info and
@@ -157,7 +185,7 @@ audio files and cover art the user's own folder provides.
 - `icon-180.png` / `icon-192.png` / `icon-512.png`, `manifest.json` —
   PWA-style icon set and manifest, referenced by the launcher/app-mode
   experience.
-- `User Guide.txt` — the full, novice-facing manual. 17 numbered
+- `User Guide.txt` — the full, novice-facing manual. 18 numbered
   sections. If you add a feature, this is the document most likely to
   need a new section — check `grep -n "section [0-9]" "User Guide.txt"`
   for cross-references before renumbering anything.
@@ -169,7 +197,7 @@ audio files and cover art the user's own folder provides.
 - `FEATURE_SUMMARY.md` — complete current feature list, organized by
   area, plus what's explicitly not included and why. The fastest
   document to scan for "does Spool already do X."
-- `CHANGELOG.md` — full version history from v0.1 to v1.4. Large, and
+- `CHANGELOG.md` — full version history from v0.1 to v1.5. Large, and
   worth searching rather than reading linearly — most design decisions
   in the codebase are explained in more depth in their original
   changelog entry than anywhere else, including features that were
@@ -226,6 +254,15 @@ the rule below still holds, just with a much smaller unverified area:
 real-world testing remains the final word, and v1.4's one real
 finding (the reference range being too low for modern masters) came
 from it.
+
+v1.5 added one more habit worth keeping: a **Standard regression
+check**. Because Standard must not change, the v1.5 build compared
+Standard against the previous commit in the same headless browser —
+same folder, same window sizes — and required everything below the
+header to be pixel-identical, plus the header to stay one line with a
+track playing (that second check is what caught the eighth icon
+wrapping the header at 800px). Worth repeating for any change that
+isn't meant to touch Standard.
 
 The encouraging side of this: real testers, on real browsers, have
 been using it since the v0.95 Release Candidate, and the bug reports
