@@ -1,0 +1,636 @@
+SPOOL — USER GUIDE
+Timster's Audio Works
+(A friendly, no-assumptions walkthrough. If you already know your way
+around a browser, skip to whichever section you need.)
+
+
+====================================
+1. WHAT IS THIS?
+====================================
+Spool is a simple music player that runs entirely inside your web
+browser — there's nothing to install in the traditional sense. You give
+it a folder of audio files on your computer, and it plays them, one
+after another, with no gaps between tracks that belong together (like a
+live album or a concept album where songs run into each other).
+
+Nothing you play is uploaded anywhere. Everything happens locally, on
+your own computer, inside your own browser.
+
+
+====================================
+2. GETTING STARTED
+====================================
+This folder contains everything Spool needs. Keep all the files
+together — don't move spool.html out on its own.
+
+To open Spool, double-click the launcher for your operating system:
+
+  Windows:  "Launch on Windows.bat"
+  macOS:    "Launch on Mac.command"
+  Linux:    "Launch on Linux.sh"
+
+This opens Spool in its own clean window — no address bar, no tabs, no
+bookmarks bar, just the player itself.
+
+The layout adjusts to how wide that window is: narrow, everything
+stacks top-to-bottom; wide enough, cover art and the controls sit on
+the left with the track list running alongside on the right, so there's
+less scrolling to get through a long list. Resizing the window switches
+between the two automatically — there's nothing to turn on.
+
+FIRST TIME ONLY: your computer will probably show a security warning,
+because this launcher isn't signed by a registered software publisher.
+This is normal for small independent tools like this one. Here's how to
+get past it, once:
+
+  Windows: You'll see "Windows protected your PC." Click "More info",
+           then click "Run anyway."
+  macOS:   Right-click (or Control-click) the .command file and choose
+           "Open" from the menu. A plain double-click is blocked the
+           first time; right-click → Open is how you approve it.
+  Linux:   You may need to right-click the .sh file, go to Properties,
+           and enable "Allow executing file as program" — or open a
+           terminal in this folder and type:
+                chmod +x "Launch on Linux.sh"
+
+You only need to do this once per computer.
+
+If nothing happens when you double-click the launcher, it's most likely
+because you don't have Chrome, Edge, or Brave installed (see section 8,
+"Which browser do I need?").
+
+
+====================================
+3. LOADING YOUR MUSIC
+====================================
+Click the folder-with-a-plus icon near the top-right of the player (it's
+labeled "Choose folder" if you hover over it). Your operating system's
+normal folder picker will open — navigate to the folder that contains
+your album (or your whole music library, if you want) and select it.
+
+Spool will scan that folder for audio files it can play and build a
+playlist from what it finds. The track list appears in the player, and
+the first track's name shows near the top, ready to play.
+
+THE "UPLOAD" CONFIRMATION DIALOG
+Right after you pick a folder, your browser will show its own popup
+asking you to confirm — something like "Upload N files to this site?"
+with Upload / Cancel buttons. This is not a Spool feature and Spool
+cannot skip or suppress it; it's your browser's own security check,
+shown for any website that reads a whole folder at once, because
+reading every file in a folder looks the same to the browser as
+collecting them to upload somewhere. Nothing is actually uploaded —
+Spool only reads the files locally, in your browser, to play them. Just
+click "Upload" (or whatever your browser calls it) to continue. You'll
+see this once per folder you select, every session.
+
+WHY A FOLDER, AND NOT INDIVIDUAL FILES?
+Browsers don't allow a webpage to reach out and find files sitting next
+to the one you picked — it's a privacy protection, not a bug. Choosing
+the whole folder is what lets Spool automatically find things like
+cover art without you having to hunt for them yourself.
+
+SUB-FOLDERS
+By default, Spool also picks up tracks in any sub-folders inside the one
+you chose (handy if your library is organized as Artist/Album folders
+nested inside a bigger folder). If you'd rather only load files sitting
+directly in the folder you picked — ignoring anything nested deeper —
+open the Options panel (the gear icon near the top-right) and untick
+"Include sub-folders." Toggling it updates your playlist immediately —
+no need to reselect anything. See section 14 for the full Options panel
+and everything else that lives there now.
+
+CLEARING THE PLAYLIST
+Click the trash-can icon near the top-right of the player (next to
+Random play) to empty the currently loaded playlist and stop whatever
+is playing. This doesn't touch any file on your computer — it only
+resets what Spool itself is showing. It's dimmed and does nothing when
+there's no playlist loaded. Picking a folder afterward starts
+completely fresh, not layered on top of whatever was cleared.
+
+
+====================================
+4. PLAYING MUSIC
+====================================
+Press the Play/Pause icon in the middle of the transport row. While
+Spool is preparing a track for the first time, that icon will briefly
+spin — this is normal, see section 9 for why.
+
+  Play / Pause    —  the middle icon
+  Previous track  —  the icon to its left
+  Next track      —  the icon to its right
+  Back to start   —  two icons to the left of Play/Pause; jumps to the
+                       first track of the current list (not just the
+                       current track — see section 6 for shuffling that
+                       order)
+
+You can also click any track directly in the playlist to jump straight
+to it.
+
+Two small badges next to the app title, top-left, show the currently
+playing track's file format (FLAC, MP3, and so on) and its own sample
+rate/bit depth at a glance — see section 11 for the second one.
+
+SEEKING WITHIN A TRACK
+Once a track is playing (or loaded), a thin horizontal bar appears above
+the transport buttons showing your position in the track. Click and drag
+it to jump to a different point in the song. It stays greyed-out and
+unusable until the track has finished loading — see section 9.
+
+KEYBOARD SHORTCUTS
+  Spacebar         Play / Pause
+  Shift + →        Next track
+  Shift + ←        Previous track
+These need the Spool window itself to be focused — they're ordinary
+keystrokes, the same mechanism any website uses to respond to your
+keyboard, so they only work while you're actually looking at Spool.
+
+HARDWARE MEDIA KEYS
+A dedicated keyboard's Play/Pause, Next, and Previous keys (or a
+laptop's media function-row keys) work too — and unlike the shortcuts
+above, these work even when Spool's window doesn't have focus, or is
+minimized, because they don't arrive as ordinary keystrokes at all.
+The operating system intercepts them below the browser entirely and
+routes them to whichever app currently holds "now playing" status —
+Spool included, from the moment you've chosen a folder, even before
+you've pressed Play for the first time.
+
+This also means Spool shows up properly in your OS's own media
+controls: the Windows volume flyout / media overlay, macOS Control
+Center and the Touch Bar, a phone's lock screen, and Bluetooth headset
+buttons all show the current track's title, artist, and cover art, and
+their Play/Pause/Next/Previous controls work the same as the physical
+keyboard keys do. Rewind/fast-forward controls, where your device
+offers them, jump the current track by about 10 seconds; a lock-screen
+scrubber, where your device offers one, seeks within the track exactly
+like dragging Spool's own seek bar does.
+
+This works in Chrome, Edge, Firefox, and Safari — this specific
+capability isn't one of the places Spool is limited to Chrome/Edge
+only. If your browser doesn't support it at all (very old versions),
+Spool simply doesn't register with the OS's media controls; nothing
+else about playback is affected either way.
+
+
+====================================
+5. COVER ART
+====================================
+If a track's own folder contains a file named COVER, FRONT, or ALBUM
+(as a .jpg or .png — capitalization doesn't matter for either the name
+or the extension), Spool shows it above the track information while
+that track plays. No extra steps needed.
+
+If there's no such file, Spool falls back to artwork embedded directly
+in the track's own file, if it has any (see section 7 for which file
+types this applies to). Only if neither exists does Spool just show
+the track name and artist instead — no broken image icon, no error.
+
+COVER ART CHANGES PER FOLDER, NOT JUST ONCE
+If you select a parent folder containing several separate albums, each
+in its own sub-folder with its own cover image (with "Include
+sub-folders" turned on — see section 3), Spool shows each album's own
+cover as its tracks come up in the playlist — not just one cover for
+the whole session. The cover switches automatically as playback crosses
+from one album's tracks into another's.
+
+If a particular sub-folder doesn't have its own cover image, Spool
+looks one level up, and keeps looking upward toward the folder you
+originally selected until it finds one. So a single cover sitting at
+the top of your selection still works as a fallback for any album
+underneath it that doesn't have its own — you don't need every single
+folder to have a cover for this to work sensibly.
+
+
+====================================
+6. RANDOM PLAY (SHUFFLE)
+====================================
+Click the dice icon near the top-right of the player (labeled "Random
+play" if you hover over it) to shuffle your currently loaded playlist
+into a new random order. It needs at least 2 tracks loaded to do
+anything, and it's disabled (dimmed) otherwise.
+
+If a track is currently playing, shuffling will keep that same track
+playing — it just reshuffles everything around it, rather than
+interrupting what you're listening to.
+
+
+====================================
+7. TRACK, ARTIST & ALBUM NAMES
+====================================
+For MP3, M4A/AAC/ALAC, and FLAC files, Spool reads the title, artist,
+and album straight out of the file's own tags (what you'd see in
+iTunes, Windows Explorer's file properties, or a tagging tool) when
+they're there. If a tag has a value, that's what's shown — the file
+name isn't even consulted for that piece of information.
+
+For anything a tag doesn't have, or for WAV, AIFF, and OGG files (which
+Spool doesn't read tags from yet), it falls back to the file name
+alone, exactly as before. If your files are named like:
+
+    Pink Floyd - Time.flac
+
+Spool will show "Pink Floyd" as the artist and "Time" as the track
+title. If your files are named some other way (just "Time.flac", for
+example), Spool simply shows the whole file name as the title, with no
+artist line.
+
+The track list itself works a little differently: it shows a tag's
+title when there is one, or the plain file name (not split into artist
+and title) when there isn't — so an untagged "Pink Floyd - Time.flac"
+still reads as "Pink Floyd - Time" in the list, while a tagged file
+just shows "Time" there, same as it does in the now-playing display.
+
+A large folder's track list may take a moment to fill in with real tag
+titles right after you choose it — Spool reads each file's tags in the
+background rather than making you wait for the whole folder before
+anything's playable, so titles can visibly update from file names to
+tag titles over a second or two on a big library.
+
+
+====================================
+8. WHICH BROWSER DO I NEED?
+====================================
+Spool needs Chrome, Microsoft Edge, or Brave installed for the launcher
+scripts to open it in a clean, chrome-less window. These are all free to
+download if you don't already have one.
+
+Beyond the launcher, which audio FORMATS play back also depends on your
+browser, because Spool relies entirely on your browser's own built-in
+decoders — it doesn't do any decoding of its own:
+
+  MP3              Plays in every major browser
+  AAC (.m4a)       Plays in every major browser
+  ALAC (.m4a)      Safari only — Chrome and Edge cannot play ALAC
+  FLAC             Chrome, Edge, Brave, and Safari (11 or newer)
+  WAV              Plays in every major browser
+  AIFF             Safari only
+  OGG              Chrome, Edge, and Brave — not Safari
+
+If a track won't play and shows an error message, this table is almost
+always why — it's a codec-support gap in the browser, not a broken file.
+Your options are: open the same folder in Safari instead (for ALAC or
+AIFF specifically), or re-encode the track to a more universally
+supported format like AAC, MP3, or FLAC.
+
+A quick note on ALAC and AAC specifically: both formats live inside the
+same .m4a file extension, so Spool can't always tell which one you have
+just from the file name — if it's actually ALAC, it will only play in
+Safari even though the badge might say "M4A" either way.
+
+
+====================================
+9. WHY DOES THE FIRST TRACK TAKE A MOMENT?
+====================================
+To play tracks with no gap between them, Spool has to fully prepare
+(decode) each track in advance rather than streaming it a little at a
+time. This means:
+
+  - The very first track after you press Play, and the track right
+    after selecting a new folder, involves a brief pause while Spool
+    gets it ready. You'll see the Play button spin during this moment.
+  - The seek bar and total track time stay blank until that preparation
+    finishes — there's no way to know a track's exact length until it's
+    been fully decoded.
+  - Once a track IS playing, Spool is already quietly preparing the next
+    one in the background, so the transition between them has no gap.
+
+This only affects the very first track of a session (or right after
+loading a new folder) — everything after that should feel instant.
+
+
+====================================
+10. GAPLESS PLAYBACK
+====================================
+Spool is built to play consecutive tracks — like songs on a live album,
+a classical piece split across movements, or a concept album where
+tracks run together — with no audible gap or click between them.
+
+How well this works depends on the file format:
+
+  FLAC, WAV, AIFF     Should be essentially perfect. These formats
+                       store audio exactly, with nothing extra to trim.
+
+  AAC / ALAC (.m4a)    Very good, IF the file includes a particular
+                       piece of hidden metadata (called "iTunSMPB") that
+                       most iTunes rips, Apple Music downloads, and
+                       professional audio tools include automatically.
+                       Spool reads this tag and trims the file precisely.
+
+  MP3                  Good, but not guaranteed perfect. Spool reads a
+                       similar piece of metadata from MP3 encoders (the
+                       "LAME tag"), but has to make a reasonable
+                       assumption about how your specific browser's MP3
+                       decoder behaves internally — something no webpage
+                       can ask the browser directly. In practice this
+                       should be very close, but MP3 is the one format
+                       where a very small gap is still possible.
+
+Manually skipping to another track, or dragging the seek bar, is always
+a deliberate jump rather than a continuous transition — gapless playback
+only applies to tracks flowing naturally into each other during normal
+playback.
+
+
+====================================
+11. SAMPLE RATE & BIT DEPTH
+====================================
+A small badge next to the format badge (top-left, next to the app
+title) shows the currently playing file's own sample rate, and bit
+depth where that's a meaningful figure — for example:
+
+    24-bit · 96 kHz
+
+Lossy formats like MP3 and AAC don't store audio as an exact bit depth
+the way FLAC or WAV do, so those show the sample rate alone (just
+"44.1 kHz," say) rather than a fabricated bit-depth number.
+
+WHERE THESE NUMBERS COME FROM
+Read directly out of each file's own header — the same hidden
+technical detail a program like Audacity or a media info tool would
+show you. This badge describes the file itself, nothing about the
+live audio pipeline underneath it.
+
+HOW SPOOL ACTUALLY PLAYS THESE BACK
+Separately from what the badge shows, Spool decodes every track at its
+own native rate (the decode step itself never resamples anything) and
+locks its live audio output to whichever track plays first in a
+session — so a playlist that stays on one sample rate throughout plays
+back with zero resampling anywhere in the chain. That's simply how
+Spool plays audio, all the time, not something this badge reports on
+a track-by-track basis.
+
+
+====================================
+12. DARK / LIGHT MODE
+====================================
+Click the sun/moon icon near the top-right to switch between dark and
+light appearance. Spool starts by matching your system's preference, but
+once you click the toggle, your choice is remembered on that computer
+for next time.
+
+
+====================================
+13. TROUBLESHOOTING
+====================================
+
+"The launcher does nothing when I double-click it."
+  You likely don't have Chrome, Edge, or Brave installed. See section 8.
+  On Linux specifically, browsers installed via Flatpak or Snap are
+  supported — if it's still not finding your browser, open a terminal,
+  run the launcher from there, and read what it prints; it explains what
+  it searched for and what it found.
+
+"A track shows an error and won't play."
+  Almost always a format-support gap in your browser. See section 8's
+  table, and try the same folder in Safari if the file is ALAC or AIFF.
+
+"There's a small click or gap between two tracks that should run
+together."
+  See section 10 — this is most likely an MP3 file without embedded
+  gapless metadata, or a file that simply doesn't have the standard tag
+  Spool looks for. FLAC/WAV/AIFF should not have this issue.
+
+"I don't see an 'Install this as an app' option in my browser."
+  That's expected when opening spool.html directly — browsers only
+  offer to install pages served over a secure connection (https, or a
+  local web server), not a plain file opened by double-click. The
+  "Launch on ___" scripts in this folder are the intended way to get a
+  clean, app-like window without needing to install anything at all.
+
+"My browser asks to 'upload' my files when I choose a folder — is that
+safe?"
+  Yes. This is a standard browser confirmation, not a Spool feature, and
+  it appears for any website that reads a whole folder at once. Nothing
+  is actually sent anywhere — Spool only reads the files locally to play
+  them. See section 3 for more detail. There's no way to suppress this
+  dialog; it's a browser-level security check outside Spool's control.
+
+"My changes / selected folder disappeared after I closed Spool."
+  Expected — Spool doesn't save or remember your music library between
+  sessions. Selecting your folder again takes a few seconds.
+
+"The Options panel says I need to 'reconnect' my log folder."
+  Normal, not an error — your browser wants that folder access
+  reconfirmed for this session before Spool can write to it again.
+  Click "Reconnect log folder" once; logging resumes immediately, and
+  nothing already in the log is affected either way.
+
+"Activity log won't work in Brave even though I already enabled the
+flag."
+  Fixed as of this version — an earlier version of this fix mistakenly
+  showed the Brave warning to every Brave user regardless of whether
+  the flag was on, instead of only when the folder picker actually
+  fails. If you still see it after enabling
+  brave://flags/#file-system-access-api and restarting Brave, click
+  "Try again" in the log panel — it should proceed normally.
+
+"Activity log's 'Choose log folder' button does nothing in Brave."
+  Brave blocks the underlying browser feature by default, even though
+  Brave is Chromium-based like Chrome/Edge — this is Brave's own
+  setting, not a Spool bug. The panel explains this and links the flag
+  that re-enables it (brave://flags/#file-system-access-api) — see
+  section 14.
+
+
+====================================
+14. THE OPTIONS PANEL
+====================================
+Click the gear icon near the top-right of the player to open Options —
+one panel holding all of Spool's settings, grouped there together
+rather than each having its own separate always-visible header icon,
+since none of them are things most people change every session. Opening it doesn't
+interrupt anything already playing.
+
+COLOUR THEME
+A picker for the app's whole colour theme — amber, green, blue, red,
+purple, teal, or neutral. See section 15 for the full detail on what
+it changes and how it interacts with Dark/Light mode.
+
+LEVEL METERS
+Two settings for the level meters (section 16 explains the meters
+themselves):
+
+  Classic colours — off by default. When ticked, the meters light
+  green below -3dB whatever colour theme you've picked, the way
+  hardware meters traditionally look. When unticked, that part of the
+  meter follows your colour theme instead. The top four steps (-3 to
+  0dB) look the same either way. If you use the green colour theme,
+  you'll barely see a difference — that's expected.
+
+  Peak indicator hold — how long the small peak lights above and
+  below the meters stay on after a peak reaches them: 0.5, 1, 2 (the
+  default), 3, 5 or 10 seconds, or "Until cleared," which keeps them
+  lit until you click them.
+
+Both are remembered between sessions.
+
+INCLUDE SUB-FOLDERS
+On by default — see section 3 for what it does. Living in Options just
+means it's a checkbox here now rather than its own header icon.
+
+ACTIVITY LOG
+Optional and off by default. When turned on, Spool records three kinds
+of event to a log file as they happen: opening a folder (with its name
+and track count), a track starting to play (with its title, artist,
+and album — handy for telling tracks apart in a compilation folder,
+where "artist" alone doesn't say which compilation a track came from),
+and a track failing to play. Nothing else — no pauses, no seeking, no
+volume changes, no window resizing.
+
+This is the feature that reaches outside the browser tab to write a
+real file to your disk, so it needs a browser capability ("File System
+Access") that only Chrome and Edge currently implement by default.
+Firefox and Safari have both explicitly declined to add it — this
+isn't a "not yet," it's unlikely to ever change — so the activity log
+is simply unavailable in those browsers, with Options explaining why
+rather than pretending to work.
+
+BRAVE MAY NEED ONE EXTRA STEP
+Brave is built on the same underlying engine as Chrome, but blocks
+this specific feature by default as one of its own privacy settings —
+independently of Chrome/Edge, and not something Spool can work around.
+Spool tries the normal folder picker first regardless of browser; if
+Brave refuses it, the panel says so directly and points at
+brave://flags/#file-system-access-api — set it to Enabled, restart
+Brave, and click "Try again" in the panel. If you'd already enabled
+that flag, this won't come up at all.
+
+TURNING THE LOG ON
+Inside Options, the Activity log section will ask you to choose a
+folder to store the log file in — anywhere on your computer, separate
+from your music folder — then tick "Activity log" itself to turn on
+recording.
+
+Spool remembers the folder you chose for next time. Depending on your
+browser, resuming logging after you reopen Spool may need reconfirming
+the permission — this is a real browser security step, not something
+Spool can skip or automate away entirely, since browsers require an
+actual click before they'll even let a page ask again. Spool opens
+Options on its own at startup when this is needed, so that step is
+right there rather than something you have to remember to go find —
+and a small dot stays on the gear icon itself as a second reminder if
+you close the panel without dealing with it right away. Opening
+Options this way (or at any time the log needs reconnecting) attempts
+the reconnection directly as part of that same click, so in most cases
+it's a single click before your browser's own prompt, rather than
+opening the panel and then finding a second button inside it. Once
+that reconnect actually succeeds, Options closes itself straight back
+to the player — there's nothing left to do at that point, so it
+doesn't sit open waiting for you to close it.
+
+THE LOG FILE ITSELF
+Spool writes spool-activity-log.jsonl into the folder you chose — one
+line of plain JSON per event ("JSON Lines" format), so the file stays
+readable and appendable rather than needing to be rewritten whole from
+scratch. You're welcome to open it in a text editor, or use the Export
+button in the panel to save a copy of everything logged so far as a
+.jsonl file. A Clear log button in the same panel wipes it, with a
+confirmation prompt first since that can't be undone.
+
+WHAT'S NOT LOGGED
+Anything you play, and any folder you open, while activity logging is
+turned off. Turning it on only starts recording from that point
+forward — there's no way to log events retroactively.
+
+
+====================================
+15. COLOUR THEME
+====================================
+Open the Options panel (the gear icon near the top-right — section 14
+covers the panel as a whole) to find a picker for the app's colour
+theme. Seven to choose from: amber (the default), green, blue, red,
+purple, teal, and neutral — a desaturated grey option, for anyone who
+finds even amber a bit too far from a plain, colourless look now that
+it's tinted like the rest.
+
+Unlike a typical "accent colour" setting, picking one of these tints
+the whole app — background, panels, borders, both text colours, and
+the highlight touches (the currently-playing track, active buttons,
+and similar) — not just a single highlight somewhere. It's a genuine
+change of the app's whole colour feel, not a small accent swap.
+
+Dark/Light mode is completely independent of this choice. Every colour
+has its own dark and light version, tuned separately (a colour that
+reads clearly against a dark background is usually too pale against a
+light one), so picking green and then switching to Light mode gives
+you a light, green-tinted app — not a mix of green's dark palette and
+Light mode's usual one. Your colour choice is remembered between
+sessions the same way Dark/Light mode is, and the two settings are
+otherwise unrelated — change either one without affecting the other.
+
+The level meters' top four steps and their peak lights (section 16)
+stay the same regardless of which colour theme you pick, the same way
+a real meter's warning colours don't change with the gear's paint job
+— that's the one part of the app this setting deliberately doesn't
+touch. (The rest of the meter follows your theme, unless you turn on
+Classic colours — see section 14.)
+
+
+====================================
+16. LEVEL METERS
+====================================
+Two small meters, labelled L and R, sit just above the scrubber — right
+under the track title, artist, and bit-rate details, above the seek
+bar and transport controls — and show the actual output level while a
+track plays. They're tapped from the same signal reaching your
+speakers, in parallel rather than in-line, so watching them can never
+affect what you hear.
+
+Each meter is a row of small segments, like the LED meters on
+classic tape decks, rather than a smooth bar. Segments light whole —
+never half-lit — and the unlit ones stay faintly visible, so you can
+always see the full scale.
+
+THE SCALE
+Between the two meters is a printed scale in dB below full scale:
+40, 30, 20, 10, 6, 3, 2, 1, 0. (So "6" means 6dB below the loudest a
+digital file can possibly be.) The steps aren't even: the lower part
+of the meter moves in bigger jumps, and from 10 up to 0 every segment
+is one dB — that's where a file's loudest moments, and any risk of
+clipping, actually show up.
+
+COLOURS
+Below -3dB, segments light in your colour theme's own colour (or
+green, if Classic colours is on — see section 14). The top four
+segments step from pale amber at -3dB, through amber and orange, to
+red at 0dB, the same in every colour theme. Reaching the red end means
+the track itself is at or very close to digital clipping in the
+source file — not something Spool is doing to it.
+
+HOW THEY MOVE
+They behave like a typical hardware peak meter: a loud moment
+registers instantly, then the meter eases back down rather than
+snapping to zero, which is what makes a level actually readable rather
+than just flickering. Every sample of the audio is checked, so even a
+very short peak shows up.
+
+PEAK LIGHTS
+Above the L meter and below the R meter are four small lights per
+channel, lined up with the 3, 2, 1 and 0 marks on the scale. Each one
+lights the instant that channel's signal reaches its level, and stays
+lit for the hold time set in the Options panel (2 seconds unless
+you've changed it), so a brief peak doesn't go unnoticed. The 0dB
+light means the file reached full scale.
+
+Click either row of peak lights to switch them all off straight away.
+With the hold set to "Until cleared," that's the only way they go out
+— handy for leaving an album playing and checking afterwards whether
+anything clipped.
+
+WHEN PAUSED
+The meters drop to rest (empty) when nothing is playing, and return to
+rest immediately when you pause or when playback stops. The peak
+lights deliberately don't — they keep their hold through a pause, so
+you can pause and still see what was reached. They also clear when
+you clear the playlist.
+
+The warning thresholds themselves (where amber starts, where red
+starts) are fixed for now; making those adjustable is a possible
+future option, not something available yet.
+
+
+====================================
+That's everything. If something isn't covered here, the in-app Help
+panel (the "?" icon near the top-right) covers some of the same ground
+in shorter form.
+====================================
