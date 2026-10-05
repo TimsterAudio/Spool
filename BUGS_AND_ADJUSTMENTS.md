@@ -1,0 +1,117 @@
+# Spool — Bugs & Adjustments
+Timster's Audio Works · started at v1.5
+
+A working list of what needs checking in practice, what's suspected,
+and what's been found. Much of v1.4 and v1.5 has only been verified in
+a headless browser (see `HANDOFF_BRIEF.md`, "Testing status") — real
+use on real hardware is what this list is for.
+
+**Statuses:** `Open` (reported, not looked at) · `Confirmed`
+(reproduced) · `Unconfirmed` (suspected from the build, not yet seen
+in practice) · `Adjust?` (works, but might be better another way —
+needs a decision) · `Fixed vX.Y` · `Works` (checked in practice, no
+problem) · `Won't fix` (with the reason).
+
+When something's fixed, keep the entry and mark it — the history is
+useful, and the CHANGELOG entry can point back here.
+
+---
+
+## A. Checks to do in practice (v1.5, plus v1.4's VU meters)
+
+Tick what works; anything that doesn't goes into section C with the
+details. Suggested setup: the launcher at its default size on Linux
+Mint + Brave, with a real music folder (ideally some FLAC with tags
+and embedded art, some MP3, an album with no cover).
+
+**Install and launch**
+- [ ] A1. Unzip, double-click `Launch on Linux.sh` — it runs without
+  needing `chmod +x` first (fixed after v1.5; some unzip tools may
+  still drop the permission).
+- [ ] A2. **Header on one line** at the default window size with a
+  track playing — all eight icons beside the title and both badges.
+  (Headless margin is only 7px: 687 of 694px. See B2.)
+
+**Standard look**
+- [ ] A3. Looks and behaves as it did before v1.5, apart from the new
+  cassette icon and slightly tighter icon spacing.
+- [ ] A4. FLAC files now show their tag titles/artist/album, and
+  embedded art when the folder has no cover image (v1.4.1 fix).
+- [ ] A5. VU window (gauge icon) still opens, scales, closes, and
+  hides/restores the LED meters as in v1.4.
+
+**Retro look — layout**
+- [ ] A6. Cassette icon switches to Retro mid-track with no
+  interruption to playback, and back again.
+- [ ] A7. At the launcher's default size, Retro **fits the window
+  with no page scrollbar** — with LED meters and with VU dials. (The
+  launcher's title bar takes some height; the deck is designed to fit
+  exactly.)
+- [ ] A8. Cover art is square and sharp; a long playlist scrolls on its
+  own while the rest stays put.
+- [ ] A9. Help and Options panels open and close sensibly in Retro (the
+  page scrolls while they're open; nothing gets squashed).
+- [ ] A10. A narrow window (drag it below ~760px wide) stacks into one
+  column and looks reasonable.
+
+**Retro look — controls**
+- [ ] A11. PLAY starts and stays pressed in with its lamp lit; pressing
+  it again while playing does nothing.
+- [ ] A12. PAUSE pauses and stays pressed in; pressing it again
+  resumes; PLAY also resumes from pause.
+- [ ] A13. START / PREV / NEXT work; keys feel clickable (press
+  movement, hover), labels are readable (see B6).
+- [ ] A14. Space bar and the **hardware media keys** still play/pause
+  in Retro, and the PLAY/PAUSE keys follow along.
+
+**Retro look — counter and meters**
+- [ ] A15. The tape counter matches the time; digits **roll smoothly**
+  as seconds tick over (not jerky, no backwards spins); a seek or new
+  track jumps straight to the new time.
+- [ ] A16. ELAPSED / REMAIN switch works and is remembered.
+- [ ] A17. Gauge icon swaps LED meters ↔ VU dials in the deck; needles
+  move smoothly; PEAK lights come on at loud peaks and clear on click.
+- [ ] A18. Options → "Retro look: open VU meters in a separate window"
+  makes the gauge icon use the window instead (and switching it while
+  the meters are showing moves them across).
+
+**Retro look — colours and memory**
+- [ ] A19. Dark and Light mode both look right on a real display (light
+  mode has a dark display window by design — see B11).
+- [ ] A20. Classic colours: brushed-aluminium deck, black keys, amber
+  lamps — looks good rather than flat or noisy on a real screen.
+- [ ] A21. Close and relaunch: look, deck meter type (LED/VU) and
+  counter mode are all remembered.
+
+---
+
+## B. Known and suspected issues, possible adjustments
+
+Found during the v1.5 build. None of these is confirmed as a problem
+in real use yet, apart from B1, which is reproducible.
+
+| ID | Area | Issue / question | Status |
+|---|---|---|---|
+| B1 | Playlist (both looks) | **The playlist doesn't follow the playing track.** When playback moves past the visible rows (auto-advance, or NEXT), the highlighted track scrolls out of view and stays there. Reproduced headless in Retro at 800×770 and 1366×657; Standard has no code for it either, but its taller list hides it longer. Likely fix: scroll the active row into view (nearest edge) on each track change, but not while the user has recently scrolled the list themselves. | Confirmed |
+| B2 | Header | Only 7px to spare at 800px wide with a track playing (eight icons at 4px spacing). Different font rendering on another OS or browser could still wrap it to two lines. If A2 fails: shrink icon spacing further, trim the badge padding, or let the cassette icon live in Options. | Unconfirmed |
+| B3 | Retro + older browsers | The Help/Options-open layout uses CSS `:has()` (Chrome/Edge 105+, Firefox 121+, Safari 15.4+). In older browsers, opening a panel in Retro would squeeze the cover/playlist section down to nothing. Low risk on current browsers. | Unconfirmed |
+| B4 | Retro display | **Elapsed time appears twice** — on the tape counter and left of the position bar. Possible adjustments: hide the left readout in Retro, or make it show something else (e.g. track number). | Adjust? |
+| B5 | Retro, no cover | With no cover art at all, the playlist takes the full width and the cover corner disappears — may look unbalanced. Possible adjustment: a placeholder (e.g. a cassette graphic) in the cover spot. | Adjust? |
+| B6 | Retro keys | Key labels are 8.5px — may be hard to read on a real display, especially Classic's black keys. | Unconfirmed |
+| B7 | Retro + Classic, Firefox | The brushed-aluminium deck darkens the position bar's track only in Chromium browsers; Firefox shows its own default track colour there. | Unconfirmed |
+| B8 | Tape counter | Caps at 99:59 — a track over 100 minutes (long mixes, audiobooks) sits at 99:59 for the rest of it. Possible adjustment: switch to h:mm:ss with a fifth drum when needed. | Adjust? |
+| B9 | Retro PLAY key | Pressing PLAY while playing does nothing (deliberate, deck-style) — could feel unresponsive. Possible adjustment: a brief press-and-return animation. | Adjust? |
+| B10 | Inline VU, 800px | The inline dials are ~238px wide at the default size, so the scale numbers are small (~10px). Check legibility at A17. | Unconfirmed |
+| B11 | Retro, Light mode | The display window is deliberately dark in Light mode (a pale one washed out in the mockups). Confirm it reads as intended rather than out of place. | Adjust? |
+
+---
+
+## C. Found in practice
+
+Add new findings here. The more specific the better — what you did,
+what you saw, what you expected, and the setup. ("Still broken" alone
+is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
+
+| ID | Date | Setup (OS · browser · look · theme · window size) | What happened | Expected | Status |
+|---|---|---|---|---|---|
+| C1 | | | | | |

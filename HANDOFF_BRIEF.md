@@ -206,6 +206,10 @@ audio files and cover art the user's own folder provides.
   building folder-persistence again, since the reasoning for pulling
   it back out is specific and still applies).
 - `HANDOFF_BRIEF.md` — this file.
+- `BUGS_AND_ADJUSTMENTS.md` — the working bug list: real-world checks
+  still to do, known/suspected issues and possible adjustments from the
+  builds, and findings from actual use. Check it before starting work,
+  and keep it current (mark entries fixed rather than deleting them).
 - `tools/` — development-only test tools (not needed to run Spool):
   a test-audio generator, `run-checks.js` (tags, the Standard
   regression check, Retro behaviour, VU calibration, screenshots, all
