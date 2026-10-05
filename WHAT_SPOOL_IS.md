@@ -1,5 +1,5 @@
 # What Spool Is — And What It Deliberately Isn't
-Timster's Audio Works · v1.4
+Timster's Audio Works · v1.5
 
 This document exists so nobody has to guess. Spool has a specific,
 deliberately narrow job, and most of what it *doesn't* do is a choice,
@@ -41,8 +41,8 @@ Specifically, Spool:
   to enter or organize anything. It does not write to, rename, move,
   or modify your files or folders in any way, ever.
 - **Remembers a handful of preferences** (Dark/Light, colour theme,
-  sub-folder inclusion, level meter colours, peak hold time, and the
-  VU meter settings) via ordinary browser storage on your own
+  sub-folder inclusion, level meter colours, peak hold time, the VU
+  meter settings, and the Standard/Retro look) via ordinary browser storage on your own
   machine — not sent anywhere, not synced anywhere.
 - **Can optionally log its own activity** — off by default, opt-in,
   explained in full below, because it's the one place Spool's

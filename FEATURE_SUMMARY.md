@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.4
+Timster's Audio Works · v1.5
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -120,12 +120,34 @@ run may show a one-time OS security prompt — see `README.txt`.
   right, instead of stacked top-to-bottom. Below that width, the
   original stacked layout renders instead, and resizing switches
   between the two automatically.
+- **Retro look** (new in v1.5, optional — Standard stays the default
+  and is unchanged) — a cassette-deck layout, switched from the
+  cassette icon in the header and remembered between sessions. Cover
+  art top-left (sized to the space, always square), playlist top-right
+  scrolling on its own, and a full-width deck below: a display window
+  with a **tape counter** (mm:ss on rolling number drums, with an
+  **ELAPSED / REMAIN** switch) and the artist/title/album, the meters
+  either side of it, the position bar, and **piano-key transport** —
+  START, PREV, PLAY, PAUSE, NEXT, each with a lamp. PLAY latches down
+  while playing (pressing it again does nothing, as on a deck); PAUSE
+  latches while paused and releases to resume. Space and media keys
+  still toggle. The gauge icon swaps the deck's LED meters for
+  **inline VU dials** (a flatter face than the VU window's) and back,
+  remembered too. Fits the window exactly at 760px and wider (page
+  never scrolls — at the launchers' 800×800 included); stacks and
+  scrolls narrower. Follows colour theme and Dark/Light (light mode
+  uses a dark smoked display window); Classic colours makes it brushed
+  aluminium with black keys and amber lamps. Same elements as
+  Standard, rearranged and restyled — playback, tags, Media Session
+  and shortcuts are untouched.
 
 ## Header & transport
 
 - Toolbar (left to right): Choose folder, Random play, Clear playlist,
-  **VU meters** (gauge icon, new in v1.4), Dark/Light, **Options**
-  (gear icon — see below), Help.
+  **VU meters** (gauge icon, new in v1.4), **Retro look** (cassette
+  icon, new in v1.5), Dark/Light, **Options** (gear icon — see below),
+  Help. Icon spacing went from 6px to 4px in v1.5 so all eight still
+  fit on one line beside the title and badges at 800px wide.
 - Icons sit at 30px — bigger than the very first build (26px), a bit
   smaller than an intermediate pass (34px) now that the row holds
   fewer of them (colour theme, sub-folders, and the activity log all
@@ -166,7 +188,9 @@ grouped in one place instead:
   meters while the VU window is open** (on by default) and **0 VU
   reference** (−20, −18 default, −14, −12, −10, −8 dBFS — older,
   dynamic recordings read well at −18; loud modern masters need −10
-  or −8). All remembered between sessions.
+  or −8). v1.5 added **Retro look: open VU meters in a separate
+  window** (off by default — in the Retro look the gauge icon normally
+  shows the VU dials in the deck). All remembered between sessions.
 - **Include sub-folders** — on by default; same instant-re-filter
   behaviour as always, now a checkbox here instead of its own header
   icon.
@@ -259,7 +283,7 @@ understanding rather than being surprised by:
   close was tried, in v0.95, and removed in v0.96 for not being
   reliable enough — see `CHANGELOG.md` for the full story.)
 - **The header wraps onto a second line at very narrow window widths**
-  if there's not enough room for the title and all seven toolbar icons
+  if there's not enough room for the title and all eight toolbar icons
   on one line — expected behaviour, not a layout bug, and resolves
   itself as the window widens.
 - **Mobile (iOS/Android) is genuinely untested.** The folder-picker API

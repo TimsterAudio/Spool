@@ -1,6 +1,144 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.5 — The Retro Look
+An optional second look, styled after a cassette deck, switched from a
+new cassette icon in the header. **Standard stays the default and is
+unchanged** — Retro is opt-in. Both looks play music exactly the same
+way.
+
+### How it came about
+v1.4's VU meters worked, but living in a separate window wasn't a good
+look. Building them into the main window was mocked up (in the build
+environment, with the real app and real dials) in two placements — in
+the left column, and as a full-width "meter bridge" — and with a
+flatter dial face. Every version ran into the same thing: the cover
+art, square and as wide as its column, grows with the window, so
+there was never room for the dials at the launchers' 800×800 without
+a taller window. The layout redesign that came out of that — cover
+top-left and playlist top-right sharing the top, a full-width tape-deck
+section along the bottom — fixed it properly, and became the Retro
+look rather than a replacement for Standard: Standard is where Spool
+started and should stay consistent.
+
+### The Retro layout
+- **Cover art top-left**, sized to the height the deck leaves it
+  (always square) — so it can no longer push anything off-screen,
+  however wide the window. **Playlist top-right**, scrolling on its
+  own.
+- **The deck**, full width along the bottom: meters either side of a
+  display window, the position bar, and the transport keys.
+- **Fits the window exactly at 760px and wider** — at the launchers'
+  800×800 included, with LED or VU meters — so the page itself never
+  scrolls. Narrower, it stacks (cover, playlist in a fixed scrolling
+  box, then the deck with a single dual-needle VU dial) and scrolls,
+  as Standard's single column does. With Help or Options open the
+  deck grows to fit and the page scrolls, the top section held at a
+  fixed height rather than squashed.
+- No folder loaded: the playlist's "Choose a folder…" message fills
+  the top, and the display reads "No track loaded".
+
+### Display window and tape counter
+- Artist, title and album move into a recessed display window in the
+  middle of the deck.
+- **Tape counter**: mm:ss on four mechanical-style number drums.
+  Digits roll to their next value as the time ticks over (9→0 rolls on
+  into a trailing 0 and snaps back, so a drum never spins backwards
+  through every digit); a seek or a new track snaps straight to the
+  new time. Real counters counted reel turns, which would be charming
+  and useless — this counts time.
+- **ELAPSED / REMAIN** switch beside it; the lit word is what the
+  counter is showing. Remembered (`spool-counter-mode`).
+- Like the meters, nothing is allocated per frame: the counter only
+  touches the DOM when the shown second changes, and the transform
+  strings are made once.
+
+### Piano-key transport
+- The same five buttons as Standard's transport, restyled as
+  rectangular keys with a lamp and a label each — START, PREV, PLAY,
+  NEXT — plus a new **PAUSE** key (Retro only).
+- **PLAY latches down while playing**, lamp lit; pressing it again
+  while playing does nothing, as on a real deck. **PAUSE latches while
+  paused** and releases (resuming) when pressed again; PLAY also
+  resumes from pause. Neither is latched when stopped (nothing loaded,
+  playlist ended, playback failed).
+- Space, the media keys and the OS media controls still toggle
+  play/pause in both looks — nothing about them changed.
+
+### VU meters in the deck
+- In Retro, the **gauge icon swaps the deck's LED meters for VU
+  dials** in place, and back. Remembered (`spool-retro-vu`), including
+  across switching to Standard and back.
+- The inline dials use a **flatter face** (260×120 rather than the
+  window's 260×150): same scale and arc, lower plate and "VU"
+  lettering moved up. Same measurement, ballistics, PEAK lights and
+  colours as the window — verified in the build environment: a
+  −18 dBFS tone reads 0 VU inline, as it does in the window.
+- They run on the main window's own frames (the VU window runs on its
+  own, as before), via a second host in the VU code
+  (`vu.mode === 'inline'`).
+- **New option: "Retro look: open VU meters in a separate window"**
+  (off by default) for anyone who prefers the window in Retro too.
+  Changing it while the meters are showing moves them across
+  immediately. In Standard the gauge icon opens the window, exactly as
+  in v1.4.
+
+### Colours
+- The deck follows the colour theme and Dark/Light mode. In light
+  mode the display window is dark smoked glass, as on most real decks
+  — a pale one washed out against the light panel in the mockups.
+- **Classic colours** turns the deck into brushed aluminium with black
+  keys and amber lamps, for every theme — alongside the green LED
+  meters and cream VU faces Classic already gave.
+
+### How it's built (and why Standard can't drift)
+- One set of elements. Switching to Retro moves ten existing elements
+  (cover, playlist, now-playing text, LED meters, the two time
+  readouts, scrubber, transport, list counter, played count) into
+  Retro containers in the markup; switching back returns each to a
+  placeholder comment left at its original spot. Every element
+  reference, listener and piece of state carries across, and the
+  playback engine, tags, Media Session and shortcuts don't know which
+  look is showing.
+- All Retro styling is in its own block at the end of the stylesheet,
+  under `:root[data-look="retro"]`; no Standard rule was edited for it.
+- Remembered between sessions (`spool-look`).
+
+### The one change to Standard: header spacing
+- The header now holds eight icons (cassette between the gauge and
+  Dark/Light). At 800px wide, with a track playing and both badges
+  filled, eight icons at the old 6px spacing wrapped the header onto a
+  second line; the spacing is now **4px**, which keeps it on one line.
+  Nothing else in Standard changed.
+
+### Testing
+- In the build environment (headless Chromium, real files through the
+  folder input):
+  - **Standard regression:** Standard against the v1.4.1 commit, same
+    folder and window sizes (800×770, 520×900, 1100×900) — everything
+    below the header pixel-identical, and the header the same height
+    with a track playing.
+  - **Retro behaviour:** switching both ways (element order restored
+    exactly); PLAY/PAUSE latching and Space; the counter against the
+    time readout in both modes, and rolling; inline VU on and off, LED
+    meters hidden and restored; leaving Retro with inline VU open;
+    persistence across a reload; the separate-window option both ways;
+    inline calibration; fitting with no page scroll at 800×770,
+    960×870, 1280×900; no page errors.
+  - **Frame timing:** 10s of playback in Standard, Retro + LED and
+    Retro + VU — no dropped frames in any of them.
+  - Screenshots across dark/light, several colour themes, Classic,
+    narrow and empty states.
+- Not verifiable there, so still to do on real hardware: how it looks
+  and feels on a real display, the counter's roll at full frame rate,
+  and real listening.
+
+### Documentation
+- In-app Help (new "Retro look" section; VU meters and Options
+  updated), `User Guide.txt` (new section 18; sections 4, 14 and 17
+  updated), `FEATURE_SUMMARY.md`, `WHAT_SPOOL_IS.md` and
+  `HANDOFF_BRIEF.md`.
+
 ## v1.4.1 — FLAC Tags Actually Read
 Found while mocking up a layout redesign in the build environment:
 FLAC files were showing file-name titles even though they had proper

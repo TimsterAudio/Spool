@@ -127,6 +127,9 @@ spin — this is normal, see section 9 for why.
 You can also click any track directly in the playlist to jump straight
 to it.
 
+(This describes the Standard look. The Retro look — section 18 — has
+the same controls as tape-deck keys, with separate PLAY and PAUSE.)
+
 Two small badges next to the app title, top-left, show the currently
 playing track's file format (FLAC, MP3, and so on) and its own sample
 rate/bit depth at a glance — see section 11 for the second one.
@@ -468,6 +471,12 @@ themselves, section 17 the VU meters):
   window and that space closes up; they come back as soon as the VU
   window closes. Untick it if you'd like to see both at once.
 
+  Retro look: open VU meters in a separate window — off by default.
+  In the Retro look (section 18) the gauge icon normally swaps the
+  deck's LED meters for VU dials right there in the deck. Tick this
+  if you'd rather it opened the separate VU window instead, the way it
+  always does in the Standard look.
+
   0 VU reference — which digital level reads 0 on the VU needles:
   -20, -18 (the default), -14, -12, -10 or -8 dBFS. See section 17
   for which to pick.
@@ -649,9 +658,13 @@ the player.
 
 OPENING AND CLOSING
 Click the gauge icon near the top-right of the player (between the
-trash-can and the sun/moon icons). The VU window opens; the icon stays
+trash-can and the cassette icons). The VU window opens; the icon stays
 highlighted while it's open. Click the icon again, or just close the
 window, to put them away.
+
+(In the Retro look — section 18 — the same icon shows the VU meters
+inside the deck instead of in a window, unless you've asked otherwise
+in Options.)
 
 In Chrome and Edge the VU window stays on top of your other windows,
 like a meter bridge sitting above everything else. In other browsers
@@ -725,6 +738,72 @@ VU window closes.
 KEYBOARD SHORTCUTS
 Space (play/pause) and Shift+left/right arrows (previous/next track)
 work while the VU window is the one in front, too.
+
+
+====================================
+18. THE RETRO LOOK
+====================================
+Spool has a second look, styled after a cassette deck. It's entirely
+optional — the Standard look is the default and stays exactly as it
+always was — and it plays music in exactly the same way; only the
+layout and styling change.
+
+SWITCHING
+Click the cassette icon near the top-right of the player (between the
+gauge and the sun/moon icons). The icon stays highlighted while the
+Retro look is on; click it again to go back to Standard. Spool
+remembers which look you were using next time you open it. You can
+switch at any time, even mid-track — nothing stops or restarts.
+
+THE LAYOUT
+  - Top left: the cover art, as large as the space allows.
+  - Top right: the playlist. With more tracks than fit, it scrolls on
+    its own; the rest of the player stays put.
+  - Along the bottom: the deck. A display window in the middle shows a
+    tape counter and the track's artist, title and album, with the
+    meters either side of it; below that, the position bar, and below
+    that a row of transport keys.
+
+At the launchers' normal window size (and anything wider), the whole
+thing fits the window exactly — nothing to scroll except the playlist.
+In a very narrow window it stacks into one column (cover, playlist,
+then the deck) and the page scrolls, like the Standard look does at
+that size.
+
+THE KEYS
+  START  — back to the first track of the list
+  PREV   — previous track
+  PLAY   — starts playback, and stays pressed in (its little lamp lit)
+           while playing. Pressing it again while already playing does
+           nothing, like a real deck.
+  PAUSE  — pauses, and stays pressed in while paused. Press it again
+           (or press PLAY) to carry on from the same spot.
+  NEXT   — next track
+
+The Space bar and your keyboard's media keys still work as play/pause
+toggles in the Retro look, just as in Standard.
+
+THE TAPE COUNTER
+The counter in the display shows minutes and seconds on number drums
+that roll over as the time ticks along. The small ELAPSED / REMAIN
+switch beside it changes between time played so far and time left in
+the track; whichever is lit is what the counter is showing. Spool
+remembers your choice.
+
+THE METERS
+The deck shows the LED level meters (section 16) by default. Click the
+gauge icon and they're swapped for a pair of VU meters (section 17)
+right there in the deck; click it again to go back to the LED meters.
+Spool remembers which you had showing. If you'd rather use the
+separate VU window in the Retro look too, there's a setting for that
+in Options (section 14).
+
+COLOURS
+The deck follows your colour theme and Dark/Light mode, like the rest
+of Spool. Turn on Classic colours in Options and it becomes a brushed
+aluminium deck with black keys and amber lamps, whatever theme you've
+picked — to go with the green LED meters and cream VU faces Classic
+colours already gives you.
 
 
 ====================================
