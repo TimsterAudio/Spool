@@ -55,13 +55,13 @@ and embedded art, some MP3, an album with no cover).
   column and looks reasonable.
 
 **Retro look — controls**
-- [ ] A11. PLAY starts and stays pressed in with its lamp lit; pressing
+- [x] A11. **OK (2026-10-05, Mint + Brave).** PLAY starts and stays pressed in with its lamp lit; pressing
   it again while playing does nothing.
-- [ ] A12. PAUSE pauses and stays pressed in; pressing it again
+- [x] A12. **OK (2026-10-05, Mint + Brave).** PAUSE pauses and stays pressed in; pressing it again
   resumes; PLAY also resumes from pause.
-- [ ] A13. START / PREV / NEXT work; keys feel clickable (press
+- [x] A13. **Checked (2026-10-05, Mint + Brave): keys work and labels are readable, but they don't move when clicked. That's C3.** START / PREV / NEXT work; keys feel clickable (press
   movement, hover), labels are readable (see B6).
-- [ ] A14. Space bar and the **hardware media keys** still play/pause
+- [x] A14. **OK (2026-10-05, Mint + Brave).** Space bar and the **hardware media keys** still play/pause
   in Retro, and the PLAY/PAUSE keys follow along.
 
 **Retro look — counter and meters**
@@ -98,7 +98,7 @@ in real use yet, apart from B1, which is reproducible.
 | B3 | Retro + older browsers | The Help/Options-open layout uses CSS `:has()` (Chrome/Edge 105+, Firefox 121+, Safari 15.4+). In older browsers, opening a panel in Retro would squeeze the cover/playlist section down to nothing. Low risk on current browsers. | Unconfirmed |
 | B4 | Retro display | **Elapsed time appears twice** — on the tape counter and left of the position bar. Possible adjustments: hide the left readout in Retro, or make it show something else (e.g. track number). | Adjust? |
 | B5 | Retro, no cover | With no cover art at all, the playlist takes the full width and the cover corner disappears — may look unbalanced. Possible adjustment: a placeholder (e.g. a cassette graphic) in the cover spot. | Adjust? |
-| B6 | Retro keys | Key labels are 8.5px — may be hard to read on a real display, especially Classic's black keys. | Unconfirmed |
+| B6 | Retro keys | Key labels are 8.5px — may be hard to read on a real display, especially Classic's black keys. **Readable in practice (A13).** | Works (Mint + Brave) |
 | B7 | Retro + Classic, Firefox | The brushed-aluminium deck darkens the position bar's track only in Chromium browsers; Firefox shows its own default track colour there. | Goes away with C1 |
 | B8 | Tape counter | Caps at 99:59 — a track over 100 minutes (long mixes, audiobooks) sits at 99:59 for the rest of it. Possible adjustment: switch to h:mm:ss with a fifth drum when needed. | Adjust? |
 | B9 | Retro PLAY key | Pressing PLAY while playing does nothing (deliberate, deck-style) — could feel unresponsive. Possible adjustment: a brief press-and-return animation. | Adjust? |
@@ -117,6 +117,6 @@ is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
 |---|---|---|---|---|---|
 | C1 | 2026-10-05 | Linux Mint · Brave · Retro · Classic colours on | Classic colours turns the whole Retro deck brushed silver with black keys — looks tacky. | Classic should only change the **meter colours** (LED meters green below −3 dB, VU dials' vintage cream face), as it does in Standard. The rest of the player, Retro deck included, keeps following the selected colour theme and Dark/Light. Means removing the Classic deck/keys/display overrides from the Retro stylesheet block (and with them B7); the docs describing the aluminium deck (Help, User Guide s.18, feature summary, changelog) need updating to match. | Open |
 | C2 | 2026-10-05 | Linux Mint · Brave · real, very hot masters | Even at the highest 0 VU reference (−8 dBFS) the needles run in the red on very loud masters. | Add a **−6 dBFS** reference option alongside −20 … −8 (Options → 0 VU reference), with the Help/Options note and User Guide s.14/17 updated. At −6, a full-scale sine reads +6 VU, beyond the +3 end stop, so peaks will still pin the needle; that's how a real VU meter behaves on a signal that hot. | Open |
-| C3 | 2026-10-05 | Linux Mint · Brave · Retro | START, PREV and NEXT don't move when clicked. Only PLAY and PAUSE ever look pressed, because they latch. | START / PREV / NEXT should **press in while clicked and spring back on release**, like momentary keys on a deck. Today there's no `:active` styling anywhere in the app. Fix: give the Retro keys a pressed state on `:active` (same press-in as the latched keys, without the lamp), so PLAY and PAUSE also visibly go down at the moment of the click. Confirmed: Retro keys. (Standard's transport has its own entry, C4.) | Open |
+| C3 | 2026-10-05 | Linux Mint · Brave · Retro | START, PREV and NEXT don't move when clicked. Only PLAY and PAUSE ever look pressed, because they latch. | START / PREV / NEXT should **press in while clicked and spring back on release**, like momentary keys on a deck. Today there's no `:active` styling anywhere in the app. Seen again in A13. Fix: give the Retro keys a pressed state on `:active` (same press-in as the latched keys, without the lamp), so PLAY and PAUSE also visibly go down at the moment of the click. Confirmed: Retro keys. (Standard's transport has its own entry, C4.) | Open |
 | C4 | 2026-10-05 | Linux Mint · Brave · Standard | Standard's transport icons (back to start, previous, play/pause, next) give no feedback when clicked. They only change colour on hover. | **Subtle press feedback** while clicked: e.g. the icon shrinks slightly (~92%) and takes the accent colour, springing back on release, with a very short transition. Deliberately understated, to keep Standard's plain look. This is an intended change to Standard, but it only shows during a click, so the Standard regression check (static screenshots) isn't affected. Disabled buttons should show no feedback. | Open |
 | C5 | | | | | |
