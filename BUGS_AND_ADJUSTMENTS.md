@@ -78,8 +78,9 @@ and embedded art, some MP3, an album with no cover).
 **Retro look — colours and memory**
 - [ ] A19. Dark and Light mode both look right on a real display (light
   mode has a dark display window by design — see B11).
-- [ ] A20. Classic colours: brushed-aluminium deck, black keys, amber
+- [x] A20. Classic colours: brushed-aluminium deck, black keys, amber
   lamps — looks good rather than flat or noisy on a real screen.
+  **Checked — not liked; see C1.**
 - [ ] A21. Close and relaunch: look, deck meter type (LED/VU) and
   counter mode are all remembered.
 
@@ -98,7 +99,7 @@ in real use yet, apart from B1, which is reproducible.
 | B4 | Retro display | **Elapsed time appears twice** — on the tape counter and left of the position bar. Possible adjustments: hide the left readout in Retro, or make it show something else (e.g. track number). | Adjust? |
 | B5 | Retro, no cover | With no cover art at all, the playlist takes the full width and the cover corner disappears — may look unbalanced. Possible adjustment: a placeholder (e.g. a cassette graphic) in the cover spot. | Adjust? |
 | B6 | Retro keys | Key labels are 8.5px — may be hard to read on a real display, especially Classic's black keys. | Unconfirmed |
-| B7 | Retro + Classic, Firefox | The brushed-aluminium deck darkens the position bar's track only in Chromium browsers; Firefox shows its own default track colour there. | Unconfirmed |
+| B7 | Retro + Classic, Firefox | The brushed-aluminium deck darkens the position bar's track only in Chromium browsers; Firefox shows its own default track colour there. | Goes away with C1 |
 | B8 | Tape counter | Caps at 99:59 — a track over 100 minutes (long mixes, audiobooks) sits at 99:59 for the rest of it. Possible adjustment: switch to h:mm:ss with a fifth drum when needed. | Adjust? |
 | B9 | Retro PLAY key | Pressing PLAY while playing does nothing (deliberate, deck-style) — could feel unresponsive. Possible adjustment: a brief press-and-return animation. | Adjust? |
 | B10 | Inline VU, 800px | The inline dials are ~238px wide at the default size, so the scale numbers are small (~10px). Check legibility at A17. | Unconfirmed |
@@ -114,4 +115,6 @@ is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
 
 | ID | Date | Setup (OS · browser · look · theme · window size) | What happened | Expected | Status |
 |---|---|---|---|---|---|
-| C1 | | | | | |
+| C1 | 2026-10-05 | Linux Mint · Brave · Retro · Classic colours on | Classic colours turns the whole Retro deck brushed silver with black keys — looks tacky. | Classic should only change the **meter colours** (LED meters green below −3 dB, VU dials' vintage cream face), as it does in Standard. The rest of the player, Retro deck included, keeps following the selected colour theme and Dark/Light. Means removing the Classic deck/keys/display overrides from the Retro stylesheet block (and with them B7); the docs describing the aluminium deck (Help, User Guide s.18, feature summary, changelog) need updating to match. | Open |
+| C2 | 2026-10-05 | Linux Mint · Brave · real, very hot masters | Even at the highest 0 VU reference (−8 dBFS) the needles run in the red on very loud masters. | Add a **−6 dBFS** reference option alongside −20 … −8 (Options → 0 VU reference), with the Help/Options note and User Guide s.14/17 updated. At −6, a full-scale sine reads +6 VU, beyond the +3 end stop, so peaks will still pin the needle; that's how a real VU meter behaves on a signal that hot. | Open |
+| C3 | | | | | |
