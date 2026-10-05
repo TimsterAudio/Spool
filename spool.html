@@ -1870,7 +1870,7 @@
 
   const TAG_TEXT_SCAN_BYTES = 128 * 1024;
   const TAG_PICTURE_SCAN_BYTES = 4 * 1024 * 1024;
-  const TAGGABLE_EXT = /^(mp3|m4a|aac|alac)$/i;
+  const TAGGABLE_EXT = /^(mp3|m4a|aac|alac|flac)$/i;
 
   function parseId3v2Size(view, offset) {
     // Sync-safe 28-bit integer: high bit of each byte is always 0.

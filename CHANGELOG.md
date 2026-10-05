@@ -1,6 +1,30 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.4.1 — FLAC Tags Actually Read
+Found while mocking up a layout redesign in the build environment:
+FLAC files were showing file-name titles even though they had proper
+tags. Embedded track metadata (v0.79) has always claimed FLAC support,
+and the FLAC parser itself (`parseFlacTags`) was correct — but the
+extension gate in front of every tag read, `TAGGABLE_EXT`, only listed
+`mp3|m4a|aac|alac`, so `readTrackTags` returned before the parser was
+ever reached. FLAC files have never had their tags or embedded artwork
+read.
+
+- **Fixed:** `flac` added to `TAGGABLE_EXT`. FLAC title, artist,
+  album and track number now come from the file's Vorbis comments, and
+  embedded FLAC artwork is used as the cover fallback when the folder
+  has no cover image — the same as MP3 and M4A.
+- **Verified in the build environment** (headless Chromium, real
+  files through the folder input): a tagged FLAC with embedded art
+  showed file-name title and no cover before the change, correct tags
+  and the embedded cover after it; a tagged MP3 alongside it was
+  unaffected either way.
+- A reminder of the "treat untested as unverified" rule in
+  `HANDOFF_BRIEF.md`: this had passed every code-level check since
+  v0.79, because the parser was right — only running real files
+  through the real app showed it was never called.
+
 ## v1.4 — VU Meters (in their own window)
 Optional classic needle VU meters, opened from a new header icon into
 a window of their own. Also the first release tested by actually
