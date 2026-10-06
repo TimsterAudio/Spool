@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.5.2
+Timster's Audio Works · v1.5.3
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -138,8 +138,9 @@ run may show a one-time OS security prompt — see `README.txt`.
   **inline VU dials** (a flatter face than the VU window's) and back,
   remembered too. Fits the window exactly at 760px and wider (page
   never scrolls — at the launchers' 800×800 included); stacks and
-  scrolls narrower. Follows colour theme and Dark/Light (light mode
-  uses a dark smoked display window); Classic colours changes only the
+  scrolls narrower. Follows colour theme and Dark/Light throughout —
+  display window and tape counter included (light drums with dark
+  digits, segments on a light panel, since v1.5.3); Classic colours changes only the
   meters, as in Standard (a brushed-aluminium Classic deck was tried in
   v1.5 and dropped in v1.5.1). Every key presses in while held (v1.5.1).
   Same elements as

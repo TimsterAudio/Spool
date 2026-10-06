@@ -1,6 +1,28 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.5.3 — Retro Display Follows Light Mode
+Spotted straight away in v1.5.2: in Light mode the Retro deck's
+display window and tape counter stayed dark while everything else was
+light.
+
+- **The display window follows the theme in Light mode.** v1.5 made it
+  dark smoked glass on purpose (a pale one had washed out in the
+  mockups, and it read fine in a first check — B11), but in practice it
+  looked out of place against a light theme.
+- **So does the tape counter.** Number drums go light with dark digits
+  and softer curvature shading. The segmented display sits on a light
+  panel, unlit segments faint as before, with deeper colours so they
+  read on light — LED in the meter colour (already the theme's darker
+  light-mode shade), VFD deep teal-green instead of pale cyan, red a
+  deeper red — and no glow, which only muddies on a light background.
+- Dark mode unchanged.
+- All the counter/display colours are now tokens (`--retro-counter-*`,
+  `--retro-drum-*`, `--retro-seg-*`) set once for dark and once for
+  light, alongside the existing `--retro-*` key and display tokens.
+- Tests: a new check that in Light mode the display window and counter
+  windows are light (and dark in Dark mode).
+
 ## v1.5.2 — Segmented Tape Counter
 Requested during v1.5 testing: with the LED meters in the Retro deck,
 mechanical number drums didn't match — the counter should be a

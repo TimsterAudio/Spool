@@ -1,5 +1,5 @@
 # Spool — Handoff Brief
-Timster's Audio Works · v1.5.2 · prepared for project handoff
+Timster's Audio Works · v1.5.3 · prepared for project handoff
 
 This document is for whoever picks this project up next — including a
 future Claude Code session with none of this project's conversation
@@ -20,7 +20,7 @@ purpose.
 
 ## Where this project actually stands
 
-**v1.5.2, feature-complete for its current scope.** Not "done
+**v1.5.3, feature-complete for its current scope.** Not "done
 forever" — there's a real, deliberately deferred list below — but
 everything currently in the app has been through multiple rounds of
 real tester feedback since the v0.95 Release Candidate, with reported

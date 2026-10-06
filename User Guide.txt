@@ -830,7 +830,9 @@ in Options (section 14).
 
 COLOURS
 The deck follows your colour theme and Dark/Light mode, like the rest
-of Spool. Classic colours (section 14) changes only the meters — green
+of Spool — display window and tape counter included: in Light mode the
+counter's drums are light with dark digits, and the segmented display
+sits on a light panel in deeper colours. Classic colours (section 14) changes only the meters — green
 LED segments and cream VU faces — exactly as it does in the Standard
 look; the deck itself keeps your colour theme.
 

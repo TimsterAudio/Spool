@@ -471,6 +471,20 @@ const state = page => page.evaluate(() => ({
     ok(page.errors.length === 0, 'no page errors: ' + JSON.stringify(page.errors));
     await ctx.close();
   }
+  // v1.5.3: in Light mode the Retro display window and counter windows follow the theme
+  for (const [theme, wantLight] of [['light', true], ['dark', false]]) {
+    for (const meters of ['led', 'vu']) {
+      const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro', 'spool-theme': theme, 'spool-retro-vu': meters === 'vu' ? '1' : '0' });
+      const lum = await page.evaluate(() => {
+        const L = el => { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g).map(Number); return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
+        const counter = document.getElementById(getComputedStyle(document.getElementById('retroSeg')).display !== 'none' ? 'retroSeg' : 'retroCounter');
+        return { display: L(document.getElementById('retroDisplay')), counter: L(counter) };
+      });
+      const light = lum.display > 0.5 && lum.counter > 0.5, dark = lum.display < 0.3 && lum.counter < 0.3;
+      ok(wantLight ? light : dark, `v1.5.3: ${theme} mode, ${meters} meters — display ${lum.display.toFixed(2)}, counter ${lum.counter.toFixed(2)} (${wantLight ? 'light' : 'dark'} expected)`);
+      await ctx.close();
+    }
+  }
   // C7: window fitted to the screen on launch (screen and window sizes simulated; resizeTo/moveTo recorded)
   for (const [label, scr, win, expect] of [
     ['1080p laptop, remembered 945×1008 window', { availHeight: 1040, availWidth: 1920, availTop: 0, availLeft: 0 }, { w: 945, h: 1008, x: 400, y: 32 }, { resize: [945, 800], move: [400, 140] }],
