@@ -1,6 +1,37 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.5.2 — Segmented Tape Counter
+Requested during v1.5 testing: with the LED meters in the Retro deck,
+mechanical number drums didn't match — the counter should be a
+segmented LED or vacuum fluorescent display.
+
+- **The counter now follows the meters.** VU dials in the deck → the
+  number drums, as before. LED meters → a **segmented display**: four
+  slanted seven-segment digits and a colon, unlit segments faintly
+  visible (as on the LED meters themselves), with a soft glow behind
+  display glass. Digits change instantly, as a real segmented display
+  does. Both are kept in step all the time, so switching meters never
+  shows a stale time.
+- **Sized to sit level with the ELAPSED / REMAIN switch** — 30px tall,
+  about 25% smaller than the first mockups, which were felt to be a
+  little large.
+- **Three styles, in Options** ("Retro look: tape counter with the LED
+  meters"), remembered (`spool-seg-style`):
+  - **LED (meter colour)** — the default: the LED meters' own lit
+    colour, so it follows the colour theme, and turns green with
+    Classic colours.
+  - **VFD (blue-green)** — the vacuum fluorescent glow of many 80s
+    decks.
+  - **LED (red)** — the classic red LED clock.
+- Built once as a single SVG; a time change only flips the class on
+  the segments that differ — nothing allocated per frame.
+- Tests: `run-checks.js` checks which counter shows with which meters,
+  that the segments decode to the time readout, the 30px height, and
+  that the style choice is remembered; screenshots of all three.
+- Docs: Help, `User Guide.txt` (sections 14 and 18),
+  `FEATURE_SUMMARY.md`.
+
 ## v1.5.1 — Fixes From Real-World Testing
 The first batch from `BUGS_AND_ADJUSTMENTS.md`: v1.5 was tested on real
 hardware (Linux Mint + Brave, a 1080p laptop and a 1440p Windows

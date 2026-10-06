@@ -1171,6 +1171,44 @@
   .retro-pill span.on { color: var(--accent); }
   .retro-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
+  /* Segmented counter (v1.5.2): with the LED meters in the deck, the
+     tape counter switches from number drums to a segmented display, to
+     match — the drums stay with the VU dials. data-meters on
+     .retro-deck says which meters the deck is showing (set by
+     vuApplyLedVisibility). Three styles (Options, data-seg on <html>):
+     'led' in the LED meters' own lit colour (theme colour, or green
+     with Classic colours), 'vfd' blue-green vacuum fluorescent, 'red'
+     classic red LED. Unlit segments stay faintly visible, like the LED
+     meter's unlit segments. 30px tall — level with the ELAPSED/REMAIN
+     switch. */
+  .retro-seg {
+    display: none; position: relative;
+    padding: 4px 7px; border-radius: 3px;
+    background: #0b0a09;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line);
+    --seg-on: var(--meter-low);
+    --seg-glow: drop-shadow(0 0 2px var(--meter-low));
+  }
+  .retro-seg::after { /* the display glass */
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 3px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), transparent 45%);
+  }
+  .retro-seg svg { display: block; width: 63px; height: 22px; filter: var(--seg-glow); }
+  .retro-seg .on { fill: var(--seg-on); }
+  .retro-seg .off { fill: var(--seg-on); opacity: 0.1; }
+  :root[data-seg="vfd"] .retro-seg {
+    background: #071413;
+    --seg-on: #7ff5e4;
+    --seg-glow: drop-shadow(0 0 1.5px rgba(127, 245, 228, 0.85)) drop-shadow(0 0 4px rgba(80, 230, 210, 0.4));
+  }
+  :root[data-seg="red"] .retro-seg {
+    background: #0c0605;
+    --seg-on: #ff4a36;
+    --seg-glow: drop-shadow(0 0 1.5px rgba(255, 74, 54, 0.9)) drop-shadow(0 0 4px rgba(255, 60, 40, 0.35));
+  }
+  .retro-deck[data-meters="led"] .retro-seg { display: block; }
+  .retro-deck[data-meters="led"] .retro-counter { display: none; }
+
   .retro-row-b {
     display: flex; align-items: center; gap: 10px;
     font: 11px 'IBM Plex Mono', monospace; color: var(--text-dim);
@@ -1404,7 +1442,7 @@
     <strong>VU meters</strong><br>
     The gauge icon in the header opens a pair of classic needle VU meters in their own window (an always-on-top mini window in Chrome and Edge; an ordinary separate window elsewhere). Click the icon again, or close the window, to put them away. Unlike the LED meters, which show peaks, a VU needle shows average loudness — it deliberately takes around a third of a second to reach a level, so it follows the body of the music rather than every transient, and settles with a slight overshoot like a real meter movement. Resize the window freely: the dials scale to fit, showing two separate meters when the window is wide and a single meter with two needles (L and R, colour-keyed on the face) when it's more compact. Each window has PEAK lights that come on at -1dBFS and hold for the peak hold time set in Options; click them to clear. With the VU window open, the LED meters in the main window are hidden (unless you turn that off in Options), and come back as soon as it closes. Space and Shift+arrow shortcuts work from the VU window too. In the Retro look (below), the gauge icon shows the VU meters inside the deck instead, in place of the LED meters — unless you've ticked the Options setting to use the separate window there too.<br><br>
     <strong>Retro look</strong><br>
-    The cassette icon in the header switches to a second, optional look styled after a cassette deck (click it again to go back; Standard is the default, and Spool remembers which you use). Cover art sits top-left and the playlist top-right, scrolling on its own when it's long; along the bottom is the deck — a display window with a tape counter and the track's artist, title and album, the meters either side of it, the position bar, and a row of transport keys. PLAY stays pressed in while playing (pressing it again does nothing, as on a real deck); PAUSE stays pressed in while paused, and pressing it again carries on. Space and media keys still toggle play/pause. The ELAPSED / REMAIN switch beside the counter picks time played or time left. The gauge icon swaps the deck's LED meters for VU meters and back. The deck follows your colour theme and Dark/Light mode; Classic colours changes only the meters, as in Standard. Every key presses in while you hold it. The playlist scrolls along to keep the playing track in view (unless you've just scrolled it yourself). It plays music exactly the same way as Standard — only the layout and styling change.<br><br>
+    The cassette icon in the header switches to a second, optional look styled after a cassette deck (click it again to go back; Standard is the default, and Spool remembers which you use). Cover art sits top-left and the playlist top-right, scrolling on its own when it's long; along the bottom is the deck — a display window with a tape counter and the track's artist, title and album, the meters either side of it, the position bar, and a row of transport keys. PLAY stays pressed in while playing (pressing it again does nothing, as on a real deck); PAUSE stays pressed in while paused, and pressing it again carries on. Space and media keys still toggle play/pause. The ELAPSED / REMAIN switch beside the counter picks time played or time left. The counter is number drums alongside the VU meters and a segmented display alongside the LED meters, in a colour you choose in Options (LED in the meter colour, blue-green VFD, or red LED). The gauge icon swaps the deck's LED meters for VU meters and back. The deck follows your colour theme and Dark/Light mode; Classic colours changes only the meters, as in Standard. Every key presses in while you hold it. The playlist scrolls along to keep the playing track in view (unless you've just scrolled it yourself). It plays music exactly the same way as Standard — only the layout and styling change.<br><br>
     <strong>Playlist size</strong><br>
     There's no fixed cap on how many files Spool will load — it's bounded by your browser and device rather than any limit in the app. Folders of a few hundred tracks are no problem. Very large folders (several thousand files) can slow the playlist rendering or strain memory on lower-powered devices, so if things feel sluggish, try a smaller folder or a subfolder.<br><br>
     <strong>Options panel</strong><br>
@@ -1450,6 +1488,13 @@
       <label class="options-toggle-row"><input type="checkbox" id="vuHideLedsToggle" checked> Hide LED meters while the VU window is open</label>
       <label class="options-toggle-row"><input type="checkbox" id="vuPopoutToggle"> Retro look: open VU meters in a separate window</label>
       <p class="options-note">In the Retro look the gauge icon normally swaps the deck's LED meters for VU dials in place. Tick this to have it open the VU window instead, as it always does in the Standard look.</p>
+      <div class="options-subtitle">Retro look: tape counter with the LED meters</div>
+      <div class="hold-options" id="segStyleOptions" role="group" aria-label="Segmented tape counter style">
+        <button class="hold-option" data-seg="led">LED (meter colour)</button>
+        <button class="hold-option" data-seg="vfd">VFD (blue-green)</button>
+        <button class="hold-option" data-seg="red">LED (red)</button>
+      </div>
+      <p class="options-note">With the LED meters showing in the Retro deck, the tape counter becomes a segmented display to match (with the VU dials it's the number drums). <strong>LED (meter colour)</strong> lights in the same colour as the LED meters — your colour theme, or green with Classic colours on. <strong>VFD</strong> is the blue-green glow of a vacuum fluorescent display, as on many 80s decks.</p>
       <div class="options-subtitle">0 VU reference</div>
       <div class="hold-options" id="vuRefOptions" role="group" aria-label="0 VU reference level">
         <button class="hold-option" data-ref="-20">−20 dBFS</button>
@@ -1477,12 +1522,13 @@
        Empty and hidden in the Standard look; applyLook moves the real
        elements in here and back. -->
   <div class="retro-top retro-only" id="retroTop"></div>
-  <div class="retro-deck retro-only" id="retroDeck" data-state="stopped">
+  <div class="retro-deck retro-only" id="retroDeck" data-state="stopped" data-meters="led">
     <div class="retro-row-a" id="retroRowA">
       <div class="retro-vu" id="retroVuL"></div>
       <div class="retro-display" id="retroDisplay">
         <div class="retro-counter-wrap">
           <div class="retro-counter" id="retroCounter" role="timer" aria-label="Tape counter"></div>
+          <div class="retro-seg" id="retroSeg" role="timer" aria-label="Tape counter"></div>
           <button class="retro-pill" id="retroCounterMode" aria-label="Counter shows elapsed time — click for remaining" title="Elapsed / remaining time"><span>ELAPSED</span><span>REMAIN</span></button>
         </div>
       </div>
@@ -3776,6 +3822,9 @@
   // window only hides them if "Hide LED meters while the VU window is
   // open" is on.
   function vuApplyLedVisibility() {
+    // Which meters the Retro deck is showing — the tape counter's style
+    // follows it (drums with VU dials, segments with LED meters).
+    retroDeck.dataset.meters = vu.mode === 'inline' ? 'vu' : 'led';
     const hide = vu.mode === 'inline' || (vu.mode === 'window' && vuHideLeds);
     if (hide === ledMetersSuspended) return;
     ledMetersSuspended = hide;
@@ -4094,6 +4143,76 @@
     }
   }
 
+  // --- segmented counter (v1.5.2) ---
+  // Shown instead of the drums while the deck has its LED meters (see
+  // .retro-seg in the stylesheet). Built once: four slanted seven-
+  // segment digits and a colon in one SVG; a digit change only swaps
+  // the class on the segments that differ. Kept in step with the drums
+  // at all times, so switching meter type never shows a stale time.
+  const retroSegEl = document.getElementById('retroSeg');
+  const SEG_ON = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+  const segDigits = []; // per digit: { shown, polys: { a: el, ... } }
+  {
+    const W = 20, H = 36, T = 3.8, G = 0.7, SLANT = 0.12;
+    const hseg = y => { const x1 = T / 2 + G, x2 = W - T / 2 - G; return [[x1, y], [x1 + T / 2, y - T / 2], [x2 - T / 2, y - T / 2], [x2, y], [x2 - T / 2, y + T / 2], [x1 + T / 2, y + T / 2]]; };
+    const vseg = (x, ya, yb) => { const y1 = ya + G, y2 = yb - G; return [[x, y1], [x + T / 2, y1 + T / 2], [x + T / 2, y2 - T / 2], [x, y2], [x - T / 2, y2 - T / 2], [x - T / 2, y1 + T / 2]]; };
+    const SEGS = {
+      a: hseg(T / 2), g: hseg(H / 2), d: hseg(H - T / 2),
+      f: vseg(T / 2, T / 2, H / 2), b: vseg(W - T / 2, T / 2, H / 2),
+      e: vseg(T / 2, H / 2, H - T / 2), c: vseg(W - T / 2, H / 2, H - T / 2)
+    };
+    const svg = document.createElementNS(VU_SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '-2 -2 112 40');
+    [0, 25, 58, 83].forEach(x0 => {
+      const polys = {};
+      for (const k in SEGS) {
+        const poly = document.createElementNS(VU_SVG_NS, 'polygon');
+        poly.setAttribute('points', SEGS[k].map(([x, y]) => `${(x0 + x + (H - y) * SLANT).toFixed(2)},${y.toFixed(2)}`).join(' '));
+        poly.setAttribute('class', SEG_ON[0].includes(k) ? 'on' : 'off');
+        svg.appendChild(poly);
+        polys[k] = poly;
+      }
+      segDigits.push({ shown: 0, polys });
+    });
+    [[12, 12], [24, 24]].forEach(([y]) => {
+      const dot = document.createElementNS(VU_SVG_NS, 'circle');
+      dot.setAttribute('cx', (51.5 + (H - y) * SLANT).toFixed(2));
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', 2.2);
+      dot.setAttribute('class', 'on');
+      svg.appendChild(dot);
+    });
+    retroSegEl.appendChild(svg);
+  }
+  function setSegDigit(i, digit) {
+    const d = segDigits[i];
+    if (d.shown === digit) return;
+    const was = SEG_ON[d.shown], now = SEG_ON[digit];
+    for (const k in d.polys) {
+      const on = now.includes(k);
+      if (on !== was.includes(k)) d.polys[k].setAttribute('class', on ? 'on' : 'off');
+    }
+    d.shown = digit;
+  }
+
+  const SEG_STYLES = ['led', 'vfd', 'red'];
+  function applySegStyle(style) {
+    if (!SEG_STYLES.includes(style)) style = 'led';
+    if (style === 'led') root.removeAttribute('data-seg'); // the unset default
+    else root.setAttribute('data-seg', style);
+    document.querySelectorAll('#segStyleOptions .hold-option').forEach(btn => {
+      const on = btn.dataset.seg === style;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.getElementById('segStyleOptions').addEventListener('click', e => {
+    const btn = e.target.closest('.hold-option');
+    if (!btn) return;
+    applySegStyle(btn.dataset.seg);
+    try { localStorage.setItem('spool-seg-style', btn.dataset.seg); } catch (err) {}
+  });
+
   let counterRemain = false;
   let counterShown = -1;
   // reset: with no current track, show 00:00 (a new track, a cleared
@@ -4122,6 +4241,10 @@
     setDrum(drums[1], m % 10, animate);
     setDrum(drums[2], Math.floor(s / 10), animate);
     setDrum(drums[3], s % 10, animate);
+    setSegDigit(0, Math.floor(m / 10));
+    setSegDigit(1, m % 10);
+    setSegDigit(2, Math.floor(s / 10));
+    setSegDigit(3, s % 10);
   }
   function refreshRetroCounter() {
     counterShown = -1;
@@ -4857,6 +4980,9 @@
 
   // Retro look and its tape counter mode — after the theme and meter
   // settings above, which the inline VU dials take their colours from.
+  let storedSegStyle = null;
+  try { storedSegStyle = localStorage.getItem('spool-seg-style'); } catch (e) {}
+  applySegStyle(storedSegStyle || 'led');
   let storedCounterMode = null;
   try { storedCounterMode = localStorage.getItem('spool-counter-mode'); } catch (e) {}
   applyCounterMode(storedCounterMode === 'remain');

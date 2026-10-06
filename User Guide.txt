@@ -488,6 +488,11 @@ themselves, section 17 the VU meters):
   if you'd rather it opened the separate VU window instead, the way it
   always does in the Standard look.
 
+  Retro look: tape counter with the LED meters — the colour of the
+  segmented counter the Retro deck shows alongside its LED meters:
+  LED (meter colour, the default — your colour theme, or green with
+  Classic colours on), VFD (blue-green), or LED (red). See section 18.
+
   0 VU reference — which digital level reads 0 on the VU needles:
   -20, -18 (the default), -14, -12, -10, -8 or -6 dBFS. See section 17
   for which to pick.
@@ -804,8 +809,13 @@ The Space bar and your keyboard's media keys still work as play/pause
 toggles in the Retro look, just as in Standard.
 
 THE TAPE COUNTER
-The counter in the display shows minutes and seconds on number drums
-that roll over as the time ticks along. The small ELAPSED / REMAIN
+The counter in the display shows minutes and seconds. Its style
+follows the meters: with the VU meters showing, it's a row of number
+drums that roll over as the time ticks along; with the LED meters,
+it's a glowing segmented display to match them. Pick the segmented
+display's colour in Options (section 14): LED in the same colour as
+the LED meters, a blue-green VFD (the vacuum fluorescent displays on
+many 80s decks), or classic red LED. The small ELAPSED / REMAIN
 switch beside it changes between time played so far and time left in
 the track; whichever is lit is what the counter is showing. Spool
 remembers your choice.

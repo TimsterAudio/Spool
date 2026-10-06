@@ -178,10 +178,18 @@ const state = page => page.evaluate(() => ({
     ok((await state(page)).deck === 'playing', 'Space still toggles in Retro (play)');
 
     // counter vs tCurrent
+    // Reads whichever counter is showing: the segmented display (with
+    // the LED meters, v1.5.2) or the number drums (with the VU dials).
     const readCounter = () => page.evaluate(() => {
-      const drums = [...document.querySelectorAll('.retro-drum-strip')];
-      // digit = round(-translateY% * 11 / 100) % 10, from the computed matrix
-      return drums.map(s => {
+      const seg = document.getElementById('retroSeg');
+      if (getComputedStyle(seg).display !== 'none') {
+        const map = { abcdef: 0, bc: 1, abdeg: 2, abcdg: 3, bcfg: 4, acdfg: 5, acdefg: 6, abc: 7, abcdefg: 8, abcdfg: 9 };
+        const polys = [...seg.querySelectorAll('polygon')], keys = ['a', 'g', 'd', 'f', 'b', 'e', 'c'];
+        let out = '';
+        for (let i = 0; i < 4; i++) out += map[keys.filter((k, j) => polys[i * 7 + j].getAttribute('class') === 'on').sort().join('')];
+        return out;
+      }
+      return [...document.querySelectorAll('.retro-drum-strip')].map(s => {
         const m = new DOMMatrix(getComputedStyle(s).transform);
         return s.children[Math.round(-m.m42 / s.children[0].offsetHeight)].textContent;
       }).join('');
@@ -201,7 +209,8 @@ const state = page => page.evaluate(() => ({
     ok(Math.abs(remSec - expRem) <= 1, `counter (remaining) ≈ total − elapsed: ${remGot} (expected ~${expRem}s)`);
     await page.click('#retroCounterMode');
     await page.click('#pauseKeyBtn');
-    // rolling: watch a drum mid-transition
+    // rolling: watch a drum mid-transition (drums show with the VU dials)
+    await page.click('#vuToggle');
     await page.waitForTimeout(1200);
     const rolled = await page.evaluate(() => new Promise(res => {
       const strips = [...document.querySelectorAll('.retro-drum-strip')];
@@ -214,8 +223,8 @@ const state = page => page.evaluate(() => ({
     }));
     ok(rolled, 'counter digits roll (transition seen) during playback');
 
-    // inline VU
-    await page.click('#vuToggle'); await page.waitForTimeout(800);
+    // inline VU (already switched on for the rolling check above)
+    await page.waitForTimeout(800);
     let vuInfo = await page.evaluate(() => ({
       L: document.querySelectorAll('#retroVuL svg').length, R: document.querySelectorAll('#retroVuR svg').length,
       led: getComputedStyle(document.getElementById('levelMeter')).display,
@@ -361,9 +370,9 @@ const state = page => page.evaluate(() => ({
     else ok(h[0] < 0.95 && parse(after)[0] === 1, `C4: Standard next button shrinks while held (scale ${h[0].toFixed(2)}) and springs back`);
     await ctx.close();
   }
-  // C5: tens-of-seconds drum rolls 5→0 at the minute
+  // C5: tens-of-seconds drum rolls 5→0 at the minute (VU dials on, so the drums are the counter showing)
   {
-    const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro' });
+    const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro', 'spool-retro-vu': '1' });
     await load(page, LONG);
     ok(await page.evaluate(() => document.querySelectorAll('.retro-drum-strip')[2].children.length) === 7, 'C5: tens-of-seconds drum has its own 0–5 strip');
     await page.click('#playBtn'); await page.waitForTimeout(1500);
@@ -421,6 +430,47 @@ const state = page => page.evaluate(() => ({
     ok(!(await visible()), `B1 (${look}): no jump right after scrolling the list by hand`);
     await ctx.close();
   }
+  // v1.5.2: segmented counter with the LED meters, drums with the VU dials
+  {
+    const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro' });
+    await load(page, LONG);
+    await page.click('#playBtn'); await page.waitForTimeout(1200);
+    await page.evaluate(() => { const s = document.getElementById('seek'); s.value = Math.round(43 / 70 * 1000); s.dispatchEvent(new Event('change')); });
+    await page.waitForTimeout(1500);
+    await page.click('#pauseKeyBtn'); await page.waitForTimeout(300);
+    const vis = () => page.evaluate(() => ({
+      seg: getComputedStyle(document.getElementById('retroSeg')).display !== 'none',
+      drums: getComputedStyle(document.getElementById('retroCounter')).display !== 'none',
+      h: Math.round(document.getElementById('retroSeg').getBoundingClientRect().height),
+      pill: Math.round(document.getElementById('retroCounterMode').getBoundingClientRect().height)
+    }));
+    let v = await vis();
+    ok(v.seg && !v.drums, 'Seg counter: segmented display shows with the LED meters (drums hidden)');
+    ok(Math.abs(v.h - 30) <= 1, `Seg counter: 30px tall, in line with the ELAPSED/REMAIN switch (${v.h}px vs ${v.pill}px)`);
+    const segText = await page.evaluate(() => {
+      const map = { abcdef: 0, bc: 1, abdeg: 2, abcdg: 3, bcfg: 4, acdfg: 5, acdefg: 6, abc: 7, abcdefg: 8, abcdfg: 9 };
+      const polys = [...document.querySelectorAll('#retroSeg polygon')];
+      const keys = ['a', 'g', 'd', 'f', 'b', 'e', 'c'];
+      let out = '';
+      for (let i = 0; i < 4; i++) {
+        const on = keys.filter((k, j) => polys[i * 7 + j].getAttribute('class') === 'on').sort().join('');
+        out += map[on];
+      }
+      return out;
+    });
+    const t = await page.evaluate(() => document.getElementById('tCurrent').textContent);
+    ok(segText === t.split(':')[0].padStart(2, '0') + t.split(':')[1], `Seg counter: digits match the time readout (${segText} vs ${t})`);
+    await page.click('#vuToggle'); await page.waitForTimeout(300);
+    v = await vis();
+    ok(!v.seg && v.drums, 'Seg counter: number drums show with the VU dials (segments hidden)');
+    await page.click('#vuToggle'); await page.waitForTimeout(300);
+    await page.click('#optionsToggle');
+    await page.click('#segStyleOptions [data-seg="vfd"]');
+    await page.reload(); await page.waitForTimeout(400);
+    ok(await page.evaluate(() => document.documentElement.getAttribute('data-seg') === 'vfd' && document.querySelector('#segStyleOptions [data-seg="vfd"]').classList.contains('active')), 'Seg counter: style choice (VFD) remembered');
+    ok(page.errors.length === 0, 'no page errors: ' + JSON.stringify(page.errors));
+    await ctx.close();
+  }
   // C7: window fitted to the screen on launch (screen and window sizes simulated; resizeTo/moveTo recorded)
   for (const [label, scr, win, expect] of [
     ['1080p laptop, remembered 945×1008 window', { availHeight: 1040, availWidth: 1920, availTop: 0, availLeft: 0 }, { w: 945, h: 1008, x: 400, y: 32 }, { resize: [945, 800], move: [400, 140] }],
@@ -456,6 +506,10 @@ const state = page => page.evaluate(() => ({
     ['retro-vu-520-narrow', [520, 900], { 'spool-theme': 'dark', 'spool-retro-vu': '1' }],
     ['retro-light-teal-paused', [800, 770], { 'spool-theme': 'light', 'spool-accent': 'teal', 'spool-retro-vu': '1' }, 'pause'],
     ['retro-empty-800', [800, 770], { 'spool-theme': 'dark' }, 'empty'],
+    ['retro-seg-led-800-dark', [800, 770], { 'spool-theme': 'dark' }],
+    ['retro-seg-vfd-800-dark', [800, 770], { 'spool-theme': 'dark', 'spool-seg-style': 'vfd' }],
+    ['retro-seg-red-960-light', [960, 870], { 'spool-theme': 'light', 'spool-seg-style': 'red' }],
+    ['retro-seg-led-800-classic', [800, 770], { 'spool-theme': 'dark', 'spool-meter-classic': '1' }],
   ];
   for (const [name, vp, store, mode] of noShots ? [] : scenes) {
     const { ctx, page } = await open(browser, NEW, vp, Object.assign({ 'spool-look': 'retro' }, store));

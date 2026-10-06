@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.5.1
+Timster's Audio Works · v1.5.2
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -125,8 +125,11 @@ run may show a one-time OS security prompt — see `README.txt`.
   cassette icon in the header and remembered between sessions. Cover
   art top-left (sized to the space, always square), playlist top-right
   scrolling on its own, and a full-width deck below: a display window
-  with a **tape counter** (mm:ss on rolling number drums, with an
-  **ELAPSED / REMAIN** switch) and the artist/title/album, the meters
+  with a **tape counter** (mm:ss, with an **ELAPSED / REMAIN**
+  switch — rolling number drums alongside the VU dials, a segmented
+  LED/VFD display alongside the LED meters, v1.5.2, in a choice of LED
+  in the meter colour, blue-green VFD or red LED) and the
+  artist/title/album, the meters
   either side of it, the position bar, and **piano-key transport** —
   START, PREV, PLAY, PAUSE, NEXT, each with a lamp. PLAY latches down
   while playing (pressing it again does nothing, as on a deck); PAUSE
