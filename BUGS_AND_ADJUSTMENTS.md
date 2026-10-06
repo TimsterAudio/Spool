@@ -122,3 +122,63 @@ is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
 | C5 | 2026-10-05 | Linux Mint · Brave · Retro | Tape counter: going from x:59 to the next minute, the tens-of-seconds drum **jumps from 5 to 0 without rolling**. The same happens counting down in REMAIN mode, where it jumps from 0 to 5. Every other digit rolls. | All four drums roll at every change, including the tens-of-seconds drum's 5→0 (and 0→5 counting down). Cause: this was a known design shortcut, not an oversight. That drum uses the same 0–9 strip as the others, so 5→0 isn't a single step and it snaps. Fix: give the tens-of-seconds drum its own strip, 0–5 plus a trailing 0, so 5→0 rolls forward one cell and 0→5 rolls back, the same trick the other drums use for 9→0. | Confirmed |
 | C6 | 2026-10-05 | Linux Mint · Brave · Retro | Cover art doesn't scale up or down as the window is resized, until the window gets narrow enough for the single-column layout. (Standard scales properly, as it always has.) | The cover scales smoothly with the window and stays square. Measured headless: Retro sizes the cover only by the height left above the deck. Widening the window doesn't change it (423px at both 1000 and 1200 wide); only a taller window does. Narrowing hits a width cap (58%) while the height stays fixed, so the cover stops being square. At the default 800×800 it's **406 wide × 423 tall, slightly cropped**. Standard's cover measures identically before and after v1.5. Fix: size it as the smaller of the available height and a share of the width, so it shrinks evenly and stays square (CSS container query units on the top section). Note: a cover that also *grows* with width alone would need the top section to get taller, which the window height doesn't allow. With the window's height fixed, the largest cover is height-limited. | Confirmed |
 | C7 | | | | | |
+
+---
+
+## D. Planned features (to do)
+
+New features agreed in principle, parked until the bug-list pass is
+done. Each entry records what was decided, plus what's still open.
+
+### D1. Parametric EQ — `To do` (raised 2026-10-06)
+
+**Decided so far:**
+- **3–5 bands**: low shelf, peaking band(s), high shelf.
+- **Frequency, gain and Q on every band, shelves included.** Shelf Q
+  sets how sharp the corner is, including the small bump/dip near the
+  corner frequency at higher values.
+- **Auto preamp**: when bands are boosted, the overall level drops by
+  the largest boost, so the EQ doesn't clip on its own. **Manual
+  preamp override** is a nice-to-have.
+- **Presets**: a handful of saveable user presets (name, save,
+  recall, delete), remembered between sessions. Possibly a few
+  built-in starting points too (Flat, etc.).
+- **Bit-perfect**: accepted that EQ on means the audio is processed —
+  fine, as long as it's stated plainly. With EQ **off**, the filters
+  must be taken out of the signal path entirely (not left in at 0 dB),
+  so bit-perfect playback is exactly as before. `WHAT_SPOOL_IS.md`,
+  Help and the User Guide to say so.
+
+**How it fits (from the first look):**
+- One EQ on the master bus, between the master gain and the output, so
+  **gapless is unaffected** (every track goes through the same EQ).
+- Level meters (LED and VU) tap **after** the EQ, so they show what's
+  actually heard — including any clipping a boost causes.
+- Parameter changes glide (no clicks while adjusting during playback).
+
+**Technical note — shelf Q:** the browser's built-in filter nodes
+(`BiquadFilterNode`) **ignore Q on shelf filters**, so Q on the
+shelves needs Spool's own filter code: either an `AudioWorklet`
+running the standard ("RBJ cookbook") biquad equations, which keeps
+smooth live adjustment, or `IIRFilterNode`s rebuilt on each change,
+which is simpler but needs care to avoid clicks. The worklet route
+looks right; it can be embedded in `spool.html` itself, so no extra
+files and no build step. **To verify first:** that an AudioWorklet
+loads from a page opened straight from disk (`file://`) in Chrome,
+Edge, Brave and Firefox. If one of them refuses, fall back to
+`IIRFilterNode` there.
+
+**Still open:**
+- Exact band count — fixed at 5, or 3 to 5 switchable?
+- Where the controls live: a header icon (would be the ninth — header
+  spacing needs another look at 800px), a section in Options, and/or
+  a deck-style EQ face in the Retro look (knobs or sliders).
+- A frequency-response curve while adjusting? (Strongly suggested —
+  hard to use a parametric EQ blind.)
+- A bypass button for quick A/B comparison.
+- Ranges: gain ±12 dB? Q range? Frequency 20 Hz–20 kHz on every band,
+  or limited per band?
+
+**Rough size:** v1.6-sized — the audio side is small; the controls,
+response curve, presets UI and docs are most of the work. Scheduled
+**after** the current bug-list items (B1, C1–C6).
