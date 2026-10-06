@@ -35,7 +35,7 @@ and embedded art, some MP3, an album with no cover).
 **Standard look**
 - [x] A3. **OK (2026-10-05, Mint + Brave).** Looks and behaves as it did before v1.5, apart from the new
   cassette icon and slightly tighter icon spacing.
-- [ ] A4. FLAC files now show their tag titles/artist/album, and
+- [ ] A4. **On the back burner (2026-10-06): no FLACs with known embedded art to hand. A test file from `tools/fixtures/tagged/` can stand in.** FLAC files now show their tag titles/artist/album, and
   embedded art when the folder has no cover image (v1.4.1 fix).
 - [x] A5. **OK (2026-10-05, Mint + Brave).** VU window (gauge icon) still opens, scales, closes, and
   hides/restores the LED meters as in v1.4.
@@ -43,15 +43,15 @@ and embedded art, some MP3, an album with no cover).
 **Retro look — layout**
 - [x] A6. **OK (2026-10-05, Mint + Brave).** Cassette icon switches to Retro mid-track with no
   interruption to playback, and back again.
-- [ ] A7. At the launcher's default size, Retro **fits the window
+- [x] A7. **Checked (2026-10-06, Mint + Brave): the default window size needs rethinking to allow for taskbars/panels. That's C7.** At the launcher's default size, Retro **fits the window
   with no page scrollbar** — with LED meters and with VU dials. (The
   launcher's title bar takes some height; the deck is designed to fit
   exactly.)
 - [x] A8. **Checked (2026-10-05, Mint + Brave): problems. The cover doesn't scale with the window (C6), and the playlist doesn't follow the playing track (B1).** Cover art is square and sharp; a long playlist scrolls on its
   own while the rest stays put.
-- [ ] A9. Help and Options panels open and close sensibly in Retro (the
+- [x] A9. **OK (2026-10-06, Mint + Brave).** Help and Options panels open and close sensibly in Retro (the
   page scrolls while they're open; nothing gets squashed).
-- [ ] A10. A narrow window (drag it below ~760px wide) stacks into one
+- [x] A10. **OK (2026-10-06, Mint + Brave).** A narrow window (drag it below ~760px wide) stacks into one
   column and looks reasonable.
 
 **Retro look — controls**
@@ -81,7 +81,7 @@ and embedded art, some MP3, an album with no cover).
 - [x] A20. Classic colours: brushed-aluminium deck, black keys, amber
   lamps — looks good rather than flat or noisy on a real screen.
   **Checked — not liked; see C1.** Later the same day: "seems OK" on a second look. C1 (Classic changes only the meter colours) still stands as the requested change.
-- [ ] A21. Close and relaunch: look, deck meter type (LED/VU) and
+- [x] A21. **OK (2026-10-06, Mint + Brave).** Close and relaunch: look, deck meter type (LED/VU) and
   counter mode are all remembered.
 
 ---
@@ -121,7 +121,8 @@ is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
 | C4 | 2026-10-05 | Linux Mint · Brave · Standard | Standard's transport icons (back to start, previous, play/pause, next) give no feedback when clicked. They only change colour on hover. | **Subtle press feedback** while clicked: e.g. the icon shrinks slightly (~92%) and takes the accent colour, springing back on release, with a very short transition. Deliberately understated, to keep Standard's plain look. This is an intended change to Standard, but it only shows during a click, so the Standard regression check (static screenshots) isn't affected. Disabled buttons should show no feedback. | Open |
 | C5 | 2026-10-05 | Linux Mint · Brave · Retro | Tape counter: going from x:59 to the next minute, the tens-of-seconds drum **jumps from 5 to 0 without rolling**. The same happens counting down in REMAIN mode, where it jumps from 0 to 5. Every other digit rolls. | All four drums roll at every change, including the tens-of-seconds drum's 5→0 (and 0→5 counting down). Cause: this was a known design shortcut, not an oversight. That drum uses the same 0–9 strip as the others, so 5→0 isn't a single step and it snaps. Fix: give the tens-of-seconds drum its own strip, 0–5 plus a trailing 0, so 5→0 rolls forward one cell and 0→5 rolls back, the same trick the other drums use for 9→0. | Confirmed |
 | C6 | 2026-10-05 | Linux Mint · Brave · Retro | Cover art doesn't scale up or down as the window is resized, until the window gets narrow enough for the single-column layout. (Standard scales properly, as it always has.) | The cover scales smoothly with the window and stays square. Measured headless: Retro sizes the cover only by the height left above the deck. Widening the window doesn't change it (423px at both 1000 and 1200 wide); only a taller window does. Narrowing hits a width cap (58%) while the height stays fixed, so the cover stops being square. At the default 800×800 it's **406 wide × 423 tall, slightly cropped**. Standard's cover measures identically before and after v1.5. Fix: size it as the smaller of the available height and a share of the width, so it shrinks evenly and stays square (CSS container query units on the top section). Note: a cover that also *grows* with width alone would need the top section to get taller, which the window height doesn't allow. With the window's height fixed, the largest cover is height-limited. | Confirmed |
-| C7 | | | | | |
+| C7 | 2026-10-06 | Linux Mint · Brave · launcher default window | The launchers' default window size doesn't allow for desktop taskbars/panels. | A default window size chosen with taskbars and panels in mind; suggested **900 high**. The launchers set the size with `--window-size=800,800` (all three scripts). To confirm before changing: whether 900 is the intended *window height* (taller than today's 800) or the *screen height* the default must fit within. Then check that Retro still fits with no page scroll at the new size (it's built to fill whatever height it gets, min 600px). | Open (needs detail) |
+| C8 | | | | | |
 
 ---
 
