@@ -1,5 +1,5 @@
 # Spool — Handoff Brief
-Timster's Audio Works · v1.5 · prepared for project handoff
+Timster's Audio Works · v1.5.1 · prepared for project handoff
 
 This document is for whoever picks this project up next — including a
 future Claude Code session with none of this project's conversation
@@ -20,7 +20,7 @@ purpose.
 
 ## Where this project actually stands
 
-**v1.5, feature-complete for its current scope.** Not "done
+**v1.5.1, feature-complete for its current scope.** Not "done
 forever" — there's a real, deliberately deferred list below — but
 everything currently in the app has been through multiple rounds of
 real tester feedback since the v0.95 Release Candidate, with reported
@@ -69,6 +69,13 @@ difference is the extra header icon, with icon spacing tightened from
 standing decision from the project owner, not an accident: Standard
 is where Spool started and should stay consistent; Retro is opt-in.
 The VU window stays available in both looks.
+
+v1.5.1 is the first pass driven by `BUGS_AND_ADJUSTMENTS.md`: after
+real-world testing of v1.5 on Linux Mint + Brave (all 21 checks in its
+section A run), it fixes everything found — see the CHANGELOG. Working
+pattern from here: testers report into that file, fixes go out in
+batches, each verified with `tools/run-checks.js` (which now has a
+check for every fix).
 
 ## Architecture
 

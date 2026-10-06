@@ -1,5 +1,5 @@
 # What Spool Is — And What It Deliberately Isn't
-Timster's Audio Works · v1.5
+Timster's Audio Works · v1.5.1
 
 This document exists so nobody has to guess. Spool has a specific,
 deliberately narrow job, and most of what it *doesn't* do is a choice,

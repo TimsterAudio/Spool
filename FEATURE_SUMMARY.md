@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.5
+Timster's Audio Works · v1.5.1
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -136,8 +136,10 @@ run may show a one-time OS security prompt — see `README.txt`.
   remembered too. Fits the window exactly at 760px and wider (page
   never scrolls — at the launchers' 800×800 included); stacks and
   scrolls narrower. Follows colour theme and Dark/Light (light mode
-  uses a dark smoked display window); Classic colours makes it brushed
-  aluminium with black keys and amber lamps. Same elements as
+  uses a dark smoked display window); Classic colours changes only the
+  meters, as in Standard (a brushed-aluminium Classic deck was tried in
+  v1.5 and dropped in v1.5.1). Every key presses in while held (v1.5.1).
+  Same elements as
   Standard, rearranged and restyled — playback, tags, Media Session
   and shortcuts are untouched.
 
@@ -154,9 +156,18 @@ run may show a one-time OS security prompt — see `README.txt`.
   moved into Options rather than staying as separate always-visible
   icons — see below).
 - Transport row: back-to-start-of-list, previous, play/pause, next —
-  plain icon buttons, no background circle behind play/pause. Clear
-  playlist empties the loaded folder and stops playback without
-  touching any file on disk.
+  plain icon buttons, no background circle behind play/pause. Each one
+  shrinks slightly and takes the accent colour while it's being
+  clicked (v1.5.1). Clear playlist empties the loaded folder and stops
+  playback without touching any file on disk.
+- **The playlist follows the playing track** (v1.5.1), in both looks:
+  it scrolls just enough to keep the playing track in view, but leaves
+  the list alone for a few seconds after you've scrolled it yourself.
+- **The window fits the screen on launch** (v1.5.1): the browser may
+  restore a remembered window size instead of the launchers' 800×800;
+  if that's taller than the screen's usable area (or hangs under a
+  taskbar/panel), Spool shrinks it back to 800 high and centres it,
+  once, at startup.
 
 ## The Options panel
 
@@ -186,9 +197,9 @@ grouped in one place instead:
   **Peak indicator hold** (0.5s, 1s, 2s default, 3s, 5s, 10s, or
   Until cleared). v1.4 added the VU window's two settings: **Hide LED
   meters while the VU window is open** (on by default) and **0 VU
-  reference** (−20, −18 default, −14, −12, −10, −8 dBFS — older,
+  reference** (−20, −18 default, −14, −12, −10, −8, −6 dBFS — older,
   dynamic recordings read well at −18; loud modern masters need −10
-  or −8). v1.5 added **Retro look: open VU meters in a separate
+  or −8; −6, added in v1.5.1, for the very hottest). v1.5 added **Retro look: open VU meters in a separate
   window** (off by default — in the Retro look the gauge icon normally
   shows the VU dials in the deck). All remembered between sessions.
 - **Include sub-folders** — on by default; same instant-re-filter

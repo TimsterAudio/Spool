@@ -7,13 +7,14 @@
 #                                    no folder cover — for the tag/embedded-art check
 #   fixtures/tone/Tone/              a 20s stereo 1kHz sine at -18 dBFS — VU calibration
 #                                    (must read exactly 0 VU at the default reference)
+#   fixtures/long/Long/              one 70s track — crosses a minute boundary (tape counter)
 #
 # Needs ffmpeg (with libmp3lame for the MP3).
 set -euo pipefail
 cd "$(dirname "$0")"
 F=fixtures
 rm -rf "$F"
-mkdir -p "$F/album/Mockup Sessions" "$F/tagged/Tagged" "$F/tone/Tone"
+mkdir -p "$F/album/Mockup Sessions" "$F/tagged/Tagged" "$F/tone/Tone" "$F/long/Long"
 q="-loglevel error -y"
 
 A="$F/album/Mockup Sessions"
@@ -39,5 +40,8 @@ rm "$F/art.jpg"
 # 10^(-18/20) = 0.125893
 ffmpeg $q -f lavfi -i "aevalsrc=0.125893*sin(2*PI*1000*t)|0.125893*sin(2*PI*1000*t):s=44100:d=20" \
   -c:a flac -sample_fmt s16 "$F/tone/Tone/01 minus18.flac"
+
+ffmpeg $q -f lavfi -i "anoisesrc=color=pink:amplitude=0.3:d=70" -ac 2 -ar 44100 -sample_fmt s16 \
+  -metadata TITLE="Seventy Seconds" "$F/long/Long/01 Seventy Seconds.flac"
 
 echo "Test audio written to tools/$F/"

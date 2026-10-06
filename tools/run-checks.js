@@ -35,7 +35,7 @@ const args = process.argv.slice(2);
 const baselineRef = args.includes('--baseline') ? args[args.indexOf('--baseline') + 1] : 'HEAD';
 const noShots = args.includes('--no-shots');
 
-for (const d of ['album', 'tagged', 'tone']) {
+for (const d of ['album', 'tagged', 'tone', 'long']) {
   if (!fs.existsSync(path.join(FIX, d))) { console.error('Test audio missing — run tools/make-test-audio.sh first.'); process.exit(2); }
 }
 fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
@@ -49,6 +49,7 @@ const OLD = 'file://' + baselineFile;
 const ALBUM = path.join(FIX, 'album', 'Mockup Sessions');
 const TAGGED = path.join(FIX, 'tagged', 'Tagged');
 const TONE = path.join(FIX, 'tone', 'Tone');
+const LONG = path.join(FIX, 'long', 'Long');
 const SHOT = n => path.join(OUT, 'shots', n + '.png');
 
 let fails = 0;
@@ -182,7 +183,7 @@ const state = page => page.evaluate(() => ({
       // digit = round(-translateY% * 11 / 100) % 10, from the computed matrix
       return drums.map(s => {
         const m = new DOMMatrix(getComputedStyle(s).transform);
-        return Math.round(-m.m42 / s.children[0].offsetHeight) % 10;
+        return s.children[Math.round(-m.m42 / s.children[0].offsetHeight)].textContent;
       }).join('');
     });
     await page.click('#pauseKeyBtn'); await page.waitForTimeout(700);
@@ -312,6 +313,135 @@ const state = page => page.evaluate(() => ({
     const a = await page.evaluate(() => [...document.querySelectorAll('.retro-vu svg line[stroke-width="1.6"]')].map(l => l.transform.baseVal.getItem(0).angle));
     const want = -45 + 90 * Math.pow(10, -3 / 20);
     ok(a.length === 2 && a.every(x => Math.abs(x - want) < 0.6), `inline −18 dBFS tone → 0 VU (${a.map(x => x.toFixed(2)).join(', ')}° vs ${want.toFixed(2)}°)`);
+    await ctx.close();
+  }
+
+  // ---------- 5b. v1.5.1 fixes ----------
+  // C2: -6 dBFS reference option
+  {
+    const { ctx, page } = await open(browser, NEW, [800, 770], {});
+    await page.click('#optionsToggle');
+    const has = await page.$('#vuRefOptions [data-ref="-6"]');
+    ok(!!has, 'C2: Options offers a −6 dBFS 0 VU reference');
+    if (has) {
+      await has.click();
+      await page.reload(); await page.waitForTimeout(300);
+      ok(await page.evaluate(() => document.querySelector('#vuRefOptions [data-ref="-6"]').classList.contains('active')), 'C2: −6 dBFS remembered');
+    }
+    await ctx.close();
+  }
+  // C1: Classic leaves the Retro deck in the theme's colours
+  {
+    const bg = async classic => {
+      const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro', 'spool-meter-classic': classic ? '1' : '0' });
+      const r = await page.evaluate(() => {
+        const cs = el => getComputedStyle(el);
+        return [cs(document.getElementById('retroDeck')).backgroundImage, cs(document.getElementById('nextBtn')).backgroundImage, cs(document.getElementById('retroDisplay')).backgroundColor].join('|');
+      });
+      await ctx.close();
+      return r;
+    };
+    ok(await bg(false) === await bg(true), 'C1: Classic colours don\'t restyle the Retro deck, keys or display');
+  }
+  // C3 / C4: press feedback while a transport button is held
+  for (const look of ['retro', 'standard']) {
+    const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': look });
+    await load(page, ALBUM);
+    const tf = () => page.evaluate(() => getComputedStyle(document.getElementById('nextBtn')).transform);
+    const box = await page.locator('#nextBtn').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    const before = await tf();
+    await page.mouse.down(); await page.waitForTimeout(150);
+    const held = await tf();
+    await page.mouse.up(); await page.waitForTimeout(250);
+    const after = await tf();
+    const parse = t => t === 'none' ? [1, 0, 0, 1, 0, 0] : t.slice(t.indexOf('(') + 1, -1).split(',').map(Number);
+    const h = parse(held);
+    if (look === 'retro') ok(Math.abs(h[5] - 2) < 0.01 && parse(after)[5] === 0, `C3: Retro NEXT key presses in while held (translateY ${h[5]}) and springs back`);
+    else ok(h[0] < 0.95 && parse(after)[0] === 1, `C4: Standard next button shrinks while held (scale ${h[0].toFixed(2)}) and springs back`);
+    await ctx.close();
+  }
+  // C5: tens-of-seconds drum rolls 5→0 at the minute
+  {
+    const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro' });
+    await load(page, LONG);
+    ok(await page.evaluate(() => document.querySelectorAll('.retro-drum-strip')[2].children.length) === 7, 'C5: tens-of-seconds drum has its own 0–5 strip');
+    await page.click('#playBtn'); await page.waitForTimeout(1500);
+    await page.evaluate(() => { const s = document.getElementById('seek'); s.value = Math.round(57.6 / 70 * 1000); s.dispatchEvent(new Event('change')); });
+    const rolled = await page.evaluate(() => new Promise(res => {
+      const strip = document.querySelectorAll('.retro-drum-strip')[2];
+      const t0 = performance.now();
+      (function poll() {
+        // the roll to the trailing 0 (cell 6) is the 5→0 step; a snap would never land there
+        if (strip.classList.contains('roll') && strip.style.transform.includes((-6 * 100 / 7).toFixed(4).slice(0, 6))) return res(true);
+        if (performance.now() - t0 > 5000) return res(false);
+        requestAnimationFrame(poll);
+      })();
+    }));
+    ok(rolled, 'C5: at 0:59 → 1:00 the tens-of-seconds drum rolls into its trailing 0 (no snap)');
+    await page.waitForTimeout(800);
+    const digits = await page.evaluate(() => [...document.querySelectorAll('.retro-drum-strip')].map(s => {
+      const m = new DOMMatrix(getComputedStyle(s).transform);
+      return s.children[Math.round(-m.m42 / s.children[0].offsetHeight)].textContent;
+    }).join(''));
+    ok(/^010[0-9]$/.test(digits), `C5: counter reads 01:0x after the minute (${digits})`);
+    await ctx.close();
+  }
+  // C6: Retro cover square, tracking both width and height
+  {
+    const { ctx, page } = await open(browser, NEW, [800, 770], { 'spool-look': 'retro' });
+    await load(page, ALBUM);
+    const sizes = [];
+    for (const vp of [[800, 770], [780, 770], [900, 650], [1000, 770], [1200, 950]]) {
+      await page.setViewportSize({ width: vp[0], height: vp[1] }); await page.waitForTimeout(250);
+      sizes.push(await page.evaluate(() => { const r = document.getElementById('coverArt').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; }));
+    }
+    ok(sizes.every(([w, h]) => Math.abs(w - h) <= 1), 'C6: Retro cover stays square at every size (' + sizes.map(s => s.join('×')).join(', ') + ')');
+    ok(sizes[1][0] < sizes[0][0], 'C6: narrowing the window shrinks the cover');
+    ok(sizes[4][0] > sizes[3][0], 'C6: a taller window grows the cover');
+    await ctx.close();
+  }
+  // B1: the playlist follows the playing track, but not right after a manual scroll
+  // (Standard at 520×700: its single-column list scrolls there; at 800 wide
+  // it's tall enough to show all 14 test tracks, so there'd be nothing to test.)
+  for (const [look, vp] of [['retro', [800, 650]], ['standard', [520, 700]]]) {
+    const { ctx, page } = await open(browser, NEW, vp, { 'spool-look': look });
+    await load(page, ALBUM);
+    await page.click('.track-row >> nth=0'); await page.waitForTimeout(600);
+    for (let i = 0; i < 13; i++) { await page.click('#nextBtn'); await page.waitForTimeout(150); }
+    await page.waitForTimeout(800);
+    const visible = () => page.evaluate(() => {
+      const pl = document.getElementById('playlist').getBoundingClientRect(), a = document.querySelector('.track-row.active').getBoundingClientRect();
+      return a.top >= pl.top - 1 && a.bottom <= pl.bottom + 1;
+    });
+    ok(await visible(), `B1 (${look}): the playing track stays in view as playback moves down the list`);
+    // scroll away by hand, then change track: list left alone
+    await page.hover('#playlist'); await page.mouse.wheel(0, -2000); await page.waitForTimeout(400);
+    await page.click('#prevBtn'); await page.waitForTimeout(800);
+    ok(!(await visible()), `B1 (${look}): no jump right after scrolling the list by hand`);
+    await ctx.close();
+  }
+  // C7: window fitted to the screen on launch (screen and window sizes simulated; resizeTo/moveTo recorded)
+  for (const [label, scr, win, expect] of [
+    ['1080p laptop, remembered 945×1008 window', { availHeight: 1040, availWidth: 1920, availTop: 0, availLeft: 0 }, { w: 945, h: 1008, x: 400, y: 32 }, { resize: [945, 800], move: [400, 140] }],
+    ['1440p desktop, 800×800 window', { availHeight: 1400, availWidth: 2560, availTop: 0, availLeft: 0 }, { w: 800, h: 800, x: 300, y: 200 }, null]
+  ]) {
+    const ctx = await browser.newContext({ viewport: { width: 800, height: 770 } });
+    await ctx.addInitScript(({ scr, win }) => {
+      for (const k in scr) Object.defineProperty(screen, k, { get: () => scr[k] });
+      Object.defineProperty(window, 'outerWidth', { get: () => win.w });
+      Object.defineProperty(window, 'outerHeight', { get: () => win.h });
+      Object.defineProperty(window, 'screenX', { get: () => win.x });
+      Object.defineProperty(window, 'screenY', { get: () => win.y });
+      window.__calls = [];
+      window.resizeTo = (w, h) => window.__calls.push(['resize', w, h]);
+      window.moveTo = (x, y) => window.__calls.push(['move', x, y]);
+    }, { scr, win });
+    const page = await ctx.newPage();
+    await page.goto(NEW);
+    const calls = await page.evaluate(() => window.__calls);
+    const want = expect ? [['resize', ...expect.resize], ['move', ...expect.move]] : [];
+    ok(JSON.stringify(calls) === JSON.stringify(want), `C7 (${label}): ${JSON.stringify(calls)}`);
     await ctx.close();
   }
 
