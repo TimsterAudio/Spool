@@ -289,6 +289,12 @@ Nothing here is a known bug — these are just the places where Spool's
 behaviour depends on something outside its own control, worth
 understanding rather than being surprised by:
 
+- **The VU window's title bar is the browser's, not Spool's.** In
+  Chrome/Edge/Brave the always-on-top VU window shows the page's file
+  address in its frame instead of a name, and its frame may not match
+  the main window's (one drawn by the browser, the other by the
+  desktop). Browsers require that for always-on-top windows, so no page
+  can change it.
 - **The activity log and its Options panel reconnect prompt are
   Chrome/Edge only**, permanently — not "not yet" for Firefox/Safari.
   Brave needs one flag flipped (`brave://flags/#file-system-access-api`)
