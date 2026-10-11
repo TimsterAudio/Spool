@@ -1,4 +1,4 @@
-<title>Daily Codeword</title>
+<title>Codeword __DATE_LONG__</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;800;900&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* Layout: cipher-clerk worksheet. Grid left, key ledger right; stacks on phones. */
@@ -19,6 +19,7 @@ header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-be
 h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,44px);letter-spacing:-.02em;margin:0;text-wrap:balance}
 h1 span{color:var(--accent)}
 .lede{color:var(--muted);max-width:62ch;margin:0}
+.pdf{color:var(--accent);font-weight:700;white-space:nowrap}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
 @media (max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
 .board{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px}
@@ -59,7 +60,7 @@ aside{display:grid;gap:16px}
 <div class="wrap">
   <header>
     <h1>Codeword <span>__DATE_LONG__</span></h1>
-    <p class="lede">Every number stands for a different letter, and all 26 letters appear. __GIVEN_TEXT__</p>
+    <p class="lede">Every number stands for a different letter, and all 26 letters appear. __GIVEN_TEXT__ <a class="pdf" href="codeword-__DATE__.pdf" target="_blank" rel="noopener">Printable PDF</a></p>
   </header>
   <div class="main">
     <div class="board"><div class="grid" id="grid" role="grid" aria-label="Codeword grid"></div></div>
