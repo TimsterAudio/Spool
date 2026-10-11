@@ -251,54 +251,48 @@ def print_html(date, grid, key, given, words):
 
 
 def email_html(date, grid, key, given, words, url):
-    """Printable puzzle for an email body. Gmail keeps <style> class rules, so cells stay short."""
-    def cells(show, small):
+    """Printable puzzle for an email body. Gmail drops <style> blocks, so this uses only
+    old-style table attributes (border, bgcolor, width, height), which every mail client keeps."""
+    def cells(show, size):
+        # Sizes go on the first row (column widths) and first column (row heights) only, to keep it small.
         rows = []
-        for row in grid:
+        for r, row in enumerate(grid):
             tds = []
-            for ch in row:
+            for c, ch in enumerate(row):
+                dim = (f' width="{size}"' if r == 0 else "") + (f' height="{size}"' if c == 0 else "")
                 if ch == ".":
-                    tds.append('<td class="b"></td>')
+                    tds.append(f'<td{dim} bgcolor="#111111"></td>')
                 else:
                     letter = ch if (show is True or ch in show) else ""
-                    cls = ' class="g"' if show is not True and ch in show else ""
-                    tds.append(f'<td{cls}><sup>{key[ch]}</sup>{letter}</td>')
-            rows.append("<tr>" + "".join(tds) + "</tr>")
-        return f'<table class="grid{" sm" if small else ""}">' + "".join(rows) + "</table>"
+                    bg = ' bgcolor="#dddddd"' if show is not True and ch in show else ""
+                    tds.append(f'<td{dim}{bg}><font size="1">{key[ch]}</font><br><b>{letter}</b></td>')
+            rows.append('<tr valign="top">' + "".join(tds) + "</tr>")
+        return ('<table border="1" cellspacing="0" cellpadding="1" bordercolor="#111111" '
+                'style="border-collapse:collapse">' + "".join(rows) + "</table>")
     inv = {n: ch for ch, n in key.items()}
-    G = ' class="g"'
 
-    def keyrows(show):
+    def keyrows():
         out = []
         for half in (range(1, 14), range(14, 27)):
-            out.append("<tr>" + "".join(f"<th>{n}</th>" for n in half) + "</tr>")
+            out.append("<tr>" + "".join(f'<td width="30" align="center"><font size="1">{n}</font></td>' for n in half) + "</tr>")
             out.append("<tr>" + "".join(
-                f'<td{G if show is not True and inv[n] in show else ""}>'
-                f'{inv[n] if show is True or inv[n] in show else ""}</td>' for n in half) + "</tr>")
-        return '<table class="key">' + "".join(out) + "</table>"
-    css = (".w{font-family:Arial,sans-serif;color:#111;max-width:600px}"
-           "table{border-collapse:collapse}"
-           ".grid td{width:30px;height:30px;border:1px solid #111;text-align:center;vertical-align:bottom;"
-           "font:bold 15px Arial,sans-serif;padding:0 0 2px;position:relative}"
-           ".grid td sup{display:block;text-align:left;font:normal 8px Arial,sans-serif;line-height:8px;padding-left:1px}"
-           ".grid td.b{background:#111}.grid td.g,.key td.g{background:#e4e4e4}"
-           ".grid.sm td{width:20px;height:20px;font-size:10px}.grid.sm td sup{font-size:6px;line-height:6px}"
-           ".key th{width:30px;font:normal 10px Arial,sans-serif;border:1px solid #111;border-bottom:0}"
-           ".key td{height:26px;border:1px solid #111;text-align:center;font:bold 15px Arial,sans-serif}"
-           "h1{font:900 26px Arial,sans-serif;margin:0 0 4px}p{font-size:14px;line-height:1.45;margin:8px 0}"
-           ".ab{font:bold 16px Arial,sans-serif;letter-spacing:6px;margin:12px 0}.sol{margin-top:48px;border-top:2px solid #111;padding-top:12px}")
+                f'<td height="26" align="center"{" bgcolor=#dddddd" if inv[n] in given else ""}>'
+                f'<b>{inv[n] if inv[n] in given else "&nbsp;"}</b></td>' for n in half) + "</tr>")
+        return ('<table border="1" cellspacing="0" cellpadding="1" bordercolor="#111111" '
+                'style="border-collapse:collapse">' + "".join(out) + "</table>")
     long = date.strftime("%A %-d %B %Y")
-    return f"""<html><head><style>{css}</style></head><body><div class="w">
-<h1>Codeword</h1><p><b>{long}</b></p>
+    return f"""<div style="font-family:Arial,sans-serif;color:#111111;max-width:600px">
+<h2 style="margin:0">Codeword</h2><p><b>{long}</b></p>
 <p>Every number stands for a different letter, and all 26 letters appear in the grid. {given_text(given)}
 Fill each letter into every square with the same number. Print this email to solve on paper, or <a href="{url}">play it online</a>.</p>
-{cells(set(given), False)}
-<p><b>Key</b></p>{keyrows(set(given))}
-<div class="ab">{ALPHABET}</div>
-<div class="sol"><p><b>Solution</b> (scroll past if you don't want to see it)</p>
-{cells(True, True)}
-<p>{", ".join(words)}</p></div>
-</div></body></html>"""
+{cells(set(given), 30)}
+<p><b>Key</b></p>{keyrows()}
+<p><b>Letters:</b> {" ".join(ALPHABET)}</p>
+<br><br><hr>
+<p><b>Solution</b> (scroll past if you don't want to see it)</p>
+{cells(True, 26)}
+<p>{", ".join(words)}</p>
+</div>"""
 
 
 def find_chromium():
