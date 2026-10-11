@@ -21,7 +21,10 @@ and then on the `PATH`.
 ## Daily email
 
 A Claude Code Routine named "Daily Codeword" runs at 6:46am Sydney time every
-day. It builds that day's puzzle, publishes it as an artifact with the PDF
-attached, and emails the account owner the link. The Routine's own instructions
+day. It builds that day's puzzle and publishes it as an artifact with the PDF
+attached. Then it sends one email through the Gmail connector, from
+youcanreachtim@gmail.com to that address and galeandrew73@gmail.com, with the
+link. If publishing fails, it sends no email. The Routine also emails the
+account owner a short summary of each run. The Routine's own instructions
 hold a copy of `make_codeword.py` and `template.html`, because a scheduled run
 can't clone this repo. If you change either file, update the Routine too.
