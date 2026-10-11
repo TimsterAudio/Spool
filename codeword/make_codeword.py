@@ -285,6 +285,7 @@ def email_html(date, grid, key, given, words, url):
 <h2 style="margin:0">Codeword</h2><p><b>{long}</b></p>
 <p>Every number stands for a different letter, and all 26 letters appear in the grid. {given_text(given)}
 Fill each letter into every square with the same number. Print this email to solve on paper, or <a href="{url}">play it online</a>.</p>
+<p><i>Printing tip: turn on "Background graphics" in the print settings so the black squares print.</i></p>
 {cells(set(given), 30)}
 <p><b>Key</b></p>{keyrows()}
 <p><b>Letters:</b> {" ".join(ALPHABET)}</p>
