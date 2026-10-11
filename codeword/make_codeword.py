@@ -3,10 +3,11 @@
 
 Usage: python3 make_codeword.py [--date YYYY-MM-DD] [--out DIR]
 
-Writes four files to DIR (default ./out):
+Writes five files to DIR (default ./out):
   codeword-DATE.html        interactive page (from template.html)
   codeword-DATE-print.html  printable sheet, puzzle on page 1, solution on page 2
   codeword-DATE-email.html  the puzzle as an email body (pass --url for the play link)
+  codeword-DATE-solution-email.html  the solution as a separate email body
   codeword-DATE.pdf         the printable sheet rendered by headless Chromium
 
 The same date always produces the same puzzle.
@@ -250,7 +251,7 @@ def print_html(date, grid, key, given, words):
 </body></html>"""
 
 
-def email_html(date, grid, key, given, words, url):
+def email_html(date, grid, key, given, words, url, solution=False):
     """Printable puzzle for an email body. Gmail drops <style> blocks, so this uses only
     old-style table attributes (border, bgcolor, width, height), which every mail client keeps."""
     def cells(show, size):
@@ -281,18 +282,21 @@ def email_html(date, grid, key, given, words, url):
         return ('<table border="1" cellspacing="0" cellpadding="1" bordercolor="#111111" '
                 'style="border-collapse:collapse">' + "".join(out) + "</table>")
     long = date.strftime("%A %-d %B %Y")
+    if solution:
+        return f"""<div style="font-family:Arial,sans-serif;color:#111111;max-width:600px">
+<h2 style="margin:0">Codeword solution</h2><p><b>{long}</b></p>
+{cells(True, 30)}
+<p><b>Words in the grid:</b> {", ".join(words)}</p>
+</div>"""
     return f"""<div style="font-family:Arial,sans-serif;color:#111111;max-width:600px">
 <h2 style="margin:0">Codeword</h2><p><b>{long}</b></p>
 <p>Every number stands for a different letter, and all 26 letters appear in the grid. {given_text(given)}
-Fill each letter into every square with the same number. Print this email to solve on paper, or <a href="{url}">play it online</a>.</p>
+Fill each letter into every square with the same number. Print this email to solve on paper, or <a href="{url}">play it online</a>.
+The solution comes in a separate email.</p>
 <p><i>Printing tip: turn on "Background graphics" in the print settings so the black squares print.</i></p>
 {cells(set(given), 30)}
 <p><b>Key</b></p>{keyrows()}
 <p><b>Letters:</b> {" ".join(ALPHABET)}</p>
-<br><br><hr>
-<p><b>Solution</b> (scroll past if you don't want to see it)</p>
-{cells(True, 26)}
-<p>{", ".join(words)}</p>
 </div>"""
 
 
@@ -318,6 +322,7 @@ def main():
     open(base + ".html", "w").write(interactive_html(date, grid, key, given))
     open(base + "-print.html", "w").write(print_html(date, grid, key, given, words))
     open(base + "-email.html", "w").write(email_html(date, grid, key, given, words, a.url or "#"))
+    open(base + "-solution-email.html", "w").write(email_html(date, grid, key, given, words, a.url, solution=True))
     chrome = find_chromium()
     if not chrome:
         sys.exit("no Chromium found; the printable HTML was written but no PDF")
@@ -326,7 +331,7 @@ def main():
                     "file://" + os.path.abspath(base + "-print.html")],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(json.dumps({"date": date.isoformat(), "given": given, "words": len(words),
-                      "files": [base + ".html", base + "-print.html", base + "-email.html", base + ".pdf"]}))
+                      "files": [base + ".html", base + "-print.html", base + "-email.html", base + "-solution-email.html", base + ".pdf"]}))
 
 
 if __name__ == "__main__":
