@@ -266,12 +266,14 @@ def email_html(date, grid, key, given, words, url):
             rows.append("<tr>" + "".join(tds) + "</tr>")
         return f'<table class="grid{" sm" if small else ""}">' + "".join(rows) + "</table>"
     inv = {n: ch for ch, n in key.items()}
+    G = ' class="g"'
+
     def keyrows(show):
         out = []
         for half in (range(1, 14), range(14, 27)):
             out.append("<tr>" + "".join(f"<th>{n}</th>" for n in half) + "</tr>")
             out.append("<tr>" + "".join(
-                f'<td{' class="g"' if show is not True and inv[n] in show else ""}>'
+                f'<td{G if show is not True and inv[n] in show else ""}>'
                 f'{inv[n] if show is True or inv[n] in show else ""}</td>' for n in half) + "</tr>")
         return '<table class="key">' + "".join(out) + "</table>"
     css = (".w{font-family:Arial,sans-serif;color:#111;max-width:600px}"
