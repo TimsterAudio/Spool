@@ -3,9 +3,10 @@
 
 Usage: python3 make_codeword.py [--date YYYY-MM-DD] [--out DIR]
 
-Writes three files to DIR (default ./out):
+Writes four files to DIR (default ./out):
   codeword-DATE.html        interactive page (from template.html)
   codeword-DATE-print.html  printable sheet, puzzle on page 1, solution on page 2
+  codeword-DATE-email.html  the puzzle as an email body (pass --url for the play link)
   codeword-DATE.pdf         the printable sheet rendered by headless Chromium
 
 The same date always produces the same puzzle.
@@ -249,6 +250,55 @@ def print_html(date, grid, key, given, words):
 </body></html>"""
 
 
+def email_html(date, grid, key, given, words, url):
+    """Printable puzzle for an email body. Gmail keeps <style> class rules, so cells stay short."""
+    def cells(show, small):
+        rows = []
+        for row in grid:
+            tds = []
+            for ch in row:
+                if ch == ".":
+                    tds.append('<td class="b"></td>')
+                else:
+                    letter = ch if (show is True or ch in show) else ""
+                    cls = ' class="g"' if show is not True and ch in show else ""
+                    tds.append(f'<td{cls}><sup>{key[ch]}</sup>{letter}</td>')
+            rows.append("<tr>" + "".join(tds) + "</tr>")
+        return f'<table class="grid{" sm" if small else ""}">' + "".join(rows) + "</table>"
+    inv = {n: ch for ch, n in key.items()}
+    def keyrows(show):
+        out = []
+        for half in (range(1, 14), range(14, 27)):
+            out.append("<tr>" + "".join(f"<th>{n}</th>" for n in half) + "</tr>")
+            out.append("<tr>" + "".join(
+                f'<td{' class="g"' if show is not True and inv[n] in show else ""}>'
+                f'{inv[n] if show is True or inv[n] in show else ""}</td>' for n in half) + "</tr>")
+        return '<table class="key">' + "".join(out) + "</table>"
+    css = (".w{font-family:Arial,sans-serif;color:#111;max-width:600px}"
+           "table{border-collapse:collapse}"
+           ".grid td{width:30px;height:30px;border:1px solid #111;text-align:center;vertical-align:bottom;"
+           "font:bold 15px Arial,sans-serif;padding:0 0 2px;position:relative}"
+           ".grid td sup{display:block;text-align:left;font:normal 8px Arial,sans-serif;line-height:8px;padding-left:1px}"
+           ".grid td.b{background:#111}.grid td.g,.key td.g{background:#e4e4e4}"
+           ".grid.sm td{width:20px;height:20px;font-size:10px}.grid.sm td sup{font-size:6px;line-height:6px}"
+           ".key th{width:30px;font:normal 10px Arial,sans-serif;border:1px solid #111;border-bottom:0}"
+           ".key td{height:26px;border:1px solid #111;text-align:center;font:bold 15px Arial,sans-serif}"
+           "h1{font:900 26px Arial,sans-serif;margin:0 0 4px}p{font-size:14px;line-height:1.45;margin:8px 0}"
+           ".ab{font:bold 16px Arial,sans-serif;letter-spacing:6px;margin:12px 0}.sol{margin-top:48px;border-top:2px solid #111;padding-top:12px}")
+    long = date.strftime("%A %-d %B %Y")
+    return f"""<html><head><style>{css}</style></head><body><div class="w">
+<h1>Codeword</h1><p><b>{long}</b></p>
+<p>Every number stands for a different letter, and all 26 letters appear in the grid. {given_text(given)}
+Fill each letter into every square with the same number. Print this email to solve on paper, or <a href="{url}">play it online</a>.</p>
+{cells(set(given), False)}
+<p><b>Key</b></p>{keyrows(set(given))}
+<div class="ab">{ALPHABET}</div>
+<div class="sol"><p><b>Solution</b> (scroll past if you don't want to see it)</p>
+{cells(True, True)}
+<p>{", ".join(words)}</p></div>
+</div></body></html>"""
+
+
 def find_chromium():
     for c in ("/opt/pw-browsers/chromium", shutil.which("chromium"), shutil.which("chromium-browser"),
               shutil.which("google-chrome")):
@@ -261,6 +311,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
+    ap.add_argument("--url", default="", help="artifact link to put in the email version")
     a = ap.parse_args()
     date = datetime.date.fromisoformat(a.date)
     os.makedirs(a.out, exist_ok=True)
@@ -269,6 +320,7 @@ def main():
     base = os.path.join(a.out, f"codeword-{date.isoformat()}")
     open(base + ".html", "w").write(interactive_html(date, grid, key, given))
     open(base + "-print.html", "w").write(print_html(date, grid, key, given, words))
+    open(base + "-email.html", "w").write(email_html(date, grid, key, given, words, a.url or "#"))
     chrome = find_chromium()
     if not chrome:
         sys.exit("no Chromium found; the printable HTML was written but no PDF")
@@ -277,7 +329,7 @@ def main():
                     "file://" + os.path.abspath(base + "-print.html")],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     print(json.dumps({"date": date.isoformat(), "given": given, "words": len(words),
-                      "files": [base + ".html", base + "-print.html", base + ".pdf"]}))
+                      "files": [base + ".html", base + "-print.html", base + "-email.html", base + ".pdf"]}))
 
 
 if __name__ == "__main__":
