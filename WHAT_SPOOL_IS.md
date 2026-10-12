@@ -42,7 +42,7 @@ Specifically, Spool:
   or modify your files or folders in any way, ever.
 - **Remembers a handful of preferences** (Dark/Light, colour theme,
   sub-folder inclusion, level meter colours, peak hold time, the VU
-  meter settings, and the Standard/Retro look) via ordinary browser storage on your own
+  meter settings, and the Standard/Retro look with its own settings) via ordinary browser storage on your own
   machine — not sent anywhere, not synced anywhere.
 - **Can optionally log its own activity** — off by default, opt-in,
   explained in full below, because it's the one place Spool's

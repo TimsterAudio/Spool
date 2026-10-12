@@ -25,7 +25,8 @@ your OS will likely flag them the first time:
            click on an unsigned script is blocked the first time.
   Windows: SmartScreen may show "Windows protected your PC." Click
            "More info" then "Run anyway."
-  Linux:   You may need to mark the .sh file executable first:
+  Linux:   The .sh file is marked executable already, but some unzip
+           tools drop that — if double-clicking does nothing, run:
            chmod +x "Launch on Linux.sh"
 
 This is a one-time step per machine.
@@ -66,3 +67,19 @@ manifest.json, icon-*.png  Metadata the browser reads for the tab/window
 Launch on Mac.command       macOS launcher (chrome-less window)
 Launch on Windows.bat       Windows launcher (chrome-less window)
 Launch on Linux.sh          Linux launcher (chrome-less window)
+User Guide.txt              The full, friendly manual — start here
+FEATURE_SUMMARY.md          Everything Spool does, at a glance
+WHAT_SPOOL_IS.md            What Spool is, what it deliberately isn't, and why
+CHANGELOG.md                Version history
+BUGS_AND_ADJUSTMENTS.md     Testing checklist, known issues, findings, plans
+HANDOFF_BRIEF.md            Notes for whoever develops Spool next
+tools/                      Development-only test scripts (not needed to
+                             run Spool — see tools/README.md)
+spool-activity-log.jsonl    An empty example of the optional activity log
+
+WINDOW SIZE
+------------
+The launchers ask for an 800×800 window, but your browser may remember
+the size and position from last time instead. If Spool ever opens
+taller than your screen or under a taskbar/panel, it shrinks itself to
+fit, once, as it starts.

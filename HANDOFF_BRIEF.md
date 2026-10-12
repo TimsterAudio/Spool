@@ -79,7 +79,7 @@ check for every fix).
 
 ## Architecture
 
-One file: `spool.html`. ~4,900 lines — no separate CSS or JS files, no
+One file: `spool.html`. ~5,200 lines — no separate CSS or JS files, no
 bundler, no `node_modules`, no package.json. Open it in a browser and
 it runs. That's a deliberate constraint, not a limitation to fix —
 see `WHAT_SPOOL_IS.md` for why "no build step" is load-bearing to what
@@ -204,7 +204,7 @@ audio files and cover art the user's own folder provides.
 - `FEATURE_SUMMARY.md` — complete current feature list, organized by
   area, plus what's explicitly not included and why. The fastest
   document to scan for "does Spool already do X."
-- `CHANGELOG.md` — full version history from v0.1 to v1.5. Large, and
+- `CHANGELOG.md` — full version history from v0.1 to v1.5.3. Large, and
   worth searching rather than reading linearly — most design decisions
   in the codebase are explained in more depth in their original
   changelog entry than anywhere else, including features that were
@@ -342,7 +342,10 @@ project has ever been built from. Use it.
 ## The deferred list
 
 Discussed directly and deliberately not built. In roughly the order
-they were raised:
+they were raised. (Newer agreed-but-parked features — starting with a
+**parametric EQ**, D1 — live in section D of
+`BUGS_AND_ADJUSTMENTS.md` instead, with what's decided and what's
+still open.)
 
 - **FLAC/CUE support** (a single audio file split into multiple
   logical tracks via an index file). The largest deferred item.
@@ -437,8 +440,9 @@ they were raised:
    under the last) is the clearest case for why that matters: a clean
    `git diff` between attempts, and `git bisect` if a regression ever
    shows up in that territory again, would have made it far easier to
-   follow. Worth tagging each release (`v1.4`, …) so versions in these
-   documents map to commits.
+   follow. Releases are tagged from v1.5 on (`v1.5`, `v1.5.3`, …), so
+   versions in these documents map to commits on `main` — keep tagging
+   each release as it merges.
 2. **Consider Claude Code (or equivalent) for continued development**,
    working directly against that repo. This project outgrew a chat
    interface's natural shape a while before this handoff — a single
