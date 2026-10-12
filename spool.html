@@ -722,6 +722,12 @@
   .transport button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 50%; }
   .transport button:disabled { color: var(--text-dim); cursor: not-allowed; }
   .transport button:not(:disabled):hover { color: var(--accent); }
+  /* Press feedback (v1.5.1): while a transport button is held down it
+     shrinks a touch and takes the accent colour, springing back on
+     release. Deliberately small — Standard stays plain. The Retro look
+     replaces this with its keys' own press-in (see "Retro look"). */
+  .transport button { transition: transform 0.08s ease-out, color 0.08s ease-out; }
+  .transport button:not(:disabled):active { transform: scale(0.9); color: var(--accent); }
 
   .transport .skip svg { width: 24px; height: 24px; }
   .transport .play svg { width: 27px; height: 27px; }
@@ -1054,19 +1060,51 @@
     --retro-display-bg: var(--bg);
     --retro-display-text: var(--text);
     --retro-display-dim: var(--text-dim);
+    /* Tape counter windows: dark glass with light drums/glowing
+       segments in dark mode... */
+    --retro-counter-bg: #0b0b0a;
+    --retro-counter-inset: rgba(0, 0, 0, 0.9);
+    --retro-drum-bg: #2e2d2a;
+    --retro-drum-ink: #f1ede2;
+    --retro-drum-shade: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 24%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.15) 76%, rgba(0,0,0,0.85) 100%);
+    --retro-colon: #8c877c;
+    --retro-seg-led-bg: #0b0a09;
+    --retro-seg-vfd-bg: #071413;
+    --retro-seg-red-bg: #0c0605;
+    --retro-seg-vfd: #7ff5e4;
+    --retro-seg-red: #ff4a36;
+    --retro-seg-led-glow: drop-shadow(0 0 2px var(--meter-low));
+    --retro-seg-vfd-glow: drop-shadow(0 0 1.5px rgba(127, 245, 228, 0.85)) drop-shadow(0 0 4px rgba(80, 230, 210, 0.4));
+    --retro-seg-red-glow: drop-shadow(0 0 1.5px rgba(255, 74, 54, 0.9)) drop-shadow(0 0 4px rgba(255, 60, 40, 0.35));
+    --retro-seg-glass: rgba(255, 255, 255, 0.07);
   }
-  /* Light mode: brighter key tops, softer shadows, and a dark smoked
-     display window (as on most real decks) rather than a pale one,
-     which washed out against the light panel. */
+  /* Light mode: brighter key tops, softer shadows, and — since v1.5.2
+     — the display window and tape counter follow the light theme too:
+     light drums with dark digits, segments on a light panel in deeper
+     colours with no glow (pale cyan or bright red would wash out). v1.5
+     kept a dark smoked display here; it read as out of place. */
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --retro-key-glow: rgba(255, 255, 255, 0.6);
       --retro-key-edge: rgba(255, 255, 255, 0.8);
       --retro-key-drop: rgba(0, 0, 0, 0.28);
       --retro-well: rgba(0, 0, 0, 0.12);
-      --retro-display-bg: #23221f;
-      --retro-display-text: #ece8dc;
-      --retro-display-dim: #9d998e;
+      --retro-display-bg: var(--bg);
+      --retro-counter-bg: var(--panel);
+      --retro-counter-inset: rgba(0, 0, 0, 0.2);
+      --retro-drum-bg: #fbf8f1;
+      --retro-drum-ink: var(--text);
+      --retro-drum-shade: linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.05) 24%, rgba(255,255,255,0.35) 50%, rgba(0,0,0,0.05) 76%, rgba(0,0,0,0.32) 100%);
+      --retro-colon: var(--text-dim);
+      --retro-seg-led-bg: var(--panel);
+      --retro-seg-vfd-bg: var(--panel);
+      --retro-seg-red-bg: var(--panel);
+      --retro-seg-vfd: #0e8a7c;
+      --retro-seg-red: #d23320;
+      --retro-seg-led-glow: none;
+      --retro-seg-vfd-glow: none;
+      --retro-seg-red-glow: none;
+      --retro-seg-glass: rgba(255, 255, 255, 0.35);
     }
   }
   :root[data-theme="light"] {
@@ -1074,9 +1112,22 @@
     --retro-key-edge: rgba(255, 255, 255, 0.8);
     --retro-key-drop: rgba(0, 0, 0, 0.28);
     --retro-well: rgba(0, 0, 0, 0.12);
-    --retro-display-bg: #23221f;
-    --retro-display-text: #ece8dc;
-    --retro-display-dim: #9d998e;
+    --retro-display-bg: var(--bg);
+    --retro-counter-bg: var(--panel);
+    --retro-counter-inset: rgba(0, 0, 0, 0.2);
+    --retro-drum-bg: #fbf8f1;
+    --retro-drum-ink: var(--text);
+    --retro-drum-shade: linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.05) 24%, rgba(255,255,255,0.35) 50%, rgba(0,0,0,0.05) 76%, rgba(0,0,0,0.32) 100%);
+    --retro-colon: var(--text-dim);
+    --retro-seg-led-bg: var(--panel);
+    --retro-seg-vfd-bg: var(--panel);
+    --retro-seg-red-bg: var(--panel);
+    --retro-seg-vfd: #0e8a7c;
+    --retro-seg-red: #d23320;
+    --retro-seg-led-glow: none;
+    --retro-seg-vfd-glow: none;
+    --retro-seg-red-glow: none;
+    --retro-seg-glass: rgba(255, 255, 255, 0.35);
   }
 
   :root[data-look="retro"] .deck { display: flex; flex-direction: column; }
@@ -1136,25 +1187,25 @@
   .retro-counter {
     display: flex; align-items: center; gap: 2px;
     padding: 3px 4px; border-radius: 3px;
-    background: #0b0b0a;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 0 1px var(--line);
+    background: var(--retro-counter-bg);
+    box-shadow: inset 0 1px 3px var(--retro-counter-inset), 0 0 0 1px var(--line);
   }
   .retro-drum {
     position: relative; overflow: hidden;
     width: 17px; height: 25px; border-radius: 1px;
-    background: #2e2d2a;
+    background: var(--retro-drum-bg);
   }
   .retro-drum::after { /* the drum's curvature: dark top and bottom, lit middle */
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 24%, rgba(255,255,255,0.05) 50%, rgba(0,0,0,0.15) 76%, rgba(0,0,0,0.85) 100%);
+    background: var(--retro-drum-shade);
   }
   .retro-drum-strip { display: flex; flex-direction: column; will-change: transform; }
   .retro-drum-strip.roll { transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.4, 1); }
   .retro-drum-strip span {
     height: 25px; display: flex; align-items: center; justify-content: center;
-    font: 500 17px 'IBM Plex Mono', monospace; color: #f1ede2;
+    font: 500 17px 'IBM Plex Mono', monospace; color: var(--retro-drum-ink);
   }
-  .retro-colon { color: #8c877c; font: 500 15px 'IBM Plex Mono', monospace; padding: 0 1px; }
+  .retro-colon { color: var(--retro-colon); font: 500 15px 'IBM Plex Mono', monospace; padding: 0 1px; }
   .retro-pill {
     font: 600 8.5px 'IBM Plex Mono', monospace; letter-spacing: 0.1em; line-height: 1.25;
     color: var(--retro-display-dim); background: transparent;
@@ -1164,6 +1215,44 @@
   .retro-pill span { display: block; }
   .retro-pill span.on { color: var(--accent); }
   .retro-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* Segmented counter (v1.5.2): with the LED meters in the deck, the
+     tape counter switches from number drums to a segmented display, to
+     match — the drums stay with the VU dials. data-meters on
+     .retro-deck says which meters the deck is showing (set by
+     vuApplyLedVisibility). Three styles (Options, data-seg on <html>):
+     'led' in the LED meters' own lit colour (theme colour, or green
+     with Classic colours), 'vfd' blue-green vacuum fluorescent, 'red'
+     classic red LED. Unlit segments stay faintly visible, like the LED
+     meter's unlit segments. 30px tall — level with the ELAPSED/REMAIN
+     switch. */
+  .retro-seg {
+    display: none; position: relative;
+    padding: 4px 7px; border-radius: 3px;
+    background: var(--retro-seg-led-bg);
+    box-shadow: inset 0 1px 4px var(--retro-counter-inset), 0 0 0 1px var(--line);
+    --seg-on: var(--meter-low);
+    --seg-glow: var(--retro-seg-led-glow);
+  }
+  .retro-seg::after { /* the display glass */
+    content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 3px;
+    background: linear-gradient(to bottom, var(--retro-seg-glass), transparent 45%);
+  }
+  .retro-seg svg { display: block; width: 63px; height: 22px; filter: var(--seg-glow); }
+  .retro-seg .on { fill: var(--seg-on); }
+  .retro-seg .off { fill: var(--seg-on); opacity: 0.1; }
+  :root[data-seg="vfd"] .retro-seg {
+    background: var(--retro-seg-vfd-bg);
+    --seg-on: var(--retro-seg-vfd);
+    --seg-glow: var(--retro-seg-vfd-glow);
+  }
+  :root[data-seg="red"] .retro-seg {
+    background: var(--retro-seg-red-bg);
+    --seg-on: var(--retro-seg-red);
+    --seg-glow: var(--retro-seg-red-glow);
+  }
+  .retro-deck[data-meters="led"] .retro-seg { display: block; }
+  .retro-deck[data-meters="led"] .retro-counter { display: none; }
 
   .retro-row-b {
     display: flex; align-items: center; gap: 10px;
@@ -1202,6 +1291,15 @@
   :root[data-look="retro"] .transport .play svg { width: 15px; height: 15px; }
   :root[data-look="retro"] .transport button:focus-visible { border-radius: 2px 2px 5px 5px; }
   :root[data-look="retro"] .transport button:disabled { opacity: 0.55; }
+  /* Momentary press (v1.5.1): every key goes down while held — START,
+     PREV and NEXT spring back on release; PLAY and PAUSE then stay down
+     if they latch. PLAY pressed while already playing goes down and
+     comes back up, so even a press that changes nothing is felt. */
+  :root[data-look="retro"] .transport button:not(:disabled):active {
+    transform: translateY(2px);
+    background: linear-gradient(to top, var(--retro-key-glow), transparent), var(--panel);
+    box-shadow: 0 1px 0 var(--retro-key-drop), inset 0 2px 5px rgba(0, 0, 0, 0.3);
+  }
   :root[data-look="retro"] #playIcon { display: block !important; }
   :root[data-look="retro"] #pauseIcon { display: none !important; }
   .retro-lamp { width: 14px; height: 3px; border-radius: 1px; background: rgba(0, 0, 0, 0.3); }
@@ -1215,37 +1313,11 @@
   .retro-deck[data-state="playing"] #playBtn .retro-lamp,
   .retro-deck[data-state="paused"] #pauseKeyBtn .retro-lamp { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
 
-  /* Classic colours: a fixed brushed-aluminium deck with black keys
-     and amber lamps, for every colour theme — the deck equivalent of
-     the VU dials' vintage cream face. */
-  :root[data-meter="classic"] .retro-deck {
-    --retro-display-bg: #17181a; --retro-display-text: #ece8dc; --retro-display-dim: #9a968b;
-    --retro-well: rgba(0, 0, 0, 0.18);
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,0.035) 0 1px, rgba(0,0,0,0.035) 1px 2px, rgba(255,255,255,0) 2px 4px),
-      linear-gradient(to bottom, #c9cbcc 0%, #aeb1b3 55%, #9a9d9f 100%);
-    border-top-color: #6d7072;
-  }
-  :root[data-meter="classic"] .retro-display { border-color: #5c5f62; }
-  :root[data-meter="classic"] .retro-row-b,
-  :root[data-meter="classic"] .retro-side { color: #303336; }
-  :root[data-meter="classic"] .retro-side .counter { color: #1d1e1f; font-weight: 600; }
-  :root[data-meter="classic"] .retro-pill { border-color: #4a4d50; }
-  :root[data-meter="classic"] .retro-pill span.on { color: #e8b04a; }
-  :root[data-meter="classic"] .retro-deck .level-meter { background: #17181a; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6); }
-  :root[data-look="retro"][data-meter="classic"] .transport button {
-    background: linear-gradient(to bottom, #3b3d40 0%, #1c1d1f 100%);
-    border-color: #0d0d0e; color: #e2e0da;
-    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 4px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-  :root[data-meter="classic"] .retro-deck[data-state="playing"] #playBtn,
-  :root[data-meter="classic"] .retro-deck[data-state="paused"] #pauseKeyBtn {
-    background: linear-gradient(to bottom, #1c1d1f 0%, #303235 100%); color: #f0b54a;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(0, 0, 0, 0.4);
-  }
-  :root[data-meter="classic"] .retro-deck[data-state="playing"] #playBtn .retro-lamp,
-  :root[data-meter="classic"] .retro-deck[data-state="paused"] #pauseKeyBtn .retro-lamp { background: #f0b54a; box-shadow: 0 0 5px #f0b54a; }
-  :root[data-meter="classic"] .retro-deck .scrubber input[type="range"]::-webkit-slider-runnable-track { background: #6f7275; }
+  /* Classic colours deliberately don't restyle the deck: as in the
+     Standard look, Classic only changes the meters (green LED segments
+     below -3dB, the VU dials' vintage cream face). A brushed-aluminium
+     deck with black keys was tried in v1.5 and dropped in v1.5.1 —
+     the rest of the player follows the colour theme either way. */
 
   /* Wide: the deck fills the window exactly. The top section takes
      whatever the deck section leaves, and the cover is sized to that
@@ -1255,8 +1327,13 @@
   @media (min-width: 760px) {
     :root[data-look="retro"] body { box-sizing: border-box; height: 100vh; }
     :root[data-look="retro"] .deck { height: calc(100vh - 32px); min-height: 600px; }
-    :root[data-look="retro"] .retro-top { flex: 1 1 auto; min-height: 0; }
-    .retro-top .cover-wrap { height: 100%; aspect-ratio: 1 / 1; max-width: 58%; }
+    /* The top section is a size container so the cover can be sized
+       against both of its dimensions: the smaller of its full height
+       and 58% of its width, always square. (v1.5 sized it by height
+       alone with a width cap, so narrowing the window squeezed it out
+       of square — 406×423 at 800×800 — and it never tracked width.) */
+    :root[data-look="retro"] .retro-top { flex: 1 1 auto; min-height: 0; container-type: size; }
+    .retro-top .cover-wrap { width: min(100cqh, 58cqw); height: min(100cqh, 58cqw); }
     .retro-top .cover-art { width: 100%; height: 100%; aspect-ratio: auto; }
     .retro-top #playlistWrap { border-left: 1px solid var(--line); }
     :root[data-look="retro"] .deck:has(> .help-panel:not([hidden])),
@@ -1410,14 +1487,14 @@
     <strong>VU meters</strong><br>
     The gauge icon in the header opens a pair of classic needle VU meters in their own window (an always-on-top mini window in Chrome and Edge; an ordinary separate window elsewhere). Click the icon again, or close the window, to put them away. Unlike the LED meters, which show peaks, a VU needle shows average loudness — it deliberately takes around a third of a second to reach a level, so it follows the body of the music rather than every transient, and settles with a slight overshoot like a real meter movement. Resize the window freely: the dials scale to fit, showing two separate meters when the window is wide and a single meter with two needles (L and R, colour-keyed on the face) when it's more compact. Each window has PEAK lights that come on at -1dBFS and hold for the peak hold time set in Options; click them to clear. With the VU window open, the LED meters in the main window are hidden (unless you turn that off in Options), and come back as soon as it closes. Space and Shift+arrow shortcuts work from the VU window too. In the Retro look (below), the gauge icon shows the VU meters inside the deck instead, in place of the LED meters — unless you've ticked the Options setting to use the separate window there too.<br><br>
     <strong>Retro look</strong><br>
-    The cassette icon in the header switches to a second, optional look styled after a cassette deck (click it again to go back; Standard is the default, and Spool remembers which you use). Cover art sits top-left and the playlist top-right, scrolling on its own when it's long; along the bottom is the deck — a display window with a tape counter and the track's artist, title and album, the meters either side of it, the position bar, and a row of transport keys. PLAY stays pressed in while playing (pressing it again does nothing, as on a real deck); PAUSE stays pressed in while paused, and pressing it again carries on. Space and media keys still toggle play/pause. The ELAPSED / REMAIN switch beside the counter picks time played or time left. The gauge icon swaps the deck's LED meters for VU meters and back. The deck follows your colour theme and Dark/Light mode; with Classic colours on it becomes brushed aluminium with black keys. It plays music exactly the same way as Standard — only the layout and styling change.<br><br>
+    The cassette icon in the header switches to a second, optional look styled after a cassette deck (click it again to go back; Standard is the default, and Spool remembers which you use). Cover art sits top-left and the playlist top-right, scrolling on its own when it's long; along the bottom is the deck — a display window with a tape counter and the track's artist, title and album, the meters either side of it, the position bar, and a row of transport keys. PLAY stays pressed in while playing (pressing it again does nothing, as on a real deck); PAUSE stays pressed in while paused, and pressing it again carries on. Space and media keys still toggle play/pause. The ELAPSED / REMAIN switch beside the counter picks time played or time left. The counter is number drums alongside the VU meters and a segmented display alongside the LED meters, in a colour you choose in Options (LED in the meter colour, blue-green VFD, or red LED). The gauge icon swaps the deck's LED meters for VU meters and back. The deck follows your colour theme and Dark/Light mode; Classic colours changes only the meters, as in Standard. Every key presses in while you hold it. The playlist scrolls along to keep the playing track in view (unless you've just scrolled it yourself). It plays music exactly the same way as Standard — only the layout and styling change.<br><br>
     <strong>Playlist size</strong><br>
     There's no fixed cap on how many files Spool will load — it's bounded by your browser and device rather than any limit in the app. Folders of a few hundred tracks are no problem. Very large folders (several thousand files) can slow the playlist rendering or strain memory on lower-powered devices, so if things feel sluggish, try a smaller folder or a subfolder.<br><br>
     <strong>Options panel</strong><br>
     The gear icon in the header opens a panel with these settings, grouped there rather than scattered as separate always-visible header icons, since none of them are things most people touch every session:<br><br>
     <strong>— Colour theme</strong> — amber (default), green, blue, red, purple, teal, or neutral. Each one tints the whole app — background, panels, borders, both text colours, and the highlight touches — not just a single highlight colour; neutral uses a desaturated grey instead of a saturated hue, for a plainer look than even the default amber. Dark/Light mode (still its own separate header icon) stays fully independent of this: every colour has its own dark and light version, so switching Dark/Light with, say, green selected gives you dark green or light green, never a wash of the other colour's palette. The one exception is the level meters' top four segments (-3 to 0dB) and their peak lights, which stay the same regardless of colour theme, on purpose. Remembered between sessions, the same way Dark/Light mode is.<br><br>
     <strong>— Level meters: Classic colours</strong> — off by default. When on, the meters light green below -3dB for every colour theme, the way hardware meters do, rather than in the theme's own colour. Remembered between sessions.<br><br>
-    <strong>— Level meters: VU meter window</strong> — three settings for the VU meters (see "VU meters" above). <em>Hide LED meters while the VU window is open</em> (on by default) tucks the LED meters away while the VU window is up and brings them back the moment it closes. <em>Retro look: open VU meters in a separate window</em> (off by default) makes the gauge icon open the VU window in the Retro look too, instead of showing the meters in the deck. <em>0 VU reference</em> sets which digital level reads 0 on the needles: -20, -18 (default), -14, -12, -10 or -8dBFS. -18 suits older, dynamic recordings; loud modern masters average much closer to full scale and read best around -10 or -8. All remembered between sessions.<br><br>
+    <strong>— Level meters: VU meter window</strong> — three settings for the VU meters (see "VU meters" above). <em>Hide LED meters while the VU window is open</em> (on by default) tucks the LED meters away while the VU window is up and brings them back the moment it closes. <em>Retro look: open VU meters in a separate window</em> (off by default) makes the gauge icon open the VU window in the Retro look too, instead of showing the meters in the deck. <em>0 VU reference</em> sets which digital level reads 0 on the needles: -20, -18 (default), -14, -12, -10, -8 or -6dBFS. -18 suits older, dynamic recordings; loud modern masters average much closer to full scale and read best around -10 or -8, and -6 suits the very hottest. All remembered between sessions.<br><br>
     <strong>— Level meters: Peak indicator hold</strong> — how long the level meters' peak lights stay on after a peak: 0.5 to 10 seconds (2 seconds by default), or <em>Until cleared</em>, which keeps them lit until you click them. Remembered between sessions.<br><br>
     <strong>— Include sub-folders</strong> — on by default. When on, tracks nested inside sub-folders of your selection are included; when off, only files sitting directly inside the folder you chose are loaded. Toggling it re-filters instantly, no need to reselect the folder.<br><br>
     <strong>— Activity log</strong> — optional, off by default. Records folder opens, track plays, and playback errors to a file you choose, as they happen. This needs your browser to support saving a real file to a folder it remembers — Chrome and Edge do; Firefox and Safari don't and never will (both have declined to implement the underlying browser feature on privacy grounds), so the toggle is unavailable there rather than silently doing nothing. Brave supports it too, but often has it switched off by default as one of its own privacy settings — if the folder picker is refused, this section explains that directly and links the Brave flag that turns it back on.
@@ -1456,6 +1533,13 @@
       <label class="options-toggle-row"><input type="checkbox" id="vuHideLedsToggle" checked> Hide LED meters while the VU window is open</label>
       <label class="options-toggle-row"><input type="checkbox" id="vuPopoutToggle"> Retro look: open VU meters in a separate window</label>
       <p class="options-note">In the Retro look the gauge icon normally swaps the deck's LED meters for VU dials in place. Tick this to have it open the VU window instead, as it always does in the Standard look.</p>
+      <div class="options-subtitle">Retro look: tape counter with the LED meters</div>
+      <div class="hold-options" id="segStyleOptions" role="group" aria-label="Segmented tape counter style">
+        <button class="hold-option" data-seg="led">LED (meter colour)</button>
+        <button class="hold-option" data-seg="vfd">VFD (blue-green)</button>
+        <button class="hold-option" data-seg="red">LED (red)</button>
+      </div>
+      <p class="options-note">With the LED meters showing in the Retro deck, the tape counter becomes a segmented display to match (with the VU dials it's the number drums). <strong>LED (meter colour)</strong> lights in the same colour as the LED meters — your colour theme, or green with Classic colours on. <strong>VFD</strong> is the blue-green glow of a vacuum fluorescent display, as on many 80s decks.</p>
       <div class="options-subtitle">0 VU reference</div>
       <div class="hold-options" id="vuRefOptions" role="group" aria-label="0 VU reference level">
         <button class="hold-option" data-ref="-20">−20 dBFS</button>
@@ -1464,8 +1548,9 @@
         <button class="hold-option" data-ref="-12">−12 dBFS</button>
         <button class="hold-option" data-ref="-10">−10 dBFS</button>
         <button class="hold-option" data-ref="-8">−8 dBFS</button>
+        <button class="hold-option" data-ref="-6">−6 dBFS</button>
       </div>
-      <p class="options-note">The level that reads 0 on the VU needles (for a steady tone peaking at that level). −18 is the common broadcast/studio reference, and suits older, more dynamic recordings. Loud modern masters average far higher than that — often within 8–10 dB of full scale — so they run in the red at −18 or even −14; −10 or −8 reads them on a usable part of the scale. This is the meter showing how loud the music actually is on average, which the LED meters (peaks only) don't. The VU meters open from the gauge icon in the header; with Classic colours on they use a vintage cream face, otherwise they follow your colour theme.</p>
+      <p class="options-note">The level that reads 0 on the VU needles (for a steady tone peaking at that level). −18 is the common broadcast/studio reference, and suits older, more dynamic recordings. Loud modern masters average far higher than that — often within 8–10 dB of full scale — so they run in the red at −18 or even −14; −10 or −8 reads them on a usable part of the scale, and −6 is there for the very hottest masters (their loudest moments will still pin the needle — a real VU meter does the same on a signal that hot). This is the meter showing how loud the music actually is on average, which the LED meters (peaks only) don't. The VU meters open from the gauge icon in the header; with Classic colours on they use a vintage cream face, otherwise they follow your colour theme.</p>
     </div>
 
     <div class="options-section">
@@ -1482,12 +1567,13 @@
        Empty and hidden in the Standard look; applyLook moves the real
        elements in here and back. -->
   <div class="retro-top retro-only" id="retroTop"></div>
-  <div class="retro-deck retro-only" id="retroDeck" data-state="stopped">
+  <div class="retro-deck retro-only" id="retroDeck" data-state="stopped" data-meters="led">
     <div class="retro-row-a" id="retroRowA">
       <div class="retro-vu" id="retroVuL"></div>
       <div class="retro-display" id="retroDisplay">
         <div class="retro-counter-wrap">
           <div class="retro-counter" id="retroCounter" role="timer" aria-label="Tape counter"></div>
+          <div class="retro-seg" id="retroSeg" role="timer" aria-label="Tape counter"></div>
           <button class="retro-pill" id="retroCounterMode" aria-label="Counter shows elapsed time — click for remaining" title="Elapsed / remaining time"><span>ELAPSED</span><span>REMAIN</span></button>
         </div>
       </div>
@@ -3412,7 +3498,7 @@
   // calls vuClearPeaks). Their timing uses the VU window's own frame
   // timestamps — a separate window has its own time origin, so mixing
   // in the main window's performance.now() would be wrong.
-  const VU_REF_CHOICES = ['-20', '-18', '-14', '-12', '-10', '-8'];
+  const VU_REF_CHOICES = ['-20', '-18', '-14', '-12', '-10', '-8', '-6'];
   const VU_REF_DEFAULT = '-18';
   const VU_PEAK_AMP = dbToAmplitude(-1);
   const VU_W_RISE = 14, VU_W_FALL = 14 / 1.1, VU_ZETA = 0.82, VU_SUBSTEP = 0.002;
@@ -3781,6 +3867,9 @@
   // window only hides them if "Hide LED meters while the VU window is
   // open" is on.
   function vuApplyLedVisibility() {
+    // Which meters the Retro deck is showing — the tape counter's style
+    // follows it (drums with VU dials, segments with LED meters).
+    retroDeck.dataset.meters = vu.mode === 'inline' ? 'vu' : 'led';
     const hide = vu.mode === 'inline' || (vu.mode === 'window' && vuHideLeds);
     if (hide === ledMetersSuspended) return;
     ledMetersSuspended = hide;
@@ -4032,15 +4121,22 @@
   // other change (a seek, a new track) snaps. 9→0 rolls on into the
   // trailing 0 and then quietly snaps back to the top once the roll
   // finishes, so the drum never spins backwards through every digit;
-  // counting down, 0→9 does the reverse. The tens-of-seconds drum's
-  // 5↔0 always snaps — it isn't a single step on a 0–9 strip.
+  // counting down, 0→9 does the reverse. The tens-of-seconds drum only
+  // ever shows 0–5, so it has its own shorter strip (0–5 plus a
+  // trailing 0) and its 5→0 at each new minute rolls the same way
+  // (snapping as a 9→0 did until v1.5.1).
   // Called every frame from updateTimeDisplay, but it returns at once
   // unless the shown second has changed, and the transform strings are
   // made once up front — nothing per frame is allocated (see the v1.3
   // meter stall).
-  const DRUM_POS = Array.from({ length: 11 }, (_, i) => `translateY(${-i * 100 / 11}%)`);
+  // Per-drum digit range: minutes tens, minutes units, seconds tens
+  // (0–5 only), seconds units.
+  const DRUM_BASES = [10, 10, 6, 10];
+  const drumPositions = base => Array.from({ length: base + 1 }, (_, i) => `translateY(${-i * 100 / (base + 1)}%)`);
+  const DRUM_POS = { 10: drumPositions(10), 6: drumPositions(6) };
   const drums = [];
   for (let i = 0; i < 4; i++) {
+    const base = DRUM_BASES[i];
     if (i === 2) {
       const colon = document.createElement('span');
       colon.className = 'retro-colon';
@@ -4051,43 +4147,116 @@
     drumEl.className = 'retro-drum';
     const strip = document.createElement('span');
     strip.className = 'retro-drum-strip';
-    '01234567890'.split('').forEach(digit => {
+    (base === 6 ? '0123450' : '01234567890').split('').forEach(digit => {
       const cell = document.createElement('span');
       cell.textContent = digit;
       strip.appendChild(cell);
     });
-    strip.style.transform = DRUM_POS[0];
+    const pos = DRUM_POS[base];
+    strip.style.transform = pos[0];
     drumEl.appendChild(strip);
     retroCounterEl.appendChild(drumEl);
-    const drum = { strip, cell: 0 };
-    strip.addEventListener('transitionend', () => { if (drum.cell === 10) snapDrum(drum, 0); });
+    const drum = { strip, cell: 0, base, pos };
+    strip.addEventListener('transitionend', () => { if (drum.cell === base) snapDrum(drum, 0); });
     drums.push(drum);
   }
 
   function snapDrum(drum, cell) {
     drum.strip.classList.remove('roll');
     drum.cell = cell;
-    drum.strip.style.transform = DRUM_POS[cell];
+    drum.strip.style.transform = drum.pos[cell];
     void drum.strip.offsetHeight; // commit the jump before any roll that follows it
   }
   function rollDrum(drum, cell) {
     drum.strip.classList.add('roll');
     drum.cell = cell;
-    drum.strip.style.transform = DRUM_POS[cell];
+    drum.strip.style.transform = drum.pos[cell];
   }
+  // A drum's cells run 0 … base-1 then a trailing 0 at cell = base.
   function setDrum(drum, digit, animate) {
-    const shown = drum.cell % 10;
+    const base = drum.base;
+    const shown = drum.cell % base;
     if (shown === digit) return;
-    if (animate && digit === (shown + 1) % 10) {
-      if (drum.cell === 10) snapDrum(drum, 0);
-      rollDrum(drum, digit === 0 ? 10 : digit);
-    } else if (animate && digit === (shown + 9) % 10) {
-      if (drum.cell === 0) snapDrum(drum, 10);
+    if (animate && digit === (shown + 1) % base) {
+      if (drum.cell === base) snapDrum(drum, 0);
+      rollDrum(drum, digit === 0 ? base : digit);
+    } else if (animate && digit === (shown + base - 1) % base) {
+      if (drum.cell === 0) snapDrum(drum, base);
       rollDrum(drum, digit);
     } else {
       snapDrum(drum, digit);
     }
   }
+
+  // --- segmented counter (v1.5.2) ---
+  // Shown instead of the drums while the deck has its LED meters (see
+  // .retro-seg in the stylesheet). Built once: four slanted seven-
+  // segment digits and a colon in one SVG; a digit change only swaps
+  // the class on the segments that differ. Kept in step with the drums
+  // at all times, so switching meter type never shows a stale time.
+  const retroSegEl = document.getElementById('retroSeg');
+  const SEG_ON = ['abcdef', 'bc', 'abdeg', 'abcdg', 'bcfg', 'acdfg', 'acdefg', 'abc', 'abcdefg', 'abcdfg'];
+  const segDigits = []; // per digit: { shown, polys: { a: el, ... } }
+  {
+    const W = 20, H = 36, T = 3.8, G = 0.7, SLANT = 0.12;
+    const hseg = y => { const x1 = T / 2 + G, x2 = W - T / 2 - G; return [[x1, y], [x1 + T / 2, y - T / 2], [x2 - T / 2, y - T / 2], [x2, y], [x2 - T / 2, y + T / 2], [x1 + T / 2, y + T / 2]]; };
+    const vseg = (x, ya, yb) => { const y1 = ya + G, y2 = yb - G; return [[x, y1], [x + T / 2, y1 + T / 2], [x + T / 2, y2 - T / 2], [x, y2], [x - T / 2, y2 - T / 2], [x - T / 2, y1 + T / 2]]; };
+    const SEGS = {
+      a: hseg(T / 2), g: hseg(H / 2), d: hseg(H - T / 2),
+      f: vseg(T / 2, T / 2, H / 2), b: vseg(W - T / 2, T / 2, H / 2),
+      e: vseg(T / 2, H / 2, H - T / 2), c: vseg(W - T / 2, H / 2, H - T / 2)
+    };
+    const svg = document.createElementNS(VU_SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '-2 -2 112 40');
+    [0, 25, 58, 83].forEach(x0 => {
+      const polys = {};
+      for (const k in SEGS) {
+        const poly = document.createElementNS(VU_SVG_NS, 'polygon');
+        poly.setAttribute('points', SEGS[k].map(([x, y]) => `${(x0 + x + (H - y) * SLANT).toFixed(2)},${y.toFixed(2)}`).join(' '));
+        poly.setAttribute('class', SEG_ON[0].includes(k) ? 'on' : 'off');
+        svg.appendChild(poly);
+        polys[k] = poly;
+      }
+      segDigits.push({ shown: 0, polys });
+    });
+    [[12, 12], [24, 24]].forEach(([y]) => {
+      const dot = document.createElementNS(VU_SVG_NS, 'circle');
+      dot.setAttribute('cx', (51.5 + (H - y) * SLANT).toFixed(2));
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', 2.2);
+      dot.setAttribute('class', 'on');
+      svg.appendChild(dot);
+    });
+    retroSegEl.appendChild(svg);
+  }
+  function setSegDigit(i, digit) {
+    const d = segDigits[i];
+    if (d.shown === digit) return;
+    const was = SEG_ON[d.shown], now = SEG_ON[digit];
+    for (const k in d.polys) {
+      const on = now.includes(k);
+      if (on !== was.includes(k)) d.polys[k].setAttribute('class', on ? 'on' : 'off');
+    }
+    d.shown = digit;
+  }
+
+  const SEG_STYLES = ['led', 'vfd', 'red'];
+  function applySegStyle(style) {
+    if (!SEG_STYLES.includes(style)) style = 'led';
+    if (style === 'led') root.removeAttribute('data-seg'); // the unset default
+    else root.setAttribute('data-seg', style);
+    document.querySelectorAll('#segStyleOptions .hold-option').forEach(btn => {
+      const on = btn.dataset.seg === style;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.getElementById('segStyleOptions').addEventListener('click', e => {
+    const btn = e.target.closest('.hold-option');
+    if (!btn) return;
+    applySegStyle(btn.dataset.seg);
+    try { localStorage.setItem('spool-seg-style', btn.dataset.seg); } catch (err) {}
+  });
 
   let counterRemain = false;
   let counterShown = -1;
@@ -4117,6 +4286,10 @@
     setDrum(drums[1], m % 10, animate);
     setDrum(drums[2], Math.floor(s / 10), animate);
     setDrum(drums[3], s % 10, animate);
+    setSegDigit(0, Math.floor(m / 10));
+    setSegDigit(1, m % 10);
+    setSegDigit(2, Math.floor(s / 10));
+    setSegDigit(3, s % 10);
   }
   function refreshRetroCounter() {
     counterShown = -1;
@@ -4558,6 +4731,35 @@
     [...playlistEl.children].forEach((row, i) => {
       row.classList.toggle('active', i === currentIndex);
     });
+    revealActiveRow();
+  }
+
+  // Keep the playing track in view (v1.5.1). Until then nothing ever
+  // scrolled the list, so once playback moved past the visible rows the
+  // highlighted track disappeared off the bottom and stayed there.
+  // Scrolls the list only — never the page — and only as far as needed,
+  // plus one row of look-ahead when moving down. Leaves the list alone
+  // for a few seconds after you've scrolled it yourself (wheel, touch,
+  // dragging the scrollbar, keys), so it never yanks away a track you're
+  // in the middle of looking for.
+  const PLAYLIST_HANDS_OFF_MS = 5000;
+  let playlistUserScrollAt = 0;
+  ['wheel', 'touchmove', 'keydown'].forEach(type =>
+    playlistEl.addEventListener(type, () => { playlistUserScrollAt = Date.now(); }, { passive: true }));
+  // A press on the list itself (not on a row) is the scrollbar.
+  playlistEl.addEventListener('pointerdown', e => { if (e.target === playlistEl) playlistUserScrollAt = Date.now(); });
+
+  function revealActiveRow() {
+    if (playlistEl.hidden || currentIndex < 0) return;
+    if (Date.now() - playlistUserScrollAt < PLAYLIST_HANDS_OFF_MS) return;
+    const row = playlistEl.children[currentIndex];
+    if (!row) return;
+    const list = playlistEl.getBoundingClientRect(), r = row.getBoundingClientRect();
+    if (list.height <= 0) return;
+    let delta = 0;
+    if (r.top < list.top) delta = r.top - list.top;
+    else if (r.bottom > list.bottom) delta = r.bottom - list.bottom + (row.nextElementSibling ? r.height : 0);
+    if (delta) playlistEl.scrollBy({ top: delta, behavior: 'smooth' });
   }
 
   function updateCounter() {
@@ -4786,8 +4988,46 @@
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', vuApplyPalette);
   } catch (e) {}
 
+  // Fit the window to the screen on launch (v1.5.1). The launchers ask
+  // for an 800×800 window, but Chromium-based browsers restore an app
+  // window's remembered size and position instead, which overrides that
+  // — measured on a 1080p laptop as a 945×1008 window filling the whole
+  // usable height, its bottom edge on (and, with the window manager's
+  // own title bar on top, under) the panel. So once, at startup: if the
+  // window doesn't fit the screen's usable area with room to spare,
+  // bring it back to the default height (or less, on a short screen),
+  // keep its width if that fits, and move it fully on-screen, centred
+  // vertically. Never runs again, so it can't fight a resize. In an
+  // ordinary browser tab the browser ignores resizeTo/moveTo, so this
+  // does nothing there.
+  function fitWindowToScreen() {
+    const sc = window.screen;
+    if (!sc || !sc.availHeight || !sc.availWidth || !outerHeight) return;
+    const DEFAULT_H = 800;
+    const DECOR = 40;  // allowance for a title bar the window manager draws outside outerHeight
+    const MARGIN = 8;
+    const top = sc.availTop || 0, left = sc.availLeft || 0;
+    const fitsH = outerHeight <= sc.availHeight - DECOR - MARGIN &&
+      screenY >= top && screenY + outerHeight <= top + sc.availHeight - MARGIN;
+    const fitsW = outerWidth <= sc.availWidth - 2 * MARGIN &&
+      screenX >= left && screenX + outerWidth <= left + sc.availWidth;
+    if (fitsH && fitsW) return;
+    const w = Math.min(outerWidth, sc.availWidth - 2 * MARGIN);
+    const h = fitsH ? outerHeight : Math.min(DEFAULT_H, sc.availHeight - DECOR - 2 * MARGIN);
+    const x = Math.min(Math.max(screenX, left + MARGIN), left + sc.availWidth - w - MARGIN);
+    const y = fitsH ? screenY : top + Math.round((sc.availHeight - h + DECOR) / 2);
+    try {
+      if (w !== outerWidth || h !== outerHeight) window.resizeTo(w, h);
+      if (x !== screenX || y !== screenY) window.moveTo(x, y);
+    } catch (e) {}
+  }
+  fitWindowToScreen();
+
   // Retro look and its tape counter mode — after the theme and meter
   // settings above, which the inline VU dials take their colours from.
+  let storedSegStyle = null;
+  try { storedSegStyle = localStorage.getItem('spool-seg-style'); } catch (e) {}
+  applySegStyle(storedSegStyle || 'led');
   let storedCounterMode = null;
   try { storedCounterMode = localStorage.getItem('spool-counter-mode'); } catch (e) {}
   applyCounterMode(storedCounterMode === 'remain');

@@ -1,6 +1,128 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.5.3 — Retro Display Follows Light Mode
+Spotted straight away in v1.5.2: in Light mode the Retro deck's
+display window and tape counter stayed dark while everything else was
+light.
+
+- **The display window follows the theme in Light mode.** v1.5 made it
+  dark smoked glass on purpose (a pale one had washed out in the
+  mockups, and it read fine in a first check — B11), but in practice it
+  looked out of place against a light theme.
+- **So does the tape counter.** Number drums go light with dark digits
+  and softer curvature shading. The segmented display sits on a light
+  panel, unlit segments faint as before, with deeper colours so they
+  read on light — LED in the meter colour (already the theme's darker
+  light-mode shade), VFD deep teal-green instead of pale cyan, red a
+  deeper red — and no glow, which only muddies on a light background.
+- Dark mode unchanged.
+- All the counter/display colours are now tokens (`--retro-counter-*`,
+  `--retro-drum-*`, `--retro-seg-*`) set once for dark and once for
+  light, alongside the existing `--retro-*` key and display tokens.
+- Tests: a new check that in Light mode the display window and counter
+  windows are light (and dark in Dark mode).
+
+## v1.5.2 — Segmented Tape Counter
+Requested during v1.5 testing: with the LED meters in the Retro deck,
+mechanical number drums didn't match — the counter should be a
+segmented LED or vacuum fluorescent display.
+
+- **The counter now follows the meters.** VU dials in the deck → the
+  number drums, as before. LED meters → a **segmented display**: four
+  slanted seven-segment digits and a colon, unlit segments faintly
+  visible (as on the LED meters themselves), with a soft glow behind
+  display glass. Digits change instantly, as a real segmented display
+  does. Both are kept in step all the time, so switching meters never
+  shows a stale time.
+- **Sized to sit level with the ELAPSED / REMAIN switch** — 30px tall,
+  about 25% smaller than the first mockups, which were felt to be a
+  little large.
+- **Three styles, in Options** ("Retro look: tape counter with the LED
+  meters"), remembered (`spool-seg-style`):
+  - **LED (meter colour)** — the default: the LED meters' own lit
+    colour, so it follows the colour theme, and turns green with
+    Classic colours.
+  - **VFD (blue-green)** — the vacuum fluorescent glow of many 80s
+    decks.
+  - **LED (red)** — the classic red LED clock.
+- Built once as a single SVG; a time change only flips the class on
+  the segments that differ — nothing allocated per frame.
+- Tests: `run-checks.js` checks which counter shows with which meters,
+  that the segments decode to the time readout, the 30px height, and
+  that the style choice is remembered; screenshots of all three.
+- Docs: Help, `User Guide.txt` (sections 14 and 18),
+  `FEATURE_SUMMARY.md`.
+
+## v1.5.1 — Fixes From Real-World Testing
+The first batch from `BUGS_AND_ADJUSTMENTS.md`: v1.5 was tested on real
+hardware (Linux Mint + Brave, a 1080p laptop and a 1440p Windows
+desktop), all 21 checks in that file's section A were run, and this
+fixes everything they turned up. IDs below are that file's.
+
+### Fixes
+- **The playlist follows the playing track (B1)** — in both looks.
+  Nothing ever scrolled the list, so once playback moved past the
+  visible rows the highlighted track disappeared off the bottom and
+  stayed there. Now each track change scrolls the list (never the
+  page) just far enough to show it, plus one row of look-ahead going
+  down. It leaves the list alone for 5 seconds after you scroll it
+  yourself (wheel, touch, scrollbar, keys).
+- **Retro cover art scales and stays square (C6).** v1.5 sized it by
+  the height above the deck alone, with a width cap, so it never
+  tracked the window's width and went out of square when narrowed —
+  406×423 at the default 800×800, slightly cropped. It's now the
+  smaller of the available height and 58% of the width (CSS container
+  query units), square at every size.
+- **The window fits the screen on launch (C7).** Chromium-based
+  browsers restore an app window's remembered size and position,
+  overriding the launchers' `--window-size=800,800`; on a 1080p laptop
+  that was measured as a 945×1008 window filling the whole usable
+  height and running under the panel. At startup, if the window
+  doesn't fit the usable screen area (with allowance for the window
+  manager's title bar), Spool resizes it to 800 high (less on a short
+  screen) and centres it vertically — once, so it never fights a
+  resize. Confirmed on the laptop that Brave allows this for app
+  windows; ignored by the browser in an ordinary tab.
+- **Tape counter: the tens-of-seconds drum rolls at the minute (C5).**
+  It shared the other drums' 0–9 strip, so its 5→0 wasn't a single
+  step and snapped (and 0→5 counting down). It now has its own 0–5
+  strip with a trailing 0, rolling the same way the others do 9→0.
+
+### Adjustments
+- **Classic colours no longer restyles the Retro deck (C1).** The
+  brushed-aluminium deck with black keys came across as tacky in
+  practice. Classic now changes only the meters in Retro (green LED
+  segments, cream VU faces), exactly as in Standard; the deck follows
+  the colour theme. (Also removes B7, a Firefox-only scrubber colour
+  quirk of that deck.)
+- **−6 dBFS 0 VU reference (C2)**, for very hot masters that still run
+  in the red at −8. Their loudest moments will still pin the needle —
+  a real VU meter does the same on a signal that hot.
+- **Retro keys press in while held (C3).** Only the latching PLAY and
+  PAUSE ever looked pressed; START, PREV and NEXT didn't move. Every
+  key now goes down while held and springs back on release (PLAY and
+  PAUSE then stay down if they latch), so even PLAY pressed while
+  already playing is felt (B9).
+- **Subtle press feedback in Standard (C4)**: transport buttons shrink
+  slightly and take the accent colour while clicked. The only visible
+  change to Standard, and only during a click.
+
+### Testing
+- `tools/run-checks.js` gained a check for each item above (C7 with
+  simulated screen/window sizes, recording the resize/move calls),
+  plus a 70s fixture for the counter's minute change. Standard below
+  the header pixel-identical to v1.5 when idle; all checks pass.
+- Frame timing unchanged from v1.5 (one occasional long frame in the
+  headless run, present before these changes too — environment noise).
+- Still to confirm on real hardware: C7 on the laptop at launch (the
+  resize was confirmed by hand from the console, not yet via startup).
+
+### Documentation
+- Help, `User Guide.txt` (sections 2, 4, 14, 17, 18),
+  `FEATURE_SUMMARY.md`, `HANDOFF_BRIEF.md`; `BUGS_AND_ADJUSTMENTS.md`
+  entries marked fixed.
+
 ## v1.5 — The Retro Look
 An optional second look, styled after a cassette deck, switched from a
 new cassette icon in the header. **Standard stays the default and is

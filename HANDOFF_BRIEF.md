@@ -1,5 +1,5 @@
 # Spool — Handoff Brief
-Timster's Audio Works · v1.5 · prepared for project handoff
+Timster's Audio Works · v1.5.3 · prepared for project handoff
 
 This document is for whoever picks this project up next — including a
 future Claude Code session with none of this project's conversation
@@ -20,7 +20,7 @@ purpose.
 
 ## Where this project actually stands
 
-**v1.5, feature-complete for its current scope.** Not "done
+**v1.5.3, feature-complete for its current scope.** Not "done
 forever" — there's a real, deliberately deferred list below — but
 everything currently in the app has been through multiple rounds of
 real tester feedback since the v0.95 Release Candidate, with reported
@@ -70,9 +70,16 @@ standing decision from the project owner, not an accident: Standard
 is where Spool started and should stay consistent; Retro is opt-in.
 The VU window stays available in both looks.
 
+v1.5.1 is the first pass driven by `BUGS_AND_ADJUSTMENTS.md`: after
+real-world testing of v1.5 on Linux Mint + Brave (all 21 checks in its
+section A run), it fixes everything found — see the CHANGELOG. Working
+pattern from here: testers report into that file, fixes go out in
+batches, each verified with `tools/run-checks.js` (which now has a
+check for every fix).
+
 ## Architecture
 
-One file: `spool.html`. ~4,900 lines — no separate CSS or JS files, no
+One file: `spool.html`. ~5,200 lines — no separate CSS or JS files, no
 bundler, no `node_modules`, no package.json. Open it in a browser and
 it runs. That's a deliberate constraint, not a limitation to fix —
 see `WHAT_SPOOL_IS.md` for why "no build step" is load-bearing to what
@@ -197,7 +204,7 @@ audio files and cover art the user's own folder provides.
 - `FEATURE_SUMMARY.md` — complete current feature list, organized by
   area, plus what's explicitly not included and why. The fastest
   document to scan for "does Spool already do X."
-- `CHANGELOG.md` — full version history from v0.1 to v1.5. Large, and
+- `CHANGELOG.md` — full version history from v0.1 to v1.5.3. Large, and
   worth searching rather than reading linearly — most design decisions
   in the codebase are explained in more depth in their original
   changelog entry than anywhere else, including features that were
@@ -206,6 +213,15 @@ audio files and cover art the user's own folder provides.
   building folder-persistence again, since the reasoning for pulling
   it back out is specific and still applies).
 - `HANDOFF_BRIEF.md` — this file.
+- `BUGS_AND_ADJUSTMENTS.md` — the working bug list: real-world checks
+  still to do, known/suspected issues and possible adjustments from the
+  builds, and findings from actual use. Check it before starting work,
+  and keep it current (mark entries fixed rather than deleting them).
+- `tools/` — development-only test tools (not needed to run Spool):
+  a test-audio generator, `run-checks.js` (tags, the Standard
+  regression check, Retro behaviour, VU calibration, screenshots, all
+  in headless Chromium) and `frame-timing.js`. See `tools/README.md`.
+  Run them before committing any change to `spool.html`.
 
 ## Testing status — read this before trusting anything blindly
 
@@ -326,7 +342,10 @@ project has ever been built from. Use it.
 ## The deferred list
 
 Discussed directly and deliberately not built. In roughly the order
-they were raised:
+they were raised. (Newer agreed-but-parked features — starting with a
+**parametric EQ**, D1 — live in section D of
+`BUGS_AND_ADJUSTMENTS.md` instead, with what's decided and what's
+still open.)
 
 - **FLAC/CUE support** (a single audio file split into multiple
   logical tracks via an index file). The largest deferred item.
@@ -421,8 +440,9 @@ they were raised:
    under the last) is the clearest case for why that matters: a clean
    `git diff` between attempts, and `git bisect` if a regression ever
    shows up in that territory again, would have made it far easier to
-   follow. Worth tagging each release (`v1.4`, …) so versions in these
-   documents map to commits.
+   follow. Releases are tagged from v1.5 on (`v1.5`, `v1.5.3`, …), so
+   versions in these documents map to commits on `main` — keep tagging
+   each release as it merges.
 2. **Consider Claude Code (or equivalent) for continued development**,
    working directly against that repo. This project outgrew a chat
    interface's natural shape a while before this handoff — a single

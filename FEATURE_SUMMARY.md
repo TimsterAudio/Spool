@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.5
+Timster's Audio Works · v1.5.3
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -125,8 +125,11 @@ run may show a one-time OS security prompt — see `README.txt`.
   cassette icon in the header and remembered between sessions. Cover
   art top-left (sized to the space, always square), playlist top-right
   scrolling on its own, and a full-width deck below: a display window
-  with a **tape counter** (mm:ss on rolling number drums, with an
-  **ELAPSED / REMAIN** switch) and the artist/title/album, the meters
+  with a **tape counter** (mm:ss, with an **ELAPSED / REMAIN**
+  switch — rolling number drums alongside the VU dials, a segmented
+  LED/VFD display alongside the LED meters, v1.5.2, in a choice of LED
+  in the meter colour, blue-green VFD or red LED) and the
+  artist/title/album, the meters
   either side of it, the position bar, and **piano-key transport** —
   START, PREV, PLAY, PAUSE, NEXT, each with a lamp. PLAY latches down
   while playing (pressing it again does nothing, as on a deck); PAUSE
@@ -135,9 +138,12 @@ run may show a one-time OS security prompt — see `README.txt`.
   **inline VU dials** (a flatter face than the VU window's) and back,
   remembered too. Fits the window exactly at 760px and wider (page
   never scrolls — at the launchers' 800×800 included); stacks and
-  scrolls narrower. Follows colour theme and Dark/Light (light mode
-  uses a dark smoked display window); Classic colours makes it brushed
-  aluminium with black keys and amber lamps. Same elements as
+  scrolls narrower. Follows colour theme and Dark/Light throughout —
+  display window and tape counter included (light drums with dark
+  digits, segments on a light panel, since v1.5.3); Classic colours changes only the
+  meters, as in Standard (a brushed-aluminium Classic deck was tried in
+  v1.5 and dropped in v1.5.1). Every key presses in while held (v1.5.1).
+  Same elements as
   Standard, rearranged and restyled — playback, tags, Media Session
   and shortcuts are untouched.
 
@@ -154,9 +160,18 @@ run may show a one-time OS security prompt — see `README.txt`.
   moved into Options rather than staying as separate always-visible
   icons — see below).
 - Transport row: back-to-start-of-list, previous, play/pause, next —
-  plain icon buttons, no background circle behind play/pause. Clear
-  playlist empties the loaded folder and stops playback without
-  touching any file on disk.
+  plain icon buttons, no background circle behind play/pause. Each one
+  shrinks slightly and takes the accent colour while it's being
+  clicked (v1.5.1). Clear playlist empties the loaded folder and stops
+  playback without touching any file on disk.
+- **The playlist follows the playing track** (v1.5.1), in both looks:
+  it scrolls just enough to keep the playing track in view, but leaves
+  the list alone for a few seconds after you've scrolled it yourself.
+- **The window fits the screen on launch** (v1.5.1): the browser may
+  restore a remembered window size instead of the launchers' 800×800;
+  if that's taller than the screen's usable area (or hangs under a
+  taskbar/panel), Spool shrinks it back to 800 high and centres it,
+  once, at startup.
 
 ## The Options panel
 
@@ -186,9 +201,9 @@ grouped in one place instead:
   **Peak indicator hold** (0.5s, 1s, 2s default, 3s, 5s, 10s, or
   Until cleared). v1.4 added the VU window's two settings: **Hide LED
   meters while the VU window is open** (on by default) and **0 VU
-  reference** (−20, −18 default, −14, −12, −10, −8 dBFS — older,
+  reference** (−20, −18 default, −14, −12, −10, −8, −6 dBFS — older,
   dynamic recordings read well at −18; loud modern masters need −10
-  or −8). v1.5 added **Retro look: open VU meters in a separate
+  or −8; −6, added in v1.5.1, for the very hottest). v1.5 added **Retro look: open VU meters in a separate
   window** (off by default — in the Retro look the gauge icon normally
   shows the VU dials in the deck). All remembered between sessions.
 - **Include sub-folders** — on by default; same instant-re-filter
@@ -274,6 +289,12 @@ Nothing here is a known bug — these are just the places where Spool's
 behaviour depends on something outside its own control, worth
 understanding rather than being surprised by:
 
+- **The VU window's title bar is the browser's, not Spool's.** In
+  Chrome/Edge/Brave the always-on-top VU window shows the page's file
+  address in its frame instead of a name, and its frame may not match
+  the main window's (one drawn by the browser, the other by the
+  desktop). Browsers require that for always-on-top windows, so no page
+  can change it.
 - **The activity log and its Options panel reconnect prompt are
   Chrome/Edge only**, permanently — not "not yet" for Firefox/Safari.
   Brave needs one flag flipped (`brave://flags/#file-system-access-api`)

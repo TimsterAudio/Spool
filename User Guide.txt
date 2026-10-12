@@ -55,6 +55,12 @@ get past it, once:
 
 You only need to do this once per computer.
 
+WINDOW SIZE: the launcher asks for an 800×800 window, but your browser
+may remember the size and position from last time instead. If Spool
+ever opens taller than your screen, or partly under a taskbar or panel,
+it notices and shrinks itself back to fit, once, as it starts. After
+that, resize it however you like.
+
 If nothing happens when you double-click the launcher, it's most likely
 because you don't have Chrome, Edge, or Brave installed (see section 8,
 "Which browser do I need?").
@@ -125,7 +131,12 @@ spin — this is normal, see section 9 for why.
                        order)
 
 You can also click any track directly in the playlist to jump straight
-to it.
+to it. As playback moves on, the playlist scrolls by itself to keep the
+playing track in view — unless you've just scrolled it yourself, in
+which case it leaves you to it for a few seconds.
+
+The transport icons shrink slightly while you're clicking them, so you
+can see the click landed.
 
 (This describes the Standard look. The Retro look — section 18 — has
 the same controls as tape-deck keys, with separate PLAY and PAUSE.)
@@ -477,8 +488,13 @@ themselves, section 17 the VU meters):
   if you'd rather it opened the separate VU window instead, the way it
   always does in the Standard look.
 
+  Retro look: tape counter with the LED meters — the colour of the
+  segmented counter the Retro deck shows alongside its LED meters:
+  LED (meter colour, the default — your colour theme, or green with
+  Classic colours on), VFD (blue-green), or LED (red). See section 18.
+
   0 VU reference — which digital level reads 0 on the VU needles:
-  -20, -18 (the default), -14, -12, -10 or -8 dBFS. See section 17
+  -20, -18 (the default), -14, -12, -10, -8 or -6 dBFS. See section 17
   for which to pick.
 
 All of these are remembered between sessions.
@@ -710,6 +726,11 @@ which level counts as 0, in the Options panel (section 14):
   red; these settings bring them back onto a readable part of the
   dial.
 
+  -6 — for the very hottest masters, where even -8 runs in the red.
+  The loudest moments will still push the needle hard against the
+  right-hand stop; that's what a real VU meter does with a signal
+  that loud.
+
 If the needles live in the red, that's the meter telling the truth
 about how the music was mastered, not a fault — try a higher setting.
 Switching between settings on the same track is an interesting way to
@@ -780,12 +801,21 @@ THE KEYS
            (or press PLAY) to carry on from the same spot.
   NEXT   — next track
 
+Every key presses in while you hold it down and springs back when you
+let go — START, PREV and NEXT always come back up; PLAY and PAUSE then
+stay down if they latch.
+
 The Space bar and your keyboard's media keys still work as play/pause
 toggles in the Retro look, just as in Standard.
 
 THE TAPE COUNTER
-The counter in the display shows minutes and seconds on number drums
-that roll over as the time ticks along. The small ELAPSED / REMAIN
+The counter in the display shows minutes and seconds. Its style
+follows the meters: with the VU meters showing, it's a row of number
+drums that roll over as the time ticks along; with the LED meters,
+it's a glowing segmented display to match them. Pick the segmented
+display's colour in Options (section 14): LED in the same colour as
+the LED meters, a blue-green VFD (the vacuum fluorescent displays on
+many 80s decks), or classic red LED. The small ELAPSED / REMAIN
 switch beside it changes between time played so far and time left in
 the track; whichever is lit is what the counter is showing. Spool
 remembers your choice.
@@ -800,10 +830,11 @@ in Options (section 14).
 
 COLOURS
 The deck follows your colour theme and Dark/Light mode, like the rest
-of Spool. Turn on Classic colours in Options and it becomes a brushed
-aluminium deck with black keys and amber lamps, whatever theme you've
-picked — to go with the green LED meters and cream VU faces Classic
-colours already gives you.
+of Spool — display window and tape counter included: in Light mode the
+counter's drums are light with dark digits, and the segmented display
+sits on a light panel in deeper colours. Classic colours (section 14) changes only the meters — green
+LED segments and cream VU faces — exactly as it does in the Standard
+look; the deck itself keeps your colour theme.
 
 
 ====================================
