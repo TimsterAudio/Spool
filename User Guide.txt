@@ -3,6 +3,10 @@ Timster's Audio Works
 (A friendly, no-assumptions walkthrough. If you already know your way
 around a browser, skip to whichever section you need.)
 
+There's also an illustrated version of this guide, with pictures of
+every part of Spool: open "Spool User Manual.html" in this folder (or
+"Spool User Manual.pdf" to print it).
+
 
 ====================================
 1. WHAT IS THIS?

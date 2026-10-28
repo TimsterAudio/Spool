@@ -67,7 +67,9 @@ manifest.json, icon-*.png  Metadata the browser reads for the tab/window
 Launch on Mac.command       macOS launcher (chrome-less window)
 Launch on Windows.bat       Windows launcher (chrome-less window)
 Launch on Linux.sh          Linux launcher (chrome-less window)
-User Guide.txt              The full, friendly manual — start here
+Spool User Manual.html      The illustrated user manual — start here
+Spool User Manual.pdf       The same manual, for printing
+User Guide.txt              The manual as plain text, without pictures
 FEATURE_SUMMARY.md          Everything Spool does, at a glance
 WHAT_SPOOL_IS.md            What Spool is, what it deliberately isn't, and why
 CHANGELOG.md                Version history
