@@ -1,6 +1,47 @@
 # Spool — Changelog
 Timster's Audio Works
 
+## v1.6 — The User Manual (wrap-up release)
+After v1.5.3 was tested in everyday use on Linux Mint + Brave and
+Windows with no major concerns left, Spool was wrapped up at v1.6. The
+player itself is unchanged from v1.5.3; this release adds the manual
+and closes out the documentation.
+
+### Spool User Manual
+- **`Spool User Manual.html`** — a complete, illustrated manual in one
+  self-contained file, in keeping with Spool itself: Spool's own fonts
+  and every screenshot are embedded, nothing is fetched, it works
+  offline. Contents rail on wide screens, readable on a phone, follows
+  the system's dark/light setting.
+- **`Spool User Manual.pdf`** — the same manual laid out for print
+  (A4, 33 pages, page numbers, a chapter per page break).
+- **16 chapters:** welcome; getting started (browsers, launchers and
+  first-run prompts, window size); loading music (the "upload"
+  question, sub-folders, formats); a numbered tour of the player and
+  its toolbar; playing (transport, shortcuts, media keys, gapless,
+  random play); track info and cover-art lookup; sound quality
+  (bit-perfect playback, the format badges); the LED meters; the VU
+  meters (including choosing a 0 VU reference); the Retro look (keys,
+  tape counter styles, meters in the deck); colours and themes; an
+  Options reference table; the activity log; troubleshooting; privacy
+  and what's remembered; a quick-reference card.
+- **Real screenshots, numbered callouts** — 24 images taken from
+  Spool v1.6 itself in headless Chromium, playing a generated demo
+  album, with numbered markers drawn onto the tour images.
+- **Rebuildable:** `tools/build-manual.js` takes the screenshots and
+  assembles both files from `tools/manual/manual.src.html`, so the
+  manual can be kept true to the app if it changes again.
+
+### Also
+- In-app Help gains a first line pointing to the manual; `User
+  Guide.txt` points to it too and stays as the plain-text version.
+- `README.txt`, `FEATURE_SUMMARY.md`, `WHAT_SPOOL_IS.md`,
+  `HANDOFF_BRIEF.md` and `tools/README.md` updated for v1.6.
+- `BUGS_AND_ADJUSTMENTS.md` marked current as of v1.6; the parametric
+  EQ (D1) is parked as the first item if development resumes.
+- Tests: `tools/run-checks.js` all pass, Standard pixel-identical to
+  v1.5.3.
+
 ## v1.5.3 — Retro Display Follows Light Mode
 Spotted straight away in v1.5.2: in Light mode the Retro deck's
 display window and tape counter stayed dark while everything else was

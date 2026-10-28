@@ -1,5 +1,5 @@
 # Spool — Handoff Brief
-Timster's Audio Works · v1.5.3 · prepared for project handoff
+Timster's Audio Works · v1.6 · prepared for project handoff
 
 This document is for whoever picks this project up next — including a
 future Claude Code session with none of this project's conversation
@@ -20,7 +20,7 @@ purpose.
 
 ## Where this project actually stands
 
-**v1.5.3, feature-complete for its current scope.** Not "done
+**v1.6, feature-complete for its current scope — and a deliberate resting point.** Not "done
 forever" — there's a real, deliberately deferred list below — but
 everything currently in the app has been through multiple rounds of
 real tester feedback since the v0.95 Release Candidate, with reported
@@ -76,6 +76,15 @@ section A run), it fixes everything found — see the CHANGELOG. Working
 pattern from here: testers report into that file, fixes go out in
 batches, each verified with `tools/run-checks.js` (which now has a
 check for every fix).
+
+**v1.6 is the wrap-up release** (2026-10-28): further real-world use
+turned up no major concerns, so the project was closed out with an
+illustrated **user manual** (`Spool User Manual.html` and `.pdf`,
+built by `tools/build-manual.js` from real screenshots) and no code
+changes to the player. Like the v1.2 pause, it's a resting point, not
+an ending: the parametric EQ (D1 in `BUGS_AND_ADJUSTMENTS.md`) is the
+natural first item if development resumes. If the player changes,
+rebuild the manual so its screenshots stay true.
 
 ## Architecture
 
@@ -204,7 +213,7 @@ audio files and cover art the user's own folder provides.
 - `FEATURE_SUMMARY.md` — complete current feature list, organized by
   area, plus what's explicitly not included and why. The fastest
   document to scan for "does Spool already do X."
-- `CHANGELOG.md` — full version history from v0.1 to v1.5.3. Large, and
+- `CHANGELOG.md` — full version history from v0.1 to v1.6. Large, and
   worth searching rather than reading linearly — most design decisions
   in the codebase are explained in more depth in their original
   changelog entry than anywhere else, including features that were
@@ -212,6 +221,12 @@ audio files and cover art the user's own folder provides.
   clearest example — read that entry before ever reconsidering
   building folder-persistence again, since the reasoning for pulling
   it back out is specific and still applies).
+- `Spool User Manual.html` / `Spool User Manual.pdf` — the illustrated
+  user manual (v1.6): every feature, with annotated screenshots of the
+  real app, reference tables and troubleshooting. The HTML is one
+  self-contained file (fonts and images embedded, works offline). Built
+  by `tools/build-manual.js` from `tools/manual/manual.src.html` —
+  edit the source and rebuild; don't hand-edit the output.
 - `HANDOFF_BRIEF.md` — this file.
 - `BUGS_AND_ADJUSTMENTS.md` — the working bug list: real-world checks
   still to do, known/suspected issues and possible adjustments from the
@@ -220,7 +235,8 @@ audio files and cover art the user's own folder provides.
 - `tools/` — development-only test tools (not needed to run Spool):
   a test-audio generator, `run-checks.js` (tags, the Standard
   regression check, Retro behaviour, VU calibration, screenshots, all
-  in headless Chromium) and `frame-timing.js`. See `tools/README.md`.
+  in headless Chromium), `frame-timing.js`, and `build-manual.js`
+  (the user manual). See `tools/README.md`.
   Run them before committing any change to `spool.html`.
 
 ## Testing status — read this before trusting anything blindly

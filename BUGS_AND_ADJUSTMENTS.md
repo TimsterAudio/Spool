@@ -1,5 +1,10 @@
 # Spool — Bugs & Adjustments
-Timster's Audio Works · started at v1.5
+Timster's Audio Works · started at v1.5 · current as of v1.6
+
+**Status at v1.6 (2026-10-28):** wrap-up release. All section A checks
+run; every item found in practice is fixed or accepted as a platform
+limitation; no major concerns outstanding after further testing on
+Linux Mint + Brave and Windows. Parked for the future: section D.
 
 A working list of what needs checking in practice, what's suspected,
 and what's been found. Much of v1.4 and v1.5 has only been verified in
@@ -132,10 +137,11 @@ is hard to act on; "the PAUSE key lamp stays lit after NEXT" isn't.)
 
 ## D. Planned features (to do)
 
-New features agreed in principle, parked until the bug-list pass is
-done. Each entry records what was decided, plus what's still open.
+New features agreed in principle but not built. Each entry records
+what was decided, plus what's still open. Spool was wrapped up at
+v1.6 with these parked — they're the starting point if work resumes.
 
-### D1. Parametric EQ — `To do` (raised 2026-10-06)
+### D1. Parametric EQ — `Parked` (raised 2026-10-06)
 
 **Decided so far:**
 - **3–5 bands**: low shelf, peaking band(s), high shelf.
@@ -184,6 +190,8 @@ Edge, Brave and Firefox. If one of them refuses, fall back to
 - Ranges: gain ±12 dB? Q range? Frequency 20 Hz–20 kHz on every band,
   or limited per band?
 
-**Rough size:** v1.6-sized — the audio side is small; the controls,
-response curve, presets UI and docs are most of the work. Scheduled
-**after** the current bug-list items (B1, C1–C6).
+**Rough size:** a release of its own — the audio side is small; the
+controls, response curve, presets UI and docs are most of the work.
+**Status (v1.6):** parked. Spool was wrapped up at v1.6 with no major
+concerns outstanding; D1 is the natural first item if development
+resumes.

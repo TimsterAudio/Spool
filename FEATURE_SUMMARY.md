@@ -1,5 +1,5 @@
 # Spool — Feature Summary
-Timster's Audio Works · v1.5.3
+Timster's Audio Works · v1.6
 
 Spool is a local, browser-based audio player. Point it at a folder, it
 plays the files — gapless where it can manage it, bit-perfect where
@@ -241,6 +241,12 @@ grouped in one place instead:
 - Runs as an installable-feeling "app window" via the launcher scripts
   (no real install, no code signing — see `README.txt` for exactly
   what that does and doesn't mean).
+- **Illustrated user manual** (new in v1.6) — `Spool User Manual.html`
+  (one self-contained file, works offline) and a printable
+  `Spool User Manual.pdf`: every feature, with annotated screenshots of
+  the real app, reference tables and troubleshooting. The in-app Help
+  panel points to it. `User Guide.txt` remains as the plain-text
+  version.
 
 ---
 
