@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spool User Manual</title>
+<meta name="description" content="The illustrated user manual for Spool {{VERSION}}, the local audio player that runs in one browser tab. Timster's Audio Works.">
+<!--
+  Built by tools/build-manual.js from tools/manual/manual.src.html —
+  edit the source and rebuild rather than editing this file directly.
+  Self-contained: fonts and screenshots are embedded, nothing is
+  fetched, so it works offline like Spool itself.
+-->
+<style>
+{{FONTS}}
+
+:root {
+  --bg: #f6efe2;
+  --paper: #fffaf1;
+  --ink: #27281f;
+  --ink-dim: #6f6852;
+  --line: #e2d3b4;
+  --accent: #b8791f;
+  --accent-soft: #f3e3c2;
+  --callout: #e8513a;
+  --code-bg: #efe4cd;
+  --note-bg: #eef3e6;
+  --note-line: #9db07c;
+  --warn-bg: #fbe9df;
+  --warn-line: #d98a62;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(60,40,10,.08);
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1c18;
+    --paper: #2a2622;
+    --ink: #ece6db;
+    --ink-dim: #a8a091;
+    --line: #4a4135;
+    --accent: #e8a33d;
+    --accent-soft: #3d3222;
+    --code-bg: #352f28;
+    --note-bg: #26302a;
+    --note-line: #6f8a64;
+    --warn-bg: #3a2a22;
+    --warn-line: #b5714f;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1c18; --paper: #2a2622; --ink: #ece6db; --ink-dim: #a8a091; --line: #4a4135;
+  --accent: #e8a33d; --accent-soft: #3d3222; --code-bg: #352f28; --note-bg: #26302a; --note-line: #6f8a64;
+  --warn-bg: #3a2a22; --warn-line: #b5714f; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.62 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.mono, code, kbd, .tag { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+/* layout: contents rail + reading column */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 1fr; gap: 32px; }
+@media (min-width: 1000px) { .wrap { grid-template-columns: 240px minmax(0, 1fr); } }
+nav.toc { display: none; }
+@media (min-width: 1000px) {
+  nav.toc { display: block; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; padding: 28px 0 40px; font-size: 13.5px; }
+}
+nav.toc .toc-title { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 10px; }
+nav.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+nav.toc li { margin: 0; }
+nav.toc a { display: block; padding: 4px 10px; border-left: 2px solid transparent; color: var(--ink-dim); text-decoration: none; }
+nav.toc a:hover { color: var(--ink); border-left-color: var(--line); }
+nav.toc a .n { font: 500 11px 'IBM Plex Mono', monospace; color: var(--accent); margin-right: 6px; }
+main { min-width: 0; padding-bottom: 80px; }
+
+/* cover */
+.cover { padding: 56px 0 32px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+.cover .maker { font: 500 12px 'IBM Plex Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); }
+.cover h1 { font-size: clamp(44px, 9vw, 76px); line-height: 1; margin: 10px 0 6px; letter-spacing: -.02em; }
+.cover h1 span { color: var(--accent); }
+.cover .sub { font-size: 20px; color: var(--ink-dim); margin: 0 0 22px; }
+.cover .meta { font: 400 13px 'IBM Plex Mono', monospace; color: var(--ink-dim); }
+.cover figure { margin-top: 28px; }
+
+/* contents block (shown everywhere; the rail is extra on wide screens) */
+.contents { margin: 28px 0 8px; padding: 18px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.contents h2 { font-size: 15px; margin: 0 0 10px; border: 0; padding: 0; }
+.contents ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 28px; }
+.contents li { margin: 2px 0; break-inside: avoid; }
+.contents a { color: var(--ink); text-decoration: none; }
+.contents a:hover { color: var(--accent); }
+
+/* chapters */
+section.chapter { padding-top: 34px; }
+h2 { font-size: 30px; line-height: 1.15; margin: 0 0 14px; padding-top: 14px; border-top: 3px solid var(--accent); letter-spacing: -.01em; }
+h2 .num { font: 500 14px 'IBM Plex Mono', monospace; color: var(--accent); display: block; letter-spacing: .1em; margin-bottom: 4px; }
+h3 { font-size: 19px; margin: 30px 0 8px; }
+h4 { font-size: 15px; margin: 20px 0 4px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); }
+p { margin: 0 0 14px; max-width: 72ch; }
+ul, ol { max-width: 72ch; padding-left: 24px; margin: 0 0 14px; }
+li { margin: 4px 0; }
+a { color: var(--accent); }
+strong { font-weight: 700; }
+.lead { font-size: 18px; color: var(--ink); max-width: 66ch; }
+
+kbd {
+  font-size: 12.5px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line);
+  border-bottom-width: 2px; background: var(--paper); white-space: nowrap;
+}
+code { font-size: 13px; background: var(--code-bg); padding: 1px 5px; border-radius: 3px; }
+.tag { font-size: 11px; letter-spacing: .08em; padding: 1px 6px; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; }
+
+/* figures */
+figure { margin: 18px 0 24px; }
+figure img { display: block; max-width: 100%; height: auto; border-radius: 8px; box-shadow: var(--shadow); border: 1px solid var(--line); background: #1b1916; }
+figure.small img { max-width: 560px; width: 100%; }
+figure.tiny img { max-width: 300px; }
+figcaption { font-size: 13.5px; color: var(--ink-dim); margin-top: 8px; max-width: 72ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.grid2 figure { margin: 0; }
+.grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; align-items: start; }
+.grid4 figure { margin: 0; }
+.grid4 img { margin: 0 auto; }
+
+/* numbered legends that go with the callouts */
+ol.legend { list-style: none; padding: 0; counter-reset: none; max-width: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 22px; }
+ol.legend li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; margin: 0; }
+ol.legend .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--callout); color: #fff; font: 700 13px/24px 'Space Grotesk', sans-serif; text-align: center; margin-top: 1px; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 10px 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 11.5px 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-dim); background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { white-space: nowrap; }
+@media (max-width: 600px) { td:first-child { white-space: normal; } th, td { padding: 7px 9px; } }
+
+/* asides */
+.note, .warn, .tip { padding: 12px 16px; border-left: 4px solid var(--note-line); background: var(--note-bg); border-radius: 0 8px 8px 0; margin: 14px 0 18px; max-width: 76ch; }
+.warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
+.tip { border-left-color: var(--accent); background: var(--accent-soft); }
+.note p:last-child, .warn p:last-child, .tip p:last-child { margin-bottom: 0; }
+.label { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing: .12em; text-transform: uppercase; display: block; margin-bottom: 2px; color: var(--ink-dim); }
+
+/* FAQ */
+details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 8px 0; max-width: 80ch; }
+details summary { cursor: pointer; font-weight: 700; }
+details[open] summary { margin-bottom: 8px; }
+details p:last-child { margin-bottom: 0; }
+
+footer.end { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-dim); font-size: 13.5px; }
+
+/* print / PDF */
+@media print {
+  :root { --bg: #fff; --paper: #fff; }
+  body { font-size: 11pt; background: #fff; }
+  .wrap { display: block; max-width: none; padding: 0; }
+  nav.toc { display: none !important; }
+  .cover { padding-top: 40mm; border: 0; page-break-after: always; }
+  .contents { page-break-after: always; border: 0; padding: 0; }
+  .contents ol { columns: 1; }
+  section.chapter { page-break-before: always; padding-top: 0; }
+  figure, table, .note, .warn, .tip, details, ol.legend li { page-break-inside: avoid; break-inside: avoid; }
+  h2, h3, h4 { page-break-after: avoid; break-after: avoid; }
+  details { border: 0; padding: 0; }
+  details summary { list-style: none; }
+  details summary::-webkit-details-marker { display: none; }
+  a { color: inherit; text-decoration: none; }
+  figure img { box-shadow: none; max-height: 118mm; width: auto !important; margin: 0 auto; }
+  .cover figure img { max-height: 150mm; }
+  .grid2 figure img { max-height: 80mm; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="toc" aria-label="Contents">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#welcome"><span class="n">01</span>Welcome</a></li>
+    <li><a href="#start"><span class="n">02</span>Getting started</a></li>
+    <li><a href="#loading"><span class="n">03</span>Loading your music</a></li>
+    <li><a href="#tour"><span class="n">04</span>A tour of the player</a></li>
+    <li><a href="#playing"><span class="n">05</span>Playing music</a></li>
+    <li><a href="#info"><span class="n">06</span>Track info and cover art</a></li>
+    <li><a href="#quality"><span class="n">07</span>Sound quality</a></li>
+    <li><a href="#led"><span class="n">08</span>The LED level meters</a></li>
+    <li><a href="#vu"><span class="n">09</span>The VU meters</a></li>
+    <li><a href="#retro"><span class="n">10</span>The Retro look</a></li>
+    <li><a href="#colours"><span class="n">11</span>Colours and appearance</a></li>
+    <li><a href="#options"><span class="n">12</span>The Options panel</a></li>
+    <li><a href="#log"><span class="n">13</span>The activity log</a></li>
+    <li><a href="#trouble"><span class="n">14</span>Troubleshooting</a></li>
+    <li><a href="#privacy"><span class="n">15</span>Privacy and what's remembered</a></li>
+    <li><a href="#reference"><span class="n">16</span>Quick reference</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<header class="cover">
+  <div class="maker">Timster's Audio Works</div>
+  <h1>Spool<span>.</span></h1>
+  <p class="sub">User Manual · version {{VERSION}}</p>
+  <p class="meta">A local audio player that runs entirely inside one browser tab.</p>
+  <figure>
+    <img src="{{IMG:standard-plain}}" alt="Spool playing an album, in the Standard look with the dark amber theme: cover art on the left, track list on the right." width="1200" height="1155">
+  </figure>
+</header>
+
+<div class="contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#welcome">Welcome</a></li>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#loading">Loading your music</a></li>
+    <li><a href="#tour">A tour of the player</a></li>
+    <li><a href="#playing">Playing music</a></li>
+    <li><a href="#info">Track info and cover art</a></li>
+    <li><a href="#quality">Sound quality</a></li>
+    <li><a href="#led">The LED level meters</a></li>
+    <li><a href="#vu">The VU meters</a></li>
+    <li><a href="#retro">The Retro look</a></li>
+    <li><a href="#colours">Colours and appearance</a></li>
+    <li><a href="#options">The Options panel</a></li>
+    <li><a href="#log">The activity log</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#privacy">Privacy and what's remembered</a></li>
+    <li><a href="#reference">Quick reference</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ 1 -->
+<section class="chapter" id="welcome">
+<h2><span class="num">01</span>Welcome</h2>
+<p class="lead">Spool is a music player for the music already on your computer. Point it at a folder, and it plays what's inside: in order, without gaps between tracks that belong together, and without changing a single bit of the sound when your files allow it.</p>
+<p>There's nothing to install and no account to make. Spool is one web page, <code>spool.html</code>, that runs in your own browser. Your music is never uploaded, copied or sent anywhere; Spool reads the files where they sit, plays them, and that's all.</p>
+
+<h3>What you get</h3>
+<ul>
+  <li><strong>Folder in, playlist out.</strong> Choose a folder (an album, or your whole library) and Spool builds the track list for you, including sub-folders.</li>
+  <li><strong>Gapless playback</strong> for live albums, DJ mixes and concept albums that run from one track to the next.</li>
+  <li><strong>Bit-perfect playback</strong> when your files allow it: no resampling, no processing.</li>
+  <li><strong>Proper track names and cover art</strong>, read from your files' own tags and the cover images in your folders.</li>
+  <li><strong>LED level meters</strong> in the window, and optional <strong>needle VU meters</strong>.</li>
+  <li><strong>Two looks</strong>: the clean Standard look, and an optional Retro look styled after a cassette deck.</li>
+  <li><strong>Seven colour themes</strong>, each in Dark and Light.</li>
+  <li><strong>Keyboard shortcuts and media keys</strong>, including your keyboard's play/pause keys and your system's media controls.</li>
+</ul>
+
+<h3>What Spool deliberately doesn't do</h3>
+<p>Spool has a narrow job, and some things are left out on purpose: it doesn't keep a library database, doesn't remember your folders between sessions, doesn't edit or move your files, and never connects to the internet. The file <code>WHAT_SPOOL_IS.md</code>, in the same folder as Spool, explains each of those choices and why.</p>
+
+<div class="note"><span class="label">About this manual</span>
+<p>This manual covers Spool {{VERSION}} in full. The plain-text <code>User Guide.txt</code> covers the same ground without pictures, and the <strong>?</strong> button inside Spool opens a shorter built-in Help panel.</p></div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="chapter" id="start">
+<h2><span class="num">02</span>Getting started</h2>
+
+<h3>What you need</h3>
+<p>A computer with one of these browsers installed: <strong>Google Chrome</strong>, <strong>Microsoft Edge</strong> or <strong>Brave</strong>. All three are free. Spool also works in Firefox and Safari when you open <code>spool.html</code> directly, with a few limits explained in <a href="#reference">Quick reference</a>.</p>
+
+<h3>The Spool folder</h3>
+<p>Keep everything in Spool's folder together; don't move <code>spool.html</code> out on its own.</p>
+<div class="table-wrap"><table>
+  <tr><th>File</th><th>What it is</th></tr>
+  <tr><td><code>spool.html</code></td><td>The player itself.</td></tr>
+  <tr><td><code>Launch on Windows.bat</code><br><code>Launch on Mac.command</code><br><code>Launch on Linux.sh</code></td><td>Launchers that open Spool in its own clean window.</td></tr>
+  <tr><td><code>Spool User Manual.html</code> / <code>.pdf</code></td><td>This manual.</td></tr>
+  <tr><td><code>User Guide.txt</code></td><td>The same guide as plain text.</td></tr>
+  <tr><td><code>README.txt</code></td><td>The short version: how to launch.</td></tr>
+  <tr><td><code>FEATURE_SUMMARY.md</code>, <code>WHAT_SPOOL_IS.md</code>, <code>CHANGELOG.md</code></td><td>Everything Spool does, what it deliberately doesn't, and its history.</td></tr>
+  <tr><td>Everything else</td><td>Icons, development notes and test tools. Not needed to use Spool, but harmless to keep.</td></tr>
+</table></div>
+
+<h3>Opening Spool</h3>
+<p>Double-click the launcher for your system. It opens Spool in a window of its own, with no address bar, tabs or toolbar: just the player.</p>
+<p>The first time only, your computer may warn you, because the launchers aren't signed by a registered software publisher. That's normal for small independent tools:</p>
+<div class="table-wrap"><table>
+  <tr><th>System</th><th>First-time step</th></tr>
+  <tr><td>Windows</td><td>"Windows protected your PC" appears. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</td></tr>
+  <tr><td>macOS</td><td>Right-click (or Control-click) <code>Launch on Mac.command</code> and choose <strong>Open</strong>. A plain double-click is blocked the first time.</td></tr>
+  <tr><td>Linux</td><td>The launcher is already marked as a program. If double-clicking does nothing (some unzip tools drop that), right-click it → <strong>Properties</strong> → tick <strong>Allow executing file as program</strong>, or run <code>chmod +x "Launch on Linux.sh"</code> in a terminal.</td></tr>
+</table></div>
+<p>You can also just double-click <code>spool.html</code> itself. It opens as an ordinary browser tab and works the same way.</p>
+
+<div class="tip"><span class="label">Window size</span>
+<p>The launchers ask for an 800 × 800 window, but your browser may remember a different size from last time. If Spool ever opens taller than your screen, or partly under a taskbar or panel, it shrinks itself to fit, once, as it starts. After that, resize it however you like.</p></div>
+
+<h3>The first screen</h3>
+<figure class="small">
+  <img src="{{IMG:standard-empty}}" alt="Spool just opened, with an empty track list reading 'Choose a folder of audio files to build a playlist.'" width="1200" height="1155">
+  <figcaption>Spool with nothing loaded yet. Everything starts with the folder button, top right.</figcaption>
+</figure>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="chapter" id="loading">
+<h2><span class="num">03</span>Loading your music</h2>
+
+<h3>Choose a folder</h3>
+<ol>
+  <li>Click the <strong>folder</strong> button at the top right (the first icon; it says "Choose folder" when you hover over it).</li>
+  <li>Your system's folder picker opens. Pick the folder with your music in it: one album, or a whole library of artist and album folders.</li>
+  <li>Your browser asks you to confirm (see below). Confirm, and Spool builds the playlist and shows the first track, ready to play.</li>
+</ol>
+
+<h3>The "upload" question</h3>
+<p>Right after you pick a folder, your browser asks something like <em>"Upload 12 files to this site?"</em>. Click <strong>Upload</strong> (or whatever your browser calls it).</p>
+<div class="note"><span class="label">Nothing is uploaded</span>
+<p>That question comes from your browser, not from Spool, and Spool can't turn it off. Browsers ask it of any page that reads a whole folder, because reading a folder looks the same to them as collecting files to send somewhere. Spool only reads the files on your computer, to play them. You'll see the question once per folder you choose.</p></div>
+
+<h3>Why a folder, not individual files?</h3>
+<p>Browsers don't let a page look at files next to the one you picked; that's a privacy protection. Choosing the whole folder is what lets Spool find each album's cover image by itself.</p>
+
+<h3>Sub-folders</h3>
+<p>Spool includes music in sub-folders too, so you can choose a parent folder holding several albums. To load only the files sitting directly in the folder you chose, open <a href="#options">Options</a> and untick <strong>Include sub-folders</strong>; the playlist updates straight away. This setting resets to "on" each time Spool starts.</p>
+
+<h3>Clearing the playlist</h3>
+<p>The <strong>trash can</strong> button empties the playlist and stops playback. It doesn't touch any file on your computer; it only clears what Spool is showing.</p>
+
+<h3>Which files play</h3>
+<p>Spool plays whatever your browser can decode. Spool doesn't decode audio itself.</p>
+<div class="table-wrap"><table>
+  <tr><th>Format</th><th>Plays in</th><th>Gapless</th></tr>
+  <tr><td>MP3</td><td>All major browsers</td><td>Very close; uses the encoder's LAME tag when present</td></tr>
+  <tr><td>AAC (.m4a)</td><td>All major browsers</td><td>Yes, using the iTunSMPB tag when present</td></tr>
+  <tr><td>ALAC (.m4a)</td><td>Safari only</td><td>Yes, using the iTunSMPB tag when present</td></tr>
+  <tr><td>FLAC</td><td>Chrome, Edge, Brave, Firefox, Safari 11+</td><td>Sample-accurate</td></tr>
+  <tr><td>WAV</td><td>All major browsers</td><td>Sample-accurate</td></tr>
+  <tr><td>AIFF</td><td>Safari only</td><td>Sample-accurate</td></tr>
+  <tr><td>OGG (Vorbis/Opus)</td><td>Chrome, Edge, Brave, Firefox (not Safari)</td><td>Not trimmed</td></tr>
+</table></div>
+<p>There's no fixed limit on how many tracks you can load. Folders of a few hundred tracks are no problem; several thousand can make a slower computer sluggish, in which case choose a smaller folder.</p>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="chapter" id="tour">
+<h2><span class="num">04</span>A tour of the player</h2>
+<p>This is the <strong>Standard</strong> look, Spool's default. (There's also an optional cassette-deck look; see <a href="#retro">The Retro look</a>.)</p>
+<figure>
+  <img src="{{IMG:standard-tour}}" alt="The Standard look with numbered callouts on each part of the player." width="1200" height="1155">
+</figure>
+<ol class="legend">
+  <li><span class="dot">1</span><span><strong>Format badges.</strong> The playing file's format (FLAC, MP3 …) and its own bit depth and sample rate. See <a href="#quality">Sound quality</a>.</span></li>
+  <li><span class="dot">2</span><span><strong>Cover art</strong>, from the album's folder or the file itself. See <a href="#info">Track info and cover art</a>.</span></li>
+  <li><span class="dot">3</span><span><strong>Now playing</strong>: artist, title and album.</span></li>
+  <li><span class="dot">4</span><span><strong>LED level meters</strong>, left and right. See <a href="#led">The LED level meters</a>.</span></li>
+  <li><span class="dot">5</span><span><strong>Position bar</strong>, with time played and track length. Drag it to jump within the track.</span></li>
+  <li><span class="dot">6</span><span><strong>Transport</strong>: back to start, previous, play/pause, next.</span></li>
+  <li><span class="dot">7</span><span><strong>Counters</strong>: which track of how many, and how many you've played this session.</span></li>
+  <li><span class="dot">8</span><span><strong>Playlist.</strong> Click any track to play it.</span></li>
+  <li><span class="dot">9</span><span><strong>Toolbar</strong>, below.</span></li>
+</ol>
+
+<h3>The toolbar</h3>
+<figure class="small">
+  <img src="{{IMG:header-icons}}" alt="The eight toolbar buttons, numbered 1 to 8." width="426" height="114" style="width:426px;max-width:100%">
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>#</th><th>Button</th><th>What it does</th></tr>
+  <tr><td>1</td><td>Choose folder</td><td>Pick a folder of music to play.</td></tr>
+  <tr><td>2</td><td>Random play</td><td>Shuffle the playlist into a new order. Needs at least two tracks.</td></tr>
+  <tr><td>3</td><td>Clear playlist</td><td>Empty the playlist and stop.</td></tr>
+  <tr><td>4</td><td>VU meters</td><td>Show the needle VU meters (see <a href="#vu">The VU meters</a>).</td></tr>
+  <tr><td>5</td><td>Retro look</td><td>Switch between the Standard and Retro looks (see <a href="#retro">The Retro look</a>).</td></tr>
+  <tr><td>6</td><td>Dark / Light</td><td>Switch between dark and light appearance.</td></tr>
+  <tr><td>7</td><td>Options</td><td>Open the settings panel (see <a href="#options">The Options panel</a>).</td></tr>
+  <tr><td>8</td><td>Help</td><td>Open the built-in Help panel.</td></tr>
+</table></div>
+<p>A highlighted button means that feature is on, for example the VU meters showing or the Retro look active.</p>
+
+<h3>Wide and narrow windows</h3>
+<p>At 760 pixels wide and above, the cover and controls sit on the left with the playlist alongside, as above. Narrower, everything stacks in one column and the page scrolls. Spool switches between the two by itself as you resize the window.</p>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="chapter" id="playing">
+<h2><span class="num">05</span>Playing music</h2>
+
+<h3>The transport buttons</h3>
+<div class="table-wrap"><table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td>⏮ Back to start</td><td>Jump to the first track of the playlist.</td></tr>
+  <tr><td>◀ Previous</td><td>The previous track.</td></tr>
+  <tr><td>▶ / ❚❚ Play / Pause</td><td>Start, pause, or carry on from where you paused.</td></tr>
+  <tr><td>▶ Next</td><td>The next track.</td></tr>
+</table></div>
+<p>Each button shrinks slightly while you click it, so you can see the click landed. You can also click any track in the playlist to play it. As playback moves on, the playlist scrolls by itself to keep the playing track in view, but if you've just scrolled the list yourself, it leaves you alone for a few seconds.</p>
+
+<h3>Moving within a track</h3>
+<p>Drag the position bar, or click anywhere along it. It stays greyed out until the track has finished loading.</p>
+
+<h3>Random play</h3>
+<p>The dice button shuffles the playlist into a new random order. Whatever is playing keeps playing; everything else is reshuffled around it.</p>
+
+<h3>The first track takes a moment</h3>
+<p>To play tracks with no gap between them, Spool prepares (decodes) each one fully before it plays. So the first track after you press play, or after choosing a folder, takes a moment: the play button spins, and the position bar and track length stay blank until it's ready. After that, Spool quietly prepares each next track while the current one plays, so the rest feels instant.</p>
+
+<h3>Gapless playback</h3>
+<p>Tracks that run into each other, such as a live album, a classical work in movements or a DJ mix, play with no gap or click between them. FLAC, WAV and AIFF are sample-accurate by nature. AAC and ALAC are gapless when the file carries the standard iTunSMPB timing tag, as most iTunes and Apple Music files do. MP3 uses the LAME encoder tag when present and is very close, but a tiny gap is still possible on MP3 alone. Skipping or dragging the position bar is always a deliberate jump, not a gapless transition.</p>
+
+<h3>Keyboard shortcuts</h3>
+<div class="table-wrap"><table>
+  <tr><th>Keys</th><th>Action</th></tr>
+  <tr><td><kbd>Space</kbd></td><td>Play / pause</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>→</kbd></td><td>Next track</td></tr>
+  <tr><td><kbd>Shift</kbd> + <kbd>←</kbd></td><td>Previous track</td></tr>
+</table></div>
+<p>These work while Spool's window (or its VU window) is the one in front.</p>
+
+<h3>Media keys and your system's media controls</h3>
+<p>Your keyboard's play/pause, next and previous keys work even when Spool is in the background or minimised. Spool also appears in your system's media controls, showing the track's title, artist and cover art: the Windows media overlay, macOS Control Center, a lock screen, and Bluetooth headset buttons. Where your device has rewind and fast-forward controls, they jump about 10 seconds; where it has a position slider, it moves within the track. This works in Chrome, Edge, Brave, Firefox and Safari.</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="chapter" id="info">
+<h2><span class="num">06</span>Track info and cover art</h2>
+
+<h3>Titles, artists and albums</h3>
+<p>For <strong>MP3</strong>, <strong>M4A</strong> (AAC/ALAC) and <strong>FLAC</strong> files, Spool reads the title, artist and album from the file's own tags, the same information a tagging program or your system's file properties show. Whatever a tag provides is what you see.</p>
+<p>For anything a tag doesn't provide, and for <strong>WAV</strong>, <strong>AIFF</strong> and <strong>OGG</strong> files (whose tags Spool doesn't read), Spool uses the file name. A name like <code>Pink Floyd - Time.flac</code> becomes artist "Pink Floyd", title "Time"; any other name is shown whole as the title.</p>
+<p>On a big library, titles in the playlist may change from file names to tag titles over a second or two after you choose the folder. Spool reads tags in the background so you can start playing straight away.</p>
+
+<h3>Cover art</h3>
+<p>Spool looks for a cover in this order, and uses the first it finds:</p>
+<ol>
+  <li>An image named <strong>cover</strong>, <strong>front</strong> or <strong>album</strong> (<code>.jpg</code> or <code>.png</code>, any capitalisation) in the track's own folder.</li>
+  <li>The same, one folder up, and so on up to the folder you chose. So one cover at the top of your selection covers every album beneath it that doesn't have its own.</li>
+  <li>Artwork embedded in the track's own file (MP3, M4A or FLAC).</li>
+</ol>
+<p>If there's no cover anywhere, the cover area simply disappears; no broken-image icon. When you've loaded several albums at once, each album's cover appears as its tracks come up.</p>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="chapter" id="quality">
+<h2><span class="num">07</span>Sound quality</h2>
+
+<h3>Bit-perfect playback</h3>
+<p>Spool decodes every track at its own sample rate, without resampling, and sets its audio output to the sample rate of the first track it plays in a session. As long as your playlist stays at one sample rate, every sample reaches your system's audio output exactly as it is in the file. Spool adds no volume change, effects or processing; volume is your system's job.</p>
+
+<h3>The format badges</h3>
+<p>The two badges next to Spool's name show facts about the file that's playing, read from its header:</p>
+<ul>
+  <li><span class="tag">FLAC</span>: the file format.</li>
+  <li><span class="tag">24-bit · 96 kHz</span>: bit depth and sample rate. MP3 and AAC have no fixed bit depth, so they show the sample rate alone, for example <span class="tag">44.1 kHz</span>.</li>
+</ul>
+<p>The badges describe the file, not your audio hardware.</p>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="chapter" id="led">
+<h2><span class="num">08</span>The LED level meters</h2>
+<p>The L and R meters show the level of the music as it plays, like the LED meters on a tape deck. They read a copy of the signal, so they can't affect what you hear.</p>
+<figure>
+  <img src="{{IMG:led-meters}}" alt="The LED level meters with a loud passage: segments lit up to the top, and peak lights lit at -3, -2 and -1." width="557" height="110" style="width:557px;max-width:100%">
+  <figcaption>A loud track: the meters reach the top, and the peak lights above and below show how close each channel came to full scale.</figcaption>
+</figure>
+
+<h3>Reading the scale</h3>
+<p>The scale between the two meters is in decibels below full scale, the loudest a digital file can be: 40, 30, 20, 10, 6, 3, 2, 1, 0. So "6" means 6 dB below full scale. The lower part moves in bigger steps; from 10 up to 0 each segment is one decibel, which is where the loud moments show up.</p>
+
+<h3>Colours</h3>
+<p>Below −3 dB the segments light in your colour theme (or green with <strong>Classic colours</strong> on, below). The top four step from pale amber at −3 through amber and orange to red at 0, the same in every theme. Reaching red means the recording itself is at or near full scale; Spool isn't distorting it.</p>
+
+<h3>How they move</h3>
+<p>A peak registers instantly, then the meter eases down rather than dropping straight to zero, which makes the level easy to read. Every sample is checked, so even a very short peak shows.</p>
+
+<h3>Peak lights</h3>
+<p>The four small lights above the L meter and below the R meter sit at −3, −2, −1 and 0. Each lights the moment its channel reaches that level and stays lit for the <strong>peak hold</strong> time set in Options (2 seconds unless you change it). Click either row to clear them. With the hold set to <strong>Until cleared</strong>, they stay lit until you click, which is handy for checking afterwards whether anything reached full scale.</p>
+<p>When you pause, the meters drop to rest but the peak lights keep their hold, so you can still see what was reached.</p>
+
+<h3>Classic colours</h3>
+<figure>
+  <img src="{{IMG:led-meters-classic}}" alt="The LED meters with Classic colours on: green segments up to -3 dB." width="557" height="110" style="width:557px;max-width:100%">
+  <figcaption>Classic colours: green below −3 dB, whatever your theme.</figcaption>
+</figure>
+<p>Turn on <strong>Classic colours</strong> in Options and the meters light green below −3 dB, like hardware meters, whatever colour theme you use. It also gives the VU meters a vintage cream face. Nothing else in Spool changes.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="chapter" id="vu">
+<h2><span class="num">09</span>The VU meters</h2>
+<p>Spool can also show a pair of classic needle VU meters, like those on tape decks and mixing desks.</p>
+<figure>
+  <img src="{{IMG:vu-window}}" alt="Two needle VU meters, left and right, in their own window." width="840" height="300" style="width:560px;max-width:100%">
+  <figcaption>The VU window, wide: a meter for each channel.</figcaption>
+</figure>
+
+<h3>Opening and closing</h3>
+<p>Click the <strong>gauge</strong> button in the toolbar. In the Standard look, the VU meters open in a window of their own. In Chrome, Edge and Brave it stays on top of other windows, like a meter bridge; in other browsers it's an ordinary window. Click the button again, or close the window, to put them away. Because browsers only open windows when you click something, you'll need to click the button each time you start Spool.</p>
+<p>In the <a href="#retro">Retro look</a>, the same button shows the VU meters inside the deck instead.</p>
+
+<h3>Resizing</h3>
+<div class="grid2">
+  <figure><img src="{{IMG:vu-window-compact}}" alt="A single VU meter with two needles, L and R, colour-keyed." width="450" height="285" style="width:300px;max-width:100%"><figcaption>Compact: one meter, two needles. The key at the bottom shows which needle is which.</figcaption></figure>
+  <figure><img src="{{IMG:vu-window-classic}}" alt="VU meters with a vintage cream face." width="840" height="300"><figcaption>With Classic colours on: a vintage cream face.</figcaption></figure>
+</div>
+<p>Drag the window to any size and the meters scale to fit. Wide, you get two meters; compact, one meter with two needles.</p>
+
+<h3>What the needles show</h3>
+<p>The LED meters show <em>peaks</em>, the loudest instants. A VU meter shows <em>average loudness</em>, much closer to how loud music sounds. The needle takes about a third of a second to reach a level and settles with a tiny overshoot, like a real meter, so it follows the body of the music rather than every drum hit. The two kinds of meter can disagree a lot, and that's normal: two tracks can both touch 0 on the LED meters and sit ten notches apart on the VU meters. That gap is the difference between a dynamic recording and a heavily compressed one.</p>
+
+<h3>Choosing where 0 VU is</h3>
+<p>A digital file has no natural "0 VU", so you choose which level reads 0 in <a href="#options">Options</a> → <strong>0 VU reference</strong>:</p>
+<div class="table-wrap"><table>
+  <tr><th>Setting</th><th>Best for</th></tr>
+  <tr><td>−20 dBFS</td><td>Very quiet, very dynamic recordings.</td></tr>
+  <tr><td>−18 dBFS <span class="tag">default</span></td><td>The usual studio and broadcast reference. Older recordings and dynamic music sit around 0.</td></tr>
+  <tr><td>−14, −12 dBFS</td><td>Moderately loud material.</td></tr>
+  <tr><td>−10, −8 dBFS</td><td>Loud modern releases, which at −18 would sit in the red all the time.</td></tr>
+  <tr><td>−6 dBFS</td><td>The very hottest masters. Their loudest moments will still push the needle against the stop, as a real VU meter would.</td></tr>
+</table></div>
+<p>If the needles live in the red, the meter is telling the truth about how the music was mastered; try a higher setting.</p>
+
+<h3>Peak lights</h3>
+<p>Each meter has a PEAK light (two on the compact meter) that comes on within 1 dB of full scale, with the same hold time as the LED peak lights. Click it to clear it. The needles are too slow by design to show a brief peak; the light does.</p>
+
+<h3>Colours</h3>
+<p>The meters match your colour theme and Dark/Light mode, changing instantly when you switch. With Classic colours on, they use the vintage cream face. The red zone stays red either way.</p>
+
+<h3>The LED meters while the VU window is open</h3>
+<p>By default the LED meters in the main window are hidden while the VU window is open, and the player closes up the space. They come back when the VU window closes. To see both at once, untick <strong>Hide LED meters while the VU window is open</strong> in Options.</p>
+
+<div class="note"><span class="label">The VU window's title bar</span>
+<p>In Chrome, Edge and Brave the VU window's title bar shows Spool's file location rather than a name, and may not match the main window's title bar. Browsers require this for windows that stay on top, so no page can change it.</p></div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="chapter" id="retro">
+<h2><span class="num">10</span>The Retro look</h2>
+<p>Spool has a second look, styled after a cassette deck. It's entirely optional, the Standard look is the default, and both play music in exactly the same way; only the layout and styling change.</p>
+<p>Click the <strong>cassette</strong> button in the toolbar to switch; click it again to go back. You can switch at any time, even mid-track, and Spool remembers which look you used.</p>
+
+<figure>
+  <img src="{{IMG:retro-tour}}" alt="The Retro look with numbered callouts: cover, playlist, tape counter, elapsed/remain switch, track info, LED meters, position bar, keys." width="1200" height="1155">
+</figure>
+<ol class="legend">
+  <li><span class="dot">1</span><span><strong>Cover art</strong>, as large as the space allows, always square.</span></li>
+  <li><span class="dot">2</span><span><strong>Playlist</strong>, which scrolls on its own; the rest stays put.</span></li>
+  <li><span class="dot">3</span><span><strong>Tape counter</strong>: minutes and seconds.</span></li>
+  <li><span class="dot">4</span><span><strong>ELAPSED / REMAIN</strong> switch: time played, or time left.</span></li>
+  <li><span class="dot">5</span><span><strong>Display window</strong>: artist, title and album.</span></li>
+  <li><span class="dot">6</span><span><strong>Meters</strong>: the LED meters, or VU dials.</span></li>
+  <li><span class="dot">7</span><span><strong>Position bar</strong>, with time played and track length.</span></li>
+  <li><span class="dot">8</span><span><strong>Transport keys.</strong></span></li>
+</ol>
+<p>At the launchers' window size and wider, the Retro look fills the window exactly, with nothing to scroll but the playlist. In a narrow window it stacks into one column (cover, playlist, deck) and the page scrolls.</p>
+
+<h3>The keys</h3>
+<figure>
+  <img src="{{IMG:retro-keys}}" alt="The five Retro transport keys: START, PREV, PLAY (pressed in, lamp lit), PAUSE and NEXT." width="552" height="102" style="width:552px;max-width:100%">
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Key</th><th>What it does</th></tr>
+  <tr><td>START</td><td>Back to the first track of the playlist.</td></tr>
+  <tr><td>PREV</td><td>The previous track.</td></tr>
+  <tr><td>PLAY</td><td>Starts playback and stays pressed in, lamp lit, while playing. Pressing it again while playing does nothing, like a real deck.</td></tr>
+  <tr><td>PAUSE</td><td>Pauses and stays pressed in while paused. Press it again, or press PLAY, to carry on.</td></tr>
+  <tr><td>NEXT</td><td>The next track.</td></tr>
+</table></div>
+<p>Every key goes down while you hold it and springs back when you let go; PLAY and PAUSE then stay down if they latch. <kbd>Space</kbd> and your media keys still toggle play/pause.</p>
+
+<h3>The tape counter</h3>
+<p>The counter's style follows the meters in the deck:</p>
+<div class="grid4">
+  <figure><img src="{{IMG:counter-drums}}" alt="Mechanical number drums reading 01:43." width="251" height="65" style="width:251px;max-width:100%"><figcaption>With the VU dials: number drums that roll over.</figcaption></figure>
+  <figure><img src="{{IMG:counter-led}}" alt="A segmented LED counter in amber." width="224" height="63" style="width:224px;max-width:100%"><figcaption>With the LED meters: <strong>LED</strong> in the meter colour (default).</figcaption></figure>
+  <figure><img src="{{IMG:counter-vfd}}" alt="A blue-green VFD counter." width="224" height="63" style="width:224px;max-width:100%"><figcaption><strong>VFD</strong>, the blue-green glow of 80s decks.</figcaption></figure>
+  <figure><img src="{{IMG:counter-red}}" alt="A red LED counter." width="224" height="63" style="width:224px;max-width:100%"><figcaption><strong>Red LED</strong>.</figcaption></figure>
+</div>
+<p>Choose the segmented display's colour in <a href="#options">Options</a> → <strong>Retro look: tape counter with the LED meters</strong>. The <strong>ELAPSED / REMAIN</strong> switch beside the counter chooses time played or time left; the lit word shows which. Spool remembers both choices.</p>
+
+<h3>Meters in the deck</h3>
+<figure>
+  <img src="{{IMG:retro-vu}}" alt="The Retro look with VU dials either side of the display window." width="1200" height="1155">
+  <figcaption>The gauge button swaps the deck's LED meters for VU dials, either side of the display.</figcaption>
+</figure>
+<p>The deck shows the LED meters by default. Click the <strong>gauge</strong> button and they're swapped for VU dials in the deck; click it again to go back. Spool remembers which you had. To use the separate VU window in the Retro look instead, tick <strong>Retro look: open VU meters in a separate window</strong> in Options.</p>
+
+<h3>Colours</h3>
+<figure>
+  <img src="{{IMG:retro-light}}" alt="The Retro look in Light mode with the blue theme: light deck, light drums with dark digits." width="1200" height="1155">
+  <figcaption>Light mode, blue theme: the whole deck follows the theme, display and counter included.</figcaption>
+</figure>
+<p>The deck follows your colour theme and Dark/Light mode. Classic colours changes only the meters, exactly as in the Standard look.</p>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="chapter" id="colours">
+<h2><span class="num">11</span>Colours and appearance</h2>
+
+<h3>Dark and Light</h3>
+<p>The <strong>sun/moon</strong> button switches between dark and light. Spool starts out matching your system's setting; once you click the button, your choice is remembered.</p>
+
+<h3>Colour themes</h3>
+<p>Seven colour themes are in <a href="#options">Options</a>: <strong>amber</strong> (the default), <strong>green</strong>, <strong>blue</strong>, <strong>red</strong>, <strong>purple</strong>, <strong>teal</strong> and <strong>neutral</strong> (a plain grey). Each one tints the whole app (background, panels, borders, text and highlights), not just one accent. Every theme has its own dark and light version, so Dark/Light and the theme are independent: choose any pairing.</p>
+<div class="grid2">
+  <figure><img src="{{IMG:theme-green-dark}}" alt="Spool in the green theme, dark." width="1200" height="1155"><figcaption>Green, dark.</figcaption></figure>
+  <figure><img src="{{IMG:theme-blue-light}}" alt="Spool in the blue theme, light." width="1200" height="1155"><figcaption>Blue, light.</figcaption></figure>
+  <figure><img src="{{IMG:theme-purple-dark}}" alt="Spool in the purple theme, dark." width="1200" height="1155"><figcaption>Purple, dark.</figcaption></figure>
+  <figure><img src="{{IMG:theme-neutral-light}}" alt="Spool in the neutral theme, light." width="1200" height="1155"><figcaption>Neutral, light.</figcaption></figure>
+</div>
+<p>The meters' top four steps (−3 to 0 dB) and their peak lights stay the same in every theme, the way a real meter's warning colours don't change with the paint job.</p>
+
+<h3>Classic colours</h3>
+<p>With <strong>Classic colours</strong> on, the LED meters light green and the VU meters get a cream face, whatever the theme. It changes the meters only.</p>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="chapter" id="options">
+<h2><span class="num">12</span>The Options panel</h2>
+<p>Click the <strong>gear</strong> button to open Options; click it again to close. Opening it doesn't interrupt playback.</p>
+<figure class="small">
+  <img src="{{IMG:options}}" alt="The Options panel: colour theme swatches, level meter settings, VU settings, Retro counter style, 0 VU reference, sub-folders and activity log." width="1101" height="1347" style="width:520px;max-width:100%">
+</figure>
+<div class="table-wrap"><table>
+  <tr><th>Setting</th><th>Choices</th><th>Default</th></tr>
+  <tr><td>Colour theme</td><td>Amber, green, blue, red, purple, teal, neutral</td><td>Amber</td></tr>
+  <tr><td>Classic colours</td><td>On / off. Green LED meters and cream VU faces, whatever the theme.</td><td>Off</td></tr>
+  <tr><td>Peak indicator hold</td><td>0.5, 1, 2, 3, 5, 10 seconds, or Until cleared. Used by the LED and VU peak lights.</td><td>2 s</td></tr>
+  <tr><td>Hide LED meters while the VU window is open</td><td>On / off</td><td>On</td></tr>
+  <tr><td>Retro look: open VU meters in a separate window</td><td>On / off. Off shows them in the deck.</td><td>Off</td></tr>
+  <tr><td>Retro look: tape counter with the LED meters</td><td>LED (meter colour), VFD (blue-green), LED (red)</td><td>LED</td></tr>
+  <tr><td>0 VU reference</td><td>−20, −18, −14, −12, −10, −8, −6 dBFS</td><td>−18</td></tr>
+  <tr><td>Include sub-folders</td><td>On / off. Resets to on each time Spool starts.</td><td>On</td></tr>
+  <tr><td>Activity log</td><td>On / off, and where to keep the log file. See <a href="#log">The activity log</a>.</td><td>Off</td></tr>
+</table></div>
+<p>Apart from <strong>Include sub-folders</strong>, every setting is remembered between sessions, on this computer, in this browser.</p>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="chapter" id="log">
+<h2><span class="num">13</span>The activity log</h2>
+<p>An optional record of what you've played, kept in a file you choose. It's off unless you turn it on.</p>
+
+<h3>What's recorded</h3>
+<ul>
+  <li>Opening a folder: its name and how many tracks.</li>
+  <li>A track starting to play: title, artist and album.</li>
+  <li>A track failing to play.</li>
+</ul>
+<p>Nothing else: no pausing, skipping or seeking. Nothing is recorded while the log is off, and turning it on doesn't fill in the past.</p>
+
+<h3>Turning it on</h3>
+<ol>
+  <li>Open <strong>Options</strong> and find <strong>Activity log</strong>.</li>
+  <li>Choose a folder to keep the log in, anywhere on your computer.</li>
+  <li>Tick <strong>Activity log</strong>.</li>
+</ol>
+<p>Spool writes <code>spool-activity-log.jsonl</code> in that folder: plain text, one line per event, readable in any text editor. The panel also has <strong>Export</strong> to save a copy, and <strong>Clear log</strong> (with a confirmation) to empty it.</p>
+
+<h3>Which browsers</h3>
+<p>Writing a real file to your disk needs a browser feature that only <strong>Chrome</strong> and <strong>Edge</strong> provide by default. Firefox and Safari have declined to add it, so the log isn't available there, and Options says so.</p>
+<div class="warn"><span class="label">Brave</span>
+<p>Brave has the feature switched off by default. If choosing a log folder is refused, Options tells you so: open <code>brave://flags/#file-system-access-api</code>, set it to <strong>Enabled</strong>, restart Brave, and click <strong>Try again</strong>.</p></div>
+
+<h3>Reconnecting after a restart</h3>
+<p>Spool remembers your log folder, but your browser may ask you to confirm access again in a new session. When that's needed, Spool opens Options at startup and a small dot appears on the gear button. One click on <strong>Reconnect log folder</strong>, plus your browser's own confirmation, and logging carries on; Options then closes by itself.</p>
+</section>
+
+<!-- ============================================================ 14 -->
+<section class="chapter" id="trouble">
+<h2><span class="num">14</span>Troubleshooting</h2>
+
+<details open><summary>The launcher does nothing when I double-click it.</summary>
+<p>Most likely Chrome, Edge or Brave isn't installed; install one. On Linux, Flatpak and Snap versions are found too. If it still does nothing, check the launcher is allowed to run (see <a href="#start">Getting started</a>), or run it from a terminal and read what it prints. Or simply double-click <code>spool.html</code>.</p></details>
+
+<details open><summary>A track shows an error and won't play.</summary>
+<p>Almost always your browser can't decode that format; see the table in <a href="#loading">Loading your music</a>. ALAC and AIFF play only in Safari. Re-encoding to FLAC, AAC or MP3 works everywhere.</p></details>
+
+<details open><summary>There's a small gap or click between tracks that should run together.</summary>
+<p>Most likely an MP3, or an AAC file without the standard timing tag. FLAC, WAV and AIFF are always gapless. See <a href="#playing">Gapless playback</a>.</p></details>
+
+<details open><summary>My browser asks to "upload" my files. Is that safe?</summary>
+<p>Yes. It's your browser's standard question for any page that reads a folder; nothing is sent anywhere. See <a href="#loading">Loading your music</a>.</p></details>
+
+<details open><summary>My music is gone after closing Spool.</summary>
+<p>Expected. Spool doesn't keep a library between sessions; choose your folder again, which takes a few seconds. Your settings are remembered.</p></details>
+
+<details open><summary>The VU needles sit in the red all the time.</summary>
+<p>The music is mastered loud. Open Options and choose a higher 0 VU reference, such as −10 or −8 dBFS, or −6 for the very hottest. See <a href="#vu">The VU meters</a>.</p></details>
+
+<details open><summary>The VU window doesn't open.</summary>
+<p>Your browser may have blocked it as a pop-up. Allow pop-ups for Spool, then click the gauge button again.</p></details>
+
+<details open><summary>The window opens too big for my screen.</summary>
+<p>Spool shrinks itself to fit when it starts. If it's still not right, resize it once; your browser remembers the size.</p></details>
+
+<details open><summary>The keyboard shortcuts don't work.</summary>
+<p>Click inside Spool's window first: shortcuts only reach the window in front. Your keyboard's media keys work regardless.</p></details>
+
+<details open><summary>There's no "Install app" option in my browser.</summary>
+<p>Browsers only offer that for websites, not for a file opened from your disk. The launchers give you the same clean, app-like window without installing anything.</p></details>
+
+<details open><summary>Options says to "reconnect" my log folder.</summary>
+<p>Normal: your browser wants access confirmed for this session. Click <strong>Reconnect log folder</strong> once. See <a href="#log">The activity log</a>.</p></details>
+</section>
+
+<!-- ============================================================ 15 -->
+<section class="chapter" id="privacy">
+<h2><span class="num">15</span>Privacy and what's remembered</h2>
+<ul>
+  <li><strong>Nothing leaves your computer.</strong> Spool never connects to the internet: no accounts, no tracking, no updates, no online look-ups. Even its fonts are built in.</li>
+  <li><strong>Your files are only read.</strong> Spool never writes to, renames, moves or deletes your music. The only file it ever writes is the optional activity log, in the folder you choose.</li>
+  <li><strong>Your folders aren't remembered.</strong> Each session starts fresh; choose a folder each time.</li>
+  <li><strong>Your settings are remembered</strong> in your browser's own storage on this computer: Dark/Light, colour theme, Classic colours, peak hold, the VU settings, the Standard/Retro look and its settings, and whether the activity log is on. They're not shared with anything. Clearing your browser's site data for Spool resets them.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 16 -->
+<section class="chapter" id="reference">
+<h2><span class="num">16</span>Quick reference</h2>
+
+<h3>Controls</h3>
+<div class="table-wrap"><table>
+  <tr><th>To…</th><th>Do this</th></tr>
+  <tr><td>Load music</td><td>Folder button → choose a folder → confirm your browser's question</td></tr>
+  <tr><td>Play / pause</td><td>Play button, <kbd>Space</kbd>, or your media play/pause key</td></tr>
+  <tr><td>Next / previous track</td><td>Transport buttons, <kbd>Shift</kbd>+<kbd>→</kbd> / <kbd>Shift</kbd>+<kbd>←</kbd>, or media keys</td></tr>
+  <tr><td>Play a particular track</td><td>Click it in the playlist</td></tr>
+  <tr><td>Jump within a track</td><td>Drag or click the position bar</td></tr>
+  <tr><td>Shuffle</td><td>Dice button</td></tr>
+  <tr><td>Show VU meters</td><td>Gauge button</td></tr>
+  <tr><td>Switch look</td><td>Cassette button</td></tr>
+  <tr><td>Dark / light</td><td>Sun/moon button</td></tr>
+  <tr><td>Clear the peak lights</td><td>Click them</td></tr>
+  <tr><td>Elapsed or remaining time (Retro)</td><td>ELAPSED / REMAIN switch beside the counter</td></tr>
+</table></div>
+
+<h3>Browsers</h3>
+<div class="table-wrap"><table>
+  <tr><th>Browser</th><th>Launcher window</th><th>VU window on top</th><th>Activity log</th></tr>
+  <tr><td>Chrome, Edge</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td>Brave</td><td>Yes</td><td>Yes</td><td>After enabling one setting</td></tr>
+  <tr><td>Firefox</td><td>Opens as a tab</td><td>Ordinary window</td><td>No</td></tr>
+  <tr><td>Safari</td><td>Opens as a tab</td><td>Ordinary window</td><td>No</td></tr>
+</table></div>
+<p>Formats: see the table in <a href="#loading">Loading your music</a>.</p>
+
+<footer class="end">
+  <p>Spool {{VERSION}} · Timster's Audio Works. Screenshots in this manual were taken from Spool {{VERSION}} itself, playing a generated demo album.</p>
+</footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>
